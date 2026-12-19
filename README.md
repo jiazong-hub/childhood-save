@@ -7,6 +7,7 @@ Android 经典游戏收藏馆与管理启动器。启动器本身不预装游戏
 - GitHub 仓库：<https://github.com/jiazong-hub/childhood-save>；Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.18>
 - Gitee 国内下载镜像：<https://gitee.com/jiazong-hub/childhood-save-mirror>（只放发行核心文件）
 - 0.1.18 发布说明与校验：[docs/RELEASE-NOTES-0.1.18.md](docs/RELEASE-NOTES-0.1.18.md)
+- 0.1.18 双平台发布验收（GitHub Release、Gitee 镜像、匿名下载与哈希）：[docs/VERIFICATION-GITHUB-0.1.18.md](docs/VERIFICATION-GITHUB-0.1.18.md)
 - 0.1.18 追加验证（数据源、分享与 SnowCraft）：[docs/VERIFICATION-0.1.18-SOURCES.md](docs/VERIFICATION-0.1.18-SOURCES.md)
 - SnowCraft 红队拖出/下次点击瞬移的根因与输入层修复（仅 SnowCraft；模拟器复测通过，真机待复验）：[docs/ANALYSIS-0.1.18-SNOWCRAFT-DRAG.md](docs/ANALYSIS-0.1.18-SNOWCRAFT-DRAG.md)
 - 历史发布说明与校验（0.1.15）：[docs/RELEASE-NOTES-0.1.15.md](docs/RELEASE-NOTES-0.1.15.md)

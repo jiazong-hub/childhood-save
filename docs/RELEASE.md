@@ -8,7 +8,7 @@
 - 正式签名 APK：`dist/childhood-save-0.1.18.apk`，8,867,984 字节，SHA-256 `96d9f3ebe3ec6d309bb741e52e7f6c0b7e5668813d394e544e1d754855984327`，versionName `0.1.18` / versionCode `19`，非 debuggable，v2，证书 `673409a9…ed286`。
 - 附件：`snowcraft-1.0.3.csgame`（797,004 字节，`8129b8d7…0423b9bb`）、`cover.png`（411,762 字节，`a18391e1…6b2917`）；Gitee `files/` 备份同一组与 APK。
 - 本版构建参数：`-PchildhoodVersionCode=19 -PchildhoodVersionName=0.1.18`，GitHub/Gitee 源地址与 0.1.15 相同；签名用发行密钥。51 项单测通过，`:app:assembleDebug`、`:app:assembleRelease`、`:app:lintRelease` 通过，lint 0 errors / 10 warnings。
-- 清理：GitHub `main` 的 0.1.18-test 提交已移除并恢复到 0.1.15 正式状态 `985f600`，然后提交本正式版；`v0.1.15` Tag/Release 未改，未保留任何测试 Release。发布说明：[RELEASE-NOTES-0.1.18.md](RELEASE-NOTES-0.1.18.md)。
+- 清理：GitHub `main` 的 0.1.18-test 提交已移除并恢复到 0.1.15 正式状态 `985f600`，然后提交本正式版 `d46ba0c`；`v0.1.15` Tag/Release 未改，未保留任何测试 Release。发布说明：[RELEASE-NOTES-0.1.18.md](RELEASE-NOTES-0.1.18.md)；双平台下载与哈希验收：[VERIFICATION-GITHUB-0.1.18.md](VERIFICATION-GITHUB-0.1.18.md)。
 
 ## Gitee 国内镜像（0.1.18 起）
 
