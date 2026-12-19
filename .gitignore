@@ -1,0 +1,35 @@
+# Gradle / Android 构建产物
+.gradle/
+.kotlin/
+build/
+app/build/
+captures/
+local.properties
+*.iml
+.idea/
+
+# 本地交付副本（APK、数据包；含原版素材，只本地保留）
+dist/
+*.apk
+*.aab
+
+# 素材审计前不公开的历史重制源码、历史截图
+games-src/snowcraft-remaster/
+docs/screenshots/
+
+# 原版素材的本地中间产物（如存在）
+app/src/main/assets/snowcraft-remaster.csgame
+
+# 签名与密钥（永远不要入库）
+*.jks
+*.keystore
+
+# 工具缓存
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# GitHub Actions 需要 workflow scope，暂未纳入首次公开（重新授权后可加回）
+.github/workflows/
+

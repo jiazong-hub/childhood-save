@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "games": [
+    {
+      "id": "snowcraft",
+      "title": "SnowCraft",
+      "subtitle": "打雪仗 · 3v3",
+      "platform": "Flash",
+      "year": 1999,
+      "version": "1.0.1",
+      "versionCode": 10001,
+      "description": "Nicholson NY 1998/1999 年的经典雪球对战：3v3，拖拽蓄力、松手投掷。",
+      "author": "Nicholson NY",
+      "controls": "按住红队角色可拖动并蓄力，松手投掷雪球；击倒本关所有绿队角色即可过关。",
+      "hasSave": false,
+      "intro": "SnowCraft（《打雪仗》）是 Nicholson NY 在 1998/1999 年创作的 Flash 雪球对战小游戏。舞台是一片手绘质感的雪地：红队与绿队各三名队员，隔着雪地互相投掷雪球。",
+      "highlights": [
+        "一拖一放，立刻开打：按住红队角色蓄力，松手投掷",
+        "3v3 雪地对战：击倒本关全部绿队角色过关",
+        "原版舞台：原版 SWF 本地运行，无存档、离线可玩"
+      ]
+    },
+    {
+      "id": "demo",
+      "title": "示例游戏",
+      "subtitle": "自研测试包",
+      "platform": "Demo",
+      "year": 2026,
+      "version": "1.0.1",
+      "versionCode": 10001,
+      "builtin": true,
+      "sizeLabel": "",
+      "description": "童年存档自带的自研测试游戏，用来验证安装、启动、暂停菜单与离线运行。",
+      "intro": "示例游戏是童年存档自带的小型测试游戏，用来陪伴启动器的每一次更新。屏幕上的圆点会不停移动，点中它就能得一分，每得一分它就再快一点。它没有存档，按返回键可以唤出启动器的暂停菜单。",
+      "highlights": [
+        "点中移动的圆点得分，越快越难",
+        "自研测试包，不含任何原版素材",
+        "可验证安装、启动、暂停与退出"
+      ],
+      "author": "童年的你"
+    }
+  ]
+}

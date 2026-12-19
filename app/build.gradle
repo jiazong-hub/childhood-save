@@ -1,0 +1,83 @@
+plugins {
+    id 'com.android.application'
+}
+
+def releaseSigning = [
+    store: providers.environmentVariable("CHILDHOOD_RELEASE_KEYSTORE").orNull,
+    storePassword: providers.environmentVariable("CHILDHOOD_RELEASE_STORE_PASSWORD").orNull,
+    alias: providers.environmentVariable("CHILDHOOD_RELEASE_KEY_ALIAS").orNull,
+    keyPassword: providers.environmentVariable("CHILDHOOD_RELEASE_KEY_PASSWORD").orNull
+]
+def signingConfigured = releaseSigning.values().every { it != null && !it.isEmpty() }
+if (releaseSigning.values().any { it != null } && !signingConfigured) {
+    throw new GradleException("Provide all four CHILDHOOD_RELEASE signing variables.")
+}
+
+android {
+    namespace 'com.childhoodsave.app'
+    compileSdk 36
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    defaultConfig {
+        def catalogUrl = providers.gradleProperty("childhoodCatalogUrl").getOrElse("")
+        buildConfigField "String", "CATALOG_URL", groovy.json.JsonOutput.toJson(catalogUrl)
+        def updateUrl = providers.gradleProperty("childhoodLauncherUpdateUrl").getOrElse("")
+        buildConfigField "String", "LAUNCHER_UPDATE_URL", groovy.json.JsonOutput.toJson(updateUrl)
+        // 「关于」页的源代码地址；未配置时该行不显示。
+        def sourceUrl = providers.gradleProperty("childhoodSourceUrl").getOrElse("")
+        buildConfigField "String", "SOURCE_URL", groovy.json.JsonOutput.toJson(sourceUrl)
+        applicationId "com.childhoodsave.app"
+        minSdk 28
+        targetSdk 35
+        versionCode providers.gradleProperty("childhoodVersionCode").getOrElse("1").toInteger()
+        versionName providers.gradleProperty("childhoodVersionName").getOrElse("0.1.0")
+    }
+
+    signingConfigs {
+        if (signingConfigured) {
+            release {
+                storeFile file(releaseSigning.store)
+                storePassword releaseSigning.storePassword
+                keyAlias releaseSigning.alias
+                keyPassword releaseSigning.keyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (signingConfigured) signingConfig signingConfigs.release
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20231013'
+}
+
+tasks.register("verifyReleaseAssets") {
+    doLast {
+        def packages = fileTree("src") {
+            include "**/assets/**/*.csgame", "**/assets/**/*.swf"
+            exclude "debug/**"
+        }
+        if (!packages.isEmpty()) {
+            throw new GradleException("Release assets must not embed game data packages or SWFs.")
+        }
+    }
+}
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    dependsOn("verifyReleaseAssets")
+}

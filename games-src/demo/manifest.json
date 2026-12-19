@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "gameId": "demo",
+  "version": "1.0.1",
+  "versionCode": 10001,
+  "title": {
+    "zh-CN": "示例游戏"
+  },
+  "runtime": {
+    "id": "web-js",
+    "entry": "game/index.html"
+  },
+  "display": {
+    "orientation": "any"
+  },
+  "capabilities": {
+    "pause": true,
+    "nativeSave": false,
+    "snapshot": false
+  },
+  "subtitle": "自研测试包",
+  "platform": "Demo",
+  "year": 2026,
+  "author": "童年的你",
+  "description": "童年存档自带的自研测试游戏，用来验证安装、启动、暂停菜单与离线运行。",
+  "intro": "示例游戏是童年存档自带的小型测试游戏，用来陪伴启动器的每一次更新。屏幕上的圆点会不停移动，点中它就能得一分，每得一分它就再快一点。它没有存档，按返回键可以唤出启动器的暂停菜单。",
+  "highlights": [
+    "点中移动的圆点得分，越快越难",
+    "自研测试包，不含任何原版素材",
+    "可验证安装、启动、暂停与退出"
+  ]
+}

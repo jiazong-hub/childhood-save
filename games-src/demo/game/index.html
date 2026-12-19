@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>示例游戏</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#F7F4EC;
+    font-family:-apple-system,"Noto Sans SC",sans-serif;color:#443B2C;
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  #wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+  h1{font-size:22px;margin:0;color:#594832;letter-spacing:1px}
+  #score{font-size:44px;font-weight:700;color:#665A44;line-height:1}
+  #label{font-size:12px;color:#746C5C;letter-spacing:2px}
+  canvas{border-radius:20px;background:#E9DFCA;box-shadow:0 4px 16px rgba(68,59,44,.10)}
+  #hint{font-size:12.5px;color:#746C5C}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1>示例游戏</h1>
+  <div id="score">0</div>
+  <div id="label">点击方块得分</div>
+  <canvas id="c" width="360" height="360"></canvas>
+  <div id="hint">按返回键可测试暂停菜单</div>
+</div>
+<script>
+  var c = document.getElementById('c'), ctx = c.getContext('2d');
+  var score = 0, bx = 180, by = 180, dx = 2.4, dy = 1.8, r = 34;
+  function loop() {
+    bx += dx; by += dy;
+    if (bx < r || bx > c.width - r) dx = -dx;
+    if (by < r || by > c.height - r) dy = -dy;
+    ctx.fillStyle = '#E9DFCA'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = '#665A44';
+    ctx.beginPath(); ctx.arc(bx, by, r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#F7F4EC'; ctx.font = 'bold 17px sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('点我', bx, by);
+    requestAnimationFrame(loop);
+  }
+  loop();
+  c.addEventListener('pointerdown', function (e) {
+    var rect = c.getBoundingClientRect();
+    var px = (e.clientX - rect.left) * c.width / rect.width;
+    var py = (e.clientY - rect.top) * c.height / rect.height;
+    if (Math.hypot(px - bx, py - by) <= r) {
+      score++;
+      document.getElementById('score').textContent = score;
+      dx *= 1.06; dy *= 1.06;
+    }
+  });
+</script>
+</body>
+</html>

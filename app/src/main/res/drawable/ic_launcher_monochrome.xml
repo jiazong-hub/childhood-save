@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="1248" android:viewportHeight="1248">
+  <group android:pivotX="624" android:pivotY="640" android:scaleX="0.61" android:scaleY="0.61" android:translateY="-16">
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M 326,208 H 873 Q 903,208 927,232 L 1042,349 Q 1069,375 1069,415 V 912 Q 1069,1073 911,1073 H 338 Q 176,1073 176,912 V 356 Q 176,208 326,208 Z M 383,208 H 840 V 447 Q 840,494 792,494 H 431 Q 383,494 383,447 Z M 325,581 H 920 Q 1008,581 1008,670 V 914 Q 1008,1002 920,1002 H 325 Q 236,1002 236,914 V 670 Q 236,581 325,581 Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M 686,254 H 758 Q 782,254 782,279 V 433 Q 782,457 758,457 H 687 Q 663,457 663,433 V 279 Q 663,254 686,254 Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M 404,650 H 464 Q 499,650 499,685 V 736 H 551 Q 586,736 586,771 V 820 Q 586,855 551,855 H 499 V 902 Q 499,937 464,937 H 404 Q 369,937 369,902 V 855 H 318 Q 283,855 283,820 V 771 Q 283,736 318,736 H 369 V 685 Q 369,650 404,650 Z M 410,720 L 433,679 Q 435,676 437,680 L 460,719 Q 461,721 458,721 H 411 Z M 357,773 L 319,797 Q 316,799 319,802 L 357,824 Z M 512,773 L 551,797 Q 554,799 551,802 L 512,824 Z M 410,870 H 459 L 437,911 Q 435,914 432,910 Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M 587,642 H 942 A 13,13 0 0 1 942,668 H 587 A 13,13 0 0 1 587,642 Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M 587,692 H 942 A 13,13 0 0 1 942,718 H 587 A 13,13 0 0 1 587,692 Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M 819,851 A 57,57 0 1 1 705,851 A 57,57 0 1 1 819,851 Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M 965,810 A 64,64 0 1 1 837,810 A 64,64 0 1 1 965,810 Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M 560,929 H 609 A 14,14 0 0 1 609,957 H 560 A 14,14 0 0 1 560,929 Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M 670,929 H 719 A 14,14 0 0 1 719,957 H 670 A 14,14 0 0 1 670,929 Z" />
+  </group>
+</vector>

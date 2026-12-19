@@ -1,0 +1,139 @@
+package com.childhoodsave.app
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
+import org.junit.Test
+import java.io.File
+import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
+
+class PackageValidatorTest {
+
+    private val manifest = """
+        {
+          "schemaVersion": 1,
+          "gameId": "demo",
+          "version": "1.0.0",
+          "versionCode": 10000,
+          "runtime": { "id": "web-js", "entry": "game/index.html" }
+        }
+    """.trimIndent()
+
+    private fun pkg(vararg entries: Pair<String, ByteArray>): File {
+        val file = File.createTempFile("pkg-", ".csgame")
+        file.deleteOnExit()
+        ZipOutputStream(file.outputStream()).use { zip ->
+            for ((name, bytes) in entries) {
+                zip.putNextEntry(ZipEntry(name))
+                zip.write(bytes)
+                zip.closeEntry()
+            }
+        }
+        return file
+    }
+
+    private fun validPackage(): File =
+        pkg(
+            "manifest.json" to manifest.toByteArray(),
+            "game/index.html" to "<html></html>".toByteArray()
+        )
+
+    private fun validate(file: File, expected: String? = "demo"): PackageValidator.Validated =
+        ZipFile(file).use { PackageValidator.validate(it, expected) }
+
+    @Test
+    fun `valid package is accepted`() {
+        val v = validate(validPackage())
+        assertEquals("demo", v.gameId)
+        assertEquals("1.0.0", v.version)
+        assertEquals("game/index.html", v.entry)
+    }
+
+    @Test
+    fun `unknown schema and runtime and invalid version are rejected`() {
+        for (invalid in listOf(
+            manifest.replace("\"schemaVersion\": 1", "\"schemaVersion\": 2"),
+            manifest.replace("web-js", "unknown-runtime"),
+            manifest.replace("10000", "-1")
+        )) {
+            val file = pkg("manifest.json" to invalid.toByteArray(), "game/index.html" to ByteArray(0))
+            assertThrows(IllegalArgumentException::class.java) { validate(file) }
+        }
+    }
+
+    @Test
+    fun `path traversal is rejected`() {
+        val f = pkg(
+            "manifest.json" to manifest.toByteArray(),
+            "game/index.html" to ByteArray(0),
+            "../evil.txt" to ByteArray(0)
+        )
+        val e = assertThrows(IllegalArgumentException::class.java) { validate(f) }
+        assertEquals(true, e.message!!.contains("非法相对路径"))
+    }
+
+    @Test
+    fun `absolute path is rejected`() {
+        val f = pkg(
+            "manifest.json" to manifest.toByteArray(),
+            "game/index.html" to ByteArray(0),
+            "/etc/passwd" to ByteArray(0)
+        )
+        val e = assertThrows(IllegalArgumentException::class.java) { validate(f) }
+        assertEquals(true, e.message!!.contains("非法绝对路径"))
+    }
+
+    @Test
+    fun `backslash path is rejected`() {
+        val f = pkg(
+            "manifest.json" to manifest.toByteArray(),
+            "game/index.html" to ByteArray(0),
+            "game\\..\\evil.txt" to ByteArray(0)
+        )
+        assertThrows(IllegalArgumentException::class.java) { validate(f) }
+    }
+
+    @Test
+    fun `missing manifest is rejected`() {
+        val f = pkg("game/index.html" to ByteArray(0))
+        assertThrows(IllegalArgumentException::class.java) { validate(f) }
+    }
+
+    @Test
+    fun `invalid game id is rejected`() {
+        val bad = manifest.replace("\"demo\"", "\"Bad_ID\"")
+        val f = pkg(
+            "manifest.json" to bad.toByteArray(),
+            "game/index.html" to ByteArray(0)
+        )
+        assertThrows(IllegalArgumentException::class.java) { validate(f, null) }
+    }
+
+    @Test
+    fun `missing entry file is rejected`() {
+        val f = pkg("manifest.json" to manifest.toByteArray())
+        val e = assertThrows(IllegalArgumentException::class.java) { validate(f) }
+        assertEquals(true, e.message!!.contains("缺少入口文件"))
+    }
+
+    @Test
+    fun `expected id mismatch is rejected`() {
+        val f = validPackage()
+        val e = assertThrows(IllegalArgumentException::class.java) { validate(f, "other") }
+        assertEquals(true, e.message!!.contains("包 ID 与目录不一致"))
+    }
+
+    @Test
+    fun `too many entries are rejected`() {
+        val entries = ArrayList<Pair<String, ByteArray>>()
+        entries.add("manifest.json" to manifest.toByteArray())
+        entries.add("game/index.html" to ByteArray(0))
+        for (i in 0 until PackageValidator.MAX_ENTRIES) {
+            entries.add("asset/$i.txt" to ByteArray(0))
+        }
+        val f = pkg(*entries.toTypedArray())
+        val e = assertThrows(IllegalArgumentException::class.java) { validate(f) }
+        assertEquals(true, e.message!!.contains("条目过多"))
+    }
+}

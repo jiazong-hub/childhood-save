@@ -1,0 +1,734 @@
+package com.childhoodsave.app
+
+import android.animation.ValueAnimator
+import android.app.Activity
+import android.content.Intent
+import android.content.SharedPreferences
+import android.content.res.ColorStateList
+import android.net.Uri
+import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import android.widget.Toast
+import android.os.Build
+import android.view.WindowInsets
+import android.view.WindowInsetsController
+import com.childhoodsave.app.theme.ThemeManager
+import com.childhoodsave.app.theme.ThemePalette
+import java.io.File
+import java.util.concurrent.CancellationException
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
+
+class MainActivity : Activity() {
+
+    internal lateinit var content: FrameLayout
+    private lateinit var navBar: LinearLayout
+    private val navIconViews = ArrayList<ImageView>()
+    private val navLabels = ArrayList<TextView>()
+    private val navOff = intArrayOf(
+        R.drawable.ic_nav_library_filled,
+        R.drawable.ic_nav_games,
+        R.drawable.ic_nav_favorites,
+        R.drawable.ic_nav_settings
+    )
+    private val navOn = intArrayOf(
+        R.drawable.ic_nav_library_filled,
+        R.drawable.ic_nav_games_filled,
+        R.drawable.ic_nav_favorites_filled,
+        R.drawable.ic_nav_settings_filled
+    )
+
+    internal var currentTab = 0
+    internal var currentDetail: GameInfo? = null
+    internal var subPage: SubPage? = null
+    internal val subPageHistory = ArrayList<SubPage>()
+    private var installing = false
+    private var lastImportUri: Uri? = null
+    private var preparingBackup = false
+    private var pendingBackup: ByteArray? = null
+    private var pendingUpdate: File? = null
+    private val taskDialogs = LinkedHashSet<TaskProgressDialog>()
+    private val tabScrollOffsets = IntArray(4)
+    private var refreshingCatalog = false
+    internal var libraryQuery = ""
+    internal var libraryPlatform = ""
+    internal var myGamesSelecting = false
+    internal val myGamesSelected = LinkedHashSet<String>()
+
+    internal lateinit var catalog: List<GameInfo>
+    internal lateinit var installer: GameInstaller
+    internal lateinit var prefs: SharedPreferences
+
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        ThemeManager.init(this)
+        installer = GameInstaller(this)
+        catalog = Catalog.load(this, installer)
+        prefs = getSharedPreferences("childhood_save", MODE_PRIVATE)
+        libraryQuery = savedInstanceState?.getString("libraryQuery").orEmpty()
+        libraryPlatform = savedInstanceState?.getString("libraryPlatform").orEmpty()
+        pendingUpdate = savedInstanceState?.getString("pendingUpdate")
+            ?.takeIf { it.matches(Regex("launcher-[A-Za-z0-9_-]+[.]apk")) }
+            ?.let { File(File(cacheDir, "launcher-updates"), it) }
+            ?.takeIf { it.isFile }
+        if (Build.VERSION.SDK_INT >= 30) window.setDecorFitsSystemWindows(false)
+        buildRoot()
+        applySystemBars()
+        setTab(savedInstanceState?.getInt("tab") ?: 0)
+        if (savedInstanceState == null && OnlineCatalog.configured &&
+            prefs.getLong("catalogRefreshedAt", 0L) == 0L
+        ) {
+            refreshCatalog(manual = false)
+        }
+    }
+
+    override fun onDestroy() {
+        taskDialogs.toList().forEach { it.dismiss() }
+        taskDialogs.clear()
+        super.onDestroy()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt("tab", currentTab)
+        outState.putString("libraryQuery", libraryQuery)
+        outState.putString("libraryPlatform", libraryPlatform)
+        outState.putString("pendingUpdate", pendingUpdate?.name)
+    }
+
+    private fun applySystemBars() {
+        window.statusBarColor = Palette.BG
+        window.navigationBarColor = Palette.BG
+        if (Build.VERSION.SDK_INT >= 30) {
+            val lightBars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
+                WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+            window.insetsController?.setSystemBarsAppearance(
+                if (ThemeManager.current.isLight) lightBars else 0, lightBars
+            )
+        } else {
+            val lightBars = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+            val flags = window.decorView.systemUiVisibility
+            window.decorView.systemUiVisibility =
+                if (ThemeManager.current.isLight) flags or lightBars else flags and lightBars.inv()
+        }
+    }
+
+    // ---------------- 骨架 ----------------
+
+    private fun buildRoot() {
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(Palette.BG)
+        }
+        content = FrameLayout(this)
+        root.addView(content, LinearLayout.LayoutParams(MATCH, 0, 1f))
+        root.addView(View(this).apply { setBackgroundColor(Palette.DIVIDER) }, LinearLayout.LayoutParams(MATCH, dp(1f)))
+
+        navBar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setBackgroundColor(Palette.BG)
+            setPadding(0, dp(6f), 0, dp(10f))
+        }
+        root.addView(navBar, LinearLayout.LayoutParams(MATCH, WRAP))
+
+        addNavItem(0, "游戏库")
+        addNavItem(1, "我的游戏")
+        addNavItem(2, "收藏")
+        addNavItem(3, "设置")
+
+        if (Build.VERSION.SDK_INT >= 30) {
+            root.setOnApplyWindowInsetsListener { view, insets ->
+                val safe = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+                val keyboard = insets.getInsets(WindowInsets.Type.ime())
+                view.setPadding(safe.left, safe.top, safe.right, maxOf(safe.bottom, keyboard.bottom))
+                navBar.visibility = if (insets.isVisible(WindowInsets.Type.ime())) View.GONE else View.VISIBLE
+                insets
+            }
+        }
+        setContentView(root)
+        root.requestApplyInsets()
+    }
+
+    private fun addNavItem(index: Int, label: String) {
+        val col = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            isClickable = true
+            minimumHeight = dp(48f)
+            val highlight = android.util.TypedValue()
+            theme.resolveAttribute(android.R.attr.selectableItemBackground, highlight, true)
+            setBackgroundResource(highlight.resourceId)
+            setOnClickListener {
+                if (index != currentTab || currentDetail != null || subPage != null) setTab(index)
+            }
+        }
+        val icon = ImageView(this).apply {
+            setImageResource(navOff[index])
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            imageTintList = ColorStateList.valueOf(
+                if (index == 0) Palette.NAV_IDLE else Palette.TEXT2
+            )
+            contentDescription = label
+        }
+        val text = tv(label, 11f, Palette.TEXT2).apply { gravity = Gravity.CENTER }
+        col.addView(icon, LinearLayout.LayoutParams(dp(24f), dp(24f)))
+        col.addView(text, LinearLayout.LayoutParams(WRAP, WRAP).apply { topMargin = dp(3f) })
+        col.contentDescription = label
+        icon.contentDescription = null
+        navBar.addView(col, LinearLayout.LayoutParams(0, WRAP, 1f))
+        navIconViews.add(icon)
+        navLabels.add(text)
+    }
+
+    private fun findScrollView(view: View?): ScrollView? {
+        if (view is ScrollView) return view
+        if (view is ViewGroup) {
+            for (i in 0 until view.childCount) {
+                findScrollView(view.getChildAt(i))?.let { return it }
+            }
+        }
+        return null
+    }
+
+    internal fun rememberTabScroll() {
+        if (currentDetail == null && subPage == null) {
+            findScrollView(content.getChildAt(0))?.let {
+                tabScrollOffsets[currentTab] = it.scrollY
+            }
+        }
+    }
+
+    internal fun setTab(index: Int) {
+        rememberTabScroll()
+        if (index != 1) {
+            myGamesSelecting = false
+            myGamesSelected.clear()
+        }
+        val changingTab = index != currentTab || currentDetail != null || subPage != null
+        currentTab = index
+        currentDetail = null
+        subPage = null
+        subPageHistory.clear()
+        for (i in navIconViews.indices) {
+            val selected = i == index
+            // 游戏库：选中/未选中都用同一套实心三条，只改颜色深浅（同粗细）
+            navIconViews[i].setImageResource(
+                if (i == 0) navOn[0] else if (selected) navOn[i] else navOff[i]
+            )
+            val tint = when {
+                i == 0 -> if (selected) Palette.PRIMARY else Palette.NAV_IDLE
+                selected -> Palette.PRIMARY
+                else -> Palette.TEXT2
+            }
+            navIconViews[i].imageTintList = ColorStateList.valueOf(tint)
+            navLabels[i].setTextColor(if (selected) Palette.PRIMARY else Palette.TEXT2)
+            (navBar.getChildAt(i) as? View)?.isSelected = selected
+        }
+        val view = when (index) {
+            0 -> libraryView()
+            1 -> myGamesView()
+            2 -> favoritesView()
+            else -> settingsView()
+        }
+        content.getChildAt(0)?.animate()?.cancel()
+        content.removeAllViews()
+        content.addView(view, FrameLayout.LayoutParams(MATCH, MATCH))
+        view.post { findScrollView(view)?.scrollTo(0, tabScrollOffsets[index]) }
+        if (changingTab) {
+            view.animateTabIn()
+            if (motionEnabled()) {
+                val icon = navIconViews[index]
+                icon.scaleX = 0.88f
+                icon.scaleY = 0.88f
+                icon.animate().scaleX(1f).scaleY(1f).setDuration(220).start()
+            }
+        }
+    }
+
+    internal fun page(): Pair<ScrollView, LinearLayout> {
+        val scroll = ScrollView(this).apply {
+            isFillViewport = true
+            setBackgroundColor(Palette.BG)
+        }
+        val col = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20f), dp(18f), dp(20f), dp(28f))
+        }
+        scroll.addView(col, FrameLayout.LayoutParams(MATCH, WRAP))
+        return scroll to col
+    }
+
+    internal fun add(col: LinearLayout, v: View, top: Float = 0f, bottom: Float = 0f) {
+        val lp = LinearLayout.LayoutParams(MATCH, WRAP)
+        lp.topMargin = dp(top)
+        lp.bottomMargin = dp(bottom)
+        col.addView(v, lp)
+    }
+
+    internal fun addDivider(col: LinearLayout) {
+        col.addView(divider(), LinearLayout.LayoutParams(MATCH, dp(1f)))
+    }
+
+    internal fun addHeader(col: LinearLayout, title: String, subtitle: String) {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val texts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        texts.addView(tv(title, 30f, Palette.TEXT, true))
+        texts.addView(tv(subtitle, 13f, Palette.TEXT2).apply { setPadding(0, dp(4f), 0, 0) })
+        row.addView(texts, LinearLayout.LayoutParams(0, WRAP, 1f))
+        val logo = ImageView(this).apply {
+            setImageResource(R.drawable.logo)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+        }
+        row.addView(logo, LinearLayout.LayoutParams(dp(52f), dp(52f)))
+        add(col, row, 0f, 18f)
+    }
+
+    // ---------------- 安装 / 启动 / 卸载 ----------------
+
+    internal fun install(game: GameInfo) {
+        if (!game.builtin && game.download == null) {
+            pickFile()
+            return
+        }
+        if (installing) return toast("已有游戏正在安装")
+        installing = true
+        val downloading = game.download != null
+        val cancelled = AtomicBoolean(false)
+        val phase = AtomicReference(if (downloading) InstallPhase.DOWNLOAD else InstallPhase.INSTALL)
+        val progress: TaskProgressDialog? = if (downloading) showTaskProgress(
+            title = "下载 ${game.title}",
+            message = "正在连接下载源…",
+            indeterminate = true,
+            cancelLabel = "取消",
+            onCancel = { cancelled.set(true) }
+        ) else null
+        Thread {
+            val result = runCatching {
+                if (downloading) {
+                    installer.installDownload(
+                        game = game,
+                        progress = { value ->
+                            runOnUiThread {
+                                if (!isDestroyed && phase.get() == InstallPhase.DOWNLOAD) {
+                                    progress?.update("正在下载 ${value}%", value)
+                                }
+                            }
+                        },
+                        onPhase = { next ->
+                            val previous = phase.getAndSet(next)
+                            if (previous != next) {
+                                android.util.Log.i("ChildhoodInstall", "game=${game.id} phase=$next")
+                            }
+                            if (next != InstallPhase.DOWNLOAD && previous != next) runOnUiThread {
+                                if (!isDestroyed) {
+                                    // 进入校验/安装后不可取消，避免切换目录中途留下半成品。
+                                    progress?.disableCancel()
+                                    progress?.update(
+                                        if (next == InstallPhase.VERIFY) "正在校验安装包…" else "正在安装…",
+                                        null,
+                                        announce = true
+                                    )
+                                }
+                            }
+                        },
+                        isCancelled = { cancelled.get() }
+                    )
+                } else {
+                    installer.installBuiltin(game)
+                }
+            }
+            runOnUiThread {
+                installing = false
+                if (progress != null) closeTaskProgress(progress)
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                result.onSuccess {
+                    catalog = Catalog.load(this, installer)
+                    toast("已安装 ${game.title} ${it.version}")
+                    val installedGame = catalog.firstOrNull { it.id == game.id }
+                    if (currentDetail?.id == game.id && installedGame != null) showDetail(installedGame)
+                    else setTab(currentTab)
+                }.onFailure { error ->
+                    if (error is CancellationException) {
+                        toast(
+                            if (installer.isInstalled(game.id)) "已取消下载，已安装版本保持不变"
+                            else "已取消下载"
+                        )
+                    } else {
+                        val kept = if (installer.isInstalled(game.id)) {
+                            "\n已安装的版本会保留，可以继续游玩。"
+                        } else ""
+                        val title = when {
+                            phase.get() == InstallPhase.DOWNLOAD -> "下载失败"
+                            installer.isInstalled(game.id) -> "更新失败"
+                            else -> "安装失败"
+                        }
+                        showThemedDialog(
+                            title,
+                            friendlyErrorMessage(error) + kept,
+                            positive = "重试",
+                            negative = "取消",
+                            onPositive = { install(game) }
+                        )
+                    }
+                }
+            }
+        }.start()
+    }
+
+    /** 本地导入：读取进度可取消；校验/安装阶段不可取消；失败可重试同一个 URI。 */
+    internal fun importLocal(uri: Uri) {
+        if (installing) return toast("已有游戏正在安装，请稍候")
+        installing = true
+        lastImportUri = uri
+        val cancelled = AtomicBoolean(false)
+        val phase = AtomicReference(InstallPhase.READ)
+        val progress = showTaskProgress(
+            title = "导入数据包",
+            message = "正在读取所选文件…",
+            indeterminate = true,
+            cancelLabel = "取消",
+            onCancel = { cancelled.set(true) }
+        )
+        Thread {
+            val result = runCatching {
+                installer.installFromUri(
+                    uri = uri,
+                    onProgress = { copied, total ->
+                        runOnUiThread {
+                            if (!isDestroyed && phase.get() == InstallPhase.READ) {
+                                if (total > 0) {
+                                    val percent = ((copied * 100) / total).toInt().coerceIn(0, 100)
+                                    progress.update("正在读取所选文件… $percent%", percent)
+                                } else {
+                                    progress.update("正在读取所选文件… ${formatSize(copied)}", null)
+                                }
+                            }
+                        }
+                    },
+                    onPhase = { next ->
+                        val previous = phase.getAndSet(next)
+                        if (previous != next) {
+                            android.util.Log.i("ChildhoodImport", "phase=$next")
+                        }
+                        if ((next == InstallPhase.VERIFY || next == InstallPhase.INSTALL) &&
+                            previous != next
+                        ) {
+                            runOnUiThread {
+                                if (!isDestroyed) {
+                                    // 进入校验/安装后不可取消，避免切换游戏目录中途留下半成品。
+                                    progress.disableCancel()
+                                    progress.update(
+                                        if (next == InstallPhase.VERIFY) "正在校验安装包…" else "正在安装…",
+                                        null,
+                                        announce = true
+                                    )
+                                }
+                            }
+                        }
+                    },
+                    isCancelled = { cancelled.get() }
+                )
+            }
+            runOnUiThread {
+                installing = false
+                closeTaskProgress(progress)
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                result.onSuccess {
+                    lastImportUri = null
+                    catalog = Catalog.load(this, installer)
+                    toast(
+                        if (it.reinstalled) "已重新导入 ${it.gameId} ${it.version}"
+                        else "已导入 ${it.gameId} ${it.version}"
+                    )
+                    setTab(1)
+                }.onFailure { error ->
+                    if (error is CancellationException) {
+                        toast("已取消导入，现有游戏未受影响")
+                    } else {
+                        val kept = if (installer.installedIds().isNotEmpty()) {
+                            "\n已安装的游戏不会受影响。"
+                        } else ""
+                        showThemedDialog(
+                            "导入失败",
+                            friendlyErrorMessage(error) + kept,
+                            positive = "重试",
+                            negative = "取消",
+                            onPositive = {
+                                val retryUri = lastImportUri
+                                if (retryUri != null) importLocal(retryUri) else pickFile()
+                            }
+                        )
+                    }
+                }
+            }
+        }.start()
+    }
+
+    internal fun showTaskProgress(
+        title: String,
+        message: String,
+        indeterminate: Boolean = false,
+        cancelLabel: String? = null,
+        onCancel: (() -> Unit)? = null
+    ): TaskProgressDialog {
+        val dialog = TaskProgressDialog(this, title, message, indeterminate, cancelLabel, onCancel)
+        taskDialogs.add(dialog)
+        dialog.show()
+        return dialog
+    }
+
+    internal fun closeTaskProgress(dialog: TaskProgressDialog) {
+        taskDialogs.remove(dialog)
+        dialog.dismiss()
+    }
+
+    internal fun prepareInstall(apk: File) {
+        if (packageManager.canRequestPackageInstalls()) {
+            UpdateClient.openInstaller(this, apk)
+            return
+        }
+        showThemedDialog(
+            "允许安装更新",
+            "Android 需要授权童年存档发起安装。返回后由系统确认安装。",
+            positive = "前往系统设置", negative = "取消",
+            onNegative = { apk.delete() },
+            onPositive = {
+                pendingUpdate = apk
+                try {
+                    startActivityForResult(
+                        Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                            Uri.parse("package:$packageName")),
+                        REQ_UPDATE_PERMISSION
+                    )
+                } catch (_: android.content.ActivityNotFoundException) {
+                    pendingUpdate = null
+                    apk.delete()
+                    showThemedDialog("缺少安装权限入口", "请从 GitHub 发布页获取 APK。")
+                }
+            }
+        )
+    }
+
+    internal fun refreshCatalog(manual: Boolean = true) {
+        if (refreshingCatalog) {
+            if (manual) toast("正在刷新游戏目录")
+            return
+        }
+        refreshingCatalog = true
+        val progress = if (manual) showTaskProgress(
+            title = "刷新游戏目录",
+            message = "正在连接目录源…",
+            indeterminate = true
+        ) else null
+        Thread {
+            val result = runCatching { OnlineCatalog.refresh(applicationContext) }
+            runOnUiThread {
+                refreshingCatalog = false
+                if (progress != null) closeTaskProgress(progress)
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                result.onSuccess { count ->
+                    prefs.edit().putLong("catalogRefreshedAt", System.currentTimeMillis()).apply()
+                    catalog = Catalog.load(this, installer)
+                    val detail = currentDetail
+                    if (manual || (currentTab == 0 && detail == null && currentFocus !is android.widget.EditText)) {
+                        val updated = detail?.let { open -> catalog.firstOrNull { it.id == open.id } }
+                        if (updated != null) showDetail(updated) else setTab(currentTab)
+                    }
+                    if (manual) toast("目录已刷新，共 ${count} 款在线条目")
+                }.onFailure {
+                    if (manual) showThemedDialog(
+                        "刷新失败",
+                        "继续使用现有目录。\n${friendlyErrorMessage(it)}",
+                        positive = "重试",
+                        negative = "取消",
+                        onPositive = { refreshCatalog() }
+                    )
+                }
+            }
+        }.start()
+    }
+
+    internal fun pickFile() {
+        if (installing) return toast("已有游戏正在安装，请稍候")
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "*/*"
+        }
+        startActivityForResult(intent, REQ_PICK)
+    }
+
+    internal fun pickSaveBackup(export: Boolean) {
+        if (!export) {
+            openSaveBackupPicker(export = false)
+            return
+        }
+        if (preparingBackup) return
+        preparingBackup = true
+        Thread {
+            val result = runCatching { SaveBackup(File(filesDir, "saves")).export() }
+            runOnUiThread {
+                preparingBackup = false
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                result.onSuccess {
+                    pendingBackup = it
+                    openSaveBackupPicker(export = true)
+                }.onFailure {
+                    showThemedDialog("无法备份存档", friendlyErrorMessage(it))
+                }
+            }
+        }.start()
+    }
+
+    private fun openSaveBackupPicker(export: Boolean) {
+        val intent = Intent(if (export) Intent.ACTION_CREATE_DOCUMENT else Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = if (export) "application/json" else "*/*"
+            if (export) putExtra(Intent.EXTRA_TITLE, "childhood-save-backup.json")
+        }
+        startActivityForResult(intent, if (export) REQ_BACKUP_EXPORT else REQ_BACKUP_IMPORT)
+    }
+
+    private fun handleSaveBackup(uri: Uri, export: Boolean) {
+        val backup = SaveBackup(File(filesDir, "saves"))
+        val prepared = if (export) pendingBackup else null
+        if (export) pendingBackup = null
+        Thread {
+            val result = runCatching {
+                if (export) {
+                    val bytes = prepared ?: backup.export()
+                    val stream = contentResolver.openOutputStream(uri, "wt") ?: error("无法写入所选位置")
+                    stream.use { it.write(bytes) }
+                    emptyMap()
+                } else {
+                    val stream = contentResolver.openInputStream(uri) ?: error("无法读取备份文件")
+                    stream.use { SaveBackup.parse(it) }
+                }
+            }
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                result.onSuccess { games ->
+                    if (export) toast("Flash 存档已备份")
+                    else showThemedDialog(
+                        "恢复 Flash 存档",
+                        "备份包含 ${games.size} 款游戏的存档。继续会替换这些游戏的本地存档。",
+                        positive = "恢复",
+                        negative = "取消",
+                        onPositive = {
+                            Thread {
+                                val restored = backup.restore(games)
+                                runOnUiThread {
+                                    if (!isFinishing && !isDestroyed) {
+                                        val details = if (restored.failed.isEmpty()) ""
+                                            else "\n恢复失败的游戏：${restored.failed.joinToString()}"
+                                        showThemedDialog("恢复结果", "已恢复 ${restored.restored} 款游戏的存档。$details")
+                                    }
+                                }
+                            }.start()
+                        }
+                    )
+                }.onFailure {
+                    showThemedDialog("存档操作失败", friendlyErrorMessage(it))
+                }
+            }
+        }.start()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQ_UPDATE_PERMISSION) {
+            val apk = pendingUpdate
+            pendingUpdate = null
+            if (apk == null || !apk.isFile) {
+                toast("更新文件已失效，请重新检查更新")
+                return
+            }
+            if (packageManager.canRequestPackageInstalls()) UpdateClient.openInstaller(this, apk)
+            else {
+                apk.delete()
+                toast("系统未授权安装")
+            }
+            return
+        }
+        if (resultCode != RESULT_OK) {
+            if (requestCode == REQ_BACKUP_EXPORT) pendingBackup = null
+            return
+        }
+        if (requestCode == REQ_BACKUP_EXPORT || requestCode == REQ_BACKUP_IMPORT) {
+            val uri = data?.data ?: return
+            handleSaveBackup(uri, export = requestCode == REQ_BACKUP_EXPORT)
+            return
+        }
+        if (requestCode == REQ_PICK) {
+            val uri: Uri = data?.data ?: return
+            importLocal(uri)
+        }
+    }
+
+    internal fun launchGame(id: String) {
+        startActivity(Intent(this, GameActivity::class.java).putExtra("gameId", id))
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        if (subPage != null) {
+            goBackSubPage()
+            return
+        }
+        if (currentDetail != null) {
+            setTab(currentTab)
+            return
+        }
+        if (myGamesSelecting) {
+            exitMyGamesSelection()
+            return
+        }
+        super.onBackPressed()
+    }
+
+    internal fun confirmUninstall(game: GameInfo) {
+        showThemedDialog(
+            title = "卸载 ${game.title}",
+            message = "将删除游戏包，默认保留存档与收藏。",
+            positive = "卸载",
+            negative = "取消",
+            onPositive = {
+                installer.uninstall(game.id)
+                catalog = Catalog.load(this, installer)
+                toast("已卸载")
+                setTab(currentTab)
+            }
+        )
+    }
+
+    // ---------------- 收藏 / 工具 ----------------
+
+    internal fun favoriteIds(): Set<String> = prefs.getStringSet("favorites", emptySet()) ?: emptySet()
+
+    internal fun isFavorite(id: String): Boolean = id in favoriteIds()
+
+    internal fun toggleFavorite(id: String) {
+        val s = favoriteIds().toMutableSet()
+        if (!s.add(id)) s.remove(id)
+        prefs.edit().putStringSet("favorites", s).apply()
+    }
+
+    internal fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+
+    companion object {
+        private const val REQ_PICK = 1001
+        private const val REQ_BACKUP_EXPORT = 1002
+        private const val REQ_BACKUP_IMPORT = 1003
+        private const val REQ_UPDATE_PERMISSION = 1004
+    }
+}

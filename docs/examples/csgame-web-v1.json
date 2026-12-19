@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "gameId": "demo",
+  "version": "1.0.0",
+  "versionCode": 10000,
+  "title": { "zh-CN": "示例游戏" },
+  "runtime": { "id": "web-js", "entry": "game/index.html" },
+  "display": { "orientation": "any" },
+  "capabilities": { "pause": true, "nativeSave": false, "snapshot": false }
+}

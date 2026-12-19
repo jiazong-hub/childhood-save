@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="icon" href="data:,">
+<title>Flash Game</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  /* 禁止网页选字。SWF 内的文本选择由原版 Flash 内容和 Ruffle 处理。 */
+  #stage { position: fixed; inset: 0; -webkit-user-select: none; user-select: none; }
+  #stage ruffle-player { width: 100%; height: 100%; display: block; }
+</style>
+<script>
+  var playbackPaused = false;
+  var playerApi;
+  function syncPlayback() {
+    if (!playerApi) return;
+    if (playbackPaused) playerApi.suspend();
+    else if (playerApi.suspended) playerApi.resume();
+  }
+  window.__childhoodSetPaused = function (paused) {
+    playbackPaused = paused;
+    syncPlayback();
+  };
+
+  window.RufflePlayer = window.RufflePlayer || {};
+  window.RufflePlayer.config = {
+    autoplay: "on",
+    unmuteOverlay: "hidden",
+    splashScreen: false,
+    letterbox: "on",
+    scale: "showAll",
+    quality: "high",
+    preferredRenderer: "canvas",
+    logLevel: "error"
+  };
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<script src="/ruffle/ruffle.js"></script>
+<script>
+  // 供原生侧在暂停/退出时导出 localStorage（Ruffle 的 SharedObject 存储）。
+  window.__childhoodSave = function () {
+    var out = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (key !== null) out[key] = localStorage.getItem(key);
+      }
+    } catch (e) {}
+    return JSON.stringify(out);
+  };
+
+  function startGame() {
+    var params = new URLSearchParams(location.search);
+    var swf = params.get("swf");
+    if (!swf) return;
+    var ruffle = window.RufflePlayer.newest();
+    var player = ruffle.createPlayer();
+    player.style.width = "100%";
+    player.style.height = "100%";
+    document.getElementById("stage").appendChild(player);
+    playerApi = player.ruffle();
+    playerApi.load(swf).then(syncPlayback);
+  }
+
+  // 先把上次保存的 localStorage 写回，再启动 SWF；没有存档时服务器返回 {}。
+  function boot() {
+    fetch("/saves/storage.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (data) {
+        // 所有 Flash 游戏共用同一个虚拟源；先清空，再只回填本游戏存档，避免串档。
+        try { localStorage.clear(); } catch (e) {}
+        for (var key in data) {
+          if (Object.prototype.hasOwnProperty.call(data, key)) {
+            localStorage.setItem(key, data[key]);
+          }
+        }
+      })
+      .catch(function () {})
+      .then(startGame);
+  }
+
+  boot();
+</script>
+</body>
+</html>
