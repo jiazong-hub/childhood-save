@@ -2,6 +2,9 @@
 
 > **当前采用基线（2026-12-19 用户确认）**：0.1.16-test / 0.1.17-test 已作废，回到 0.1.15-test 并继续基于该版开发。
 > 源码已恢复 0.1.15 的完整等比封面；0.1.16/17 的产物移到 `dist/void/`，其验收文档只保留为作废记录。
+> **GitHub 发布**：本版本已作为正式签名的 **0.1.15（versionCode 16）** 发布到
+> <https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.15>；发布构建与 GitHub 实测见
+> [VERIFICATION-GITHUB-0.1.15.md](VERIFICATION-GITHUB-0.1.15.md)。
 
 日期：2026-12-19  
 版本：`0.1.15-test` / versionCode 16（debug 签名）  
@@ -52,3 +55,15 @@
   完整等比、无放大/无上下/无左右裁切：见 [detail-cover-reverted.png](screenshots/0.1.15/detail-cover-reverted.png)。
 - `dist/childhood-save-launcher-preview-debug.apk` 已指回 0.1.15；0.1.16/17 的 6 个 APK 在 `dist/void/`（勿分发）。
 - 0.1.15 后续的小版本号尚未定；重新动工前先在本页记录改动。
+
+## GitHub 正式签名发布（2026-12-19）
+
+- 正式签名包（versionName `0.1.15`、versionCode 16、非 debuggable、v2 签名、证书 `673409a9…ed286`）：
+  `dist/childhood-save-0.1.15.apk`，8,701,916 字节，SHA-256 `6d8d807296e9fb24a94d8f59262517a4054acb4f470261d62fddaf16a56f8faf`。
+- 已上传到 GitHub Release `v0.1.15`：`childhood-save-0.1.15.apk` 与 `snowcraft-1.0.1.csgame`；
+  仓库 `main` 含 `catalog.json` / `launcher.json`，源码提交 `d9e7544`、元数据提交 `45d809e`。
+- 模拟器实测正式签名版：在线目录同步后 SnowCraft 显示「下载」，通过 GitHub Release 地址下载安装 1.0.1；
+  详情显示已安装 1.0.1、可启动并退出（暂停菜单正常）；关于页显示版本 0.1.15·build 16、源代码、检查更新；
+  检查更新返回「当前版本 0.1.15 已是最新版本。」；源代码打开 Chrome。
+- 正式签名版真机复测、以及下一版本的真实启动器升级下载仍待做；详见
+  [VERIFICATION-GITHUB-0.1.15.md](VERIFICATION-GITHUB-0.1.15.md)。

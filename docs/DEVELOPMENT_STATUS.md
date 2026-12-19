@@ -6,6 +6,20 @@
 
 最新基线、验证与下一批任务见 [DeepSeek Harness 交接](HANDOFF_DEEPSEEK.md)。
 
+### 0.1.15 GitHub 正式发布（2026-12-19，最新）
+
+- 仓库：<https://github.com/jiazong-hub/childhood-save>（Public，main）；首次提交 `d9e7544`（120 文件），
+  `catalog.json`/`launcher.json` 提交 `45d809e`；Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.15>。
+- 正式签名版 **0.1.15 / versionCode 16**：`dist/childhood-save-0.1.15.apk` 8,701,916 字节，SHA-256
+  `6d8d807296e9fb24a94d8f59262517a4054acb4f470261d62fddaf16a56f8faf`，v2，证书 `673409a9…ed286`；
+  内嵌 GitHub source/catalog/launcher 三地址；26 单测、lint 0/10。Release 资产只有该 APK 与 `snowcraft-1.0.1.csgame`。
+- 模拟器实测（Android 15）：全新装正式版 → 目录刷新出现 SnowCraft「下载」→ GitHub Release 下载/校验/安装 1.0.1 →
+  详情已安装版本 1.0.1 → 开始游戏 → 暂停菜单 → 退出；关于页有源代码、检查更新；检查更新经重试返回
+  「当前版本 0.1.15 已是最新版本。」。模拟器网络偶发慢/超时，重试后成功。详见 [VERIFICATION-GITHUB-0.1.15.md](VERIFICATION-GITHUB-0.1.15.md)。
+- 公开仓库未纳入 `docs/screenshots/`、`games-src/snowcraft-remaster/`、`dist/`、`build/`、签名文件；
+  `.github/workflows` 因 gh OAuth 缺 workflow scope 未推送。**未上传**签名密钥/口令/原版 1.0.0 包。
+- 待做：正式签名版真机复测；下一版本真实启动器升级下载实测；素材审计后再决定是否公开历史截图/重制目录。
+
 ### 0.1.15-test 为当前采用基线（2026-12-19 回退确认）
 
 - 用户明确：**0.1.16-test、0.1.17-test 作废**，回到 **0.1.15-test（versionCode 16）** 并继续基于该版开发。

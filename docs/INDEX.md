@@ -1,6 +1,6 @@
 # 文档索引
 
-更新：2026-12-18  
+更新：2026-12-19  
 用途：让后续开发者/接手者尽快知道该读哪份文档、哪些文档还缺。
 
 ## 先读
@@ -8,6 +8,7 @@
 | 文档 | 用途 | 状态 |
 |---|---|---|
 | [HANDOFF_DEEPSEEK.md](HANDOFF_DEEPSEEK.md) | 当前基线、验证、待办和发布交接 | **优先阅读** |
+| [VERIFICATION-GITHUB-0.1.15.md](VERIFICATION-GITHUB-0.1.15.md) | GitHub 正式发布验收：签名构建、raw JSON、Release 下载、关于页检查更新/源代码 | **最新发布记录** |
 | [VERIFICATION-0.1.15.md](VERIFICATION-0.1.15.md) | 详情收藏心形改为与底栏同源矢量图标；完整等比封面 976×525（当前采用） | **最新验收记录 / 当前基线** |
 | [VERIFICATION-0.1.17.md](VERIFICATION-0.1.17.md) | 封面顶部对齐 + 1.175× 轻缩放取景 | **已作废**（只作历史记录） |
 | [VERIFICATION-0.1.16.md](VERIFICATION-0.1.16.md) | 封面 2.18:1 顶对齐裁切 | **已作废**（只作历史记录） |
@@ -16,7 +17,7 @@
 | [AUDIT-0.1.12.md](AUDIT-0.1.12.md) | 全量复审：逐页走查、已修/未修问题、设置文案原文、成熟度结论 | 最近一次全量审查 |
 | [VERIFICATION-0.1.11.md](VERIFICATION-0.1.11.md) | 0.1.11 已实现 / 已实测 / 待实测、截图索引、签名验证 | 历史验收 |
 | [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) | 真实开发状态、已完成/未完成、阻塞点（下方旧盘点保留为历史） | **当前有效（顶部最新）** |
-| [RELEASE.md](RELEASE.md) | 发布构建、签名、清单工具与 0.1.13 验证 | **当前有效** |
+| [RELEASE.md](RELEASE.md) | 发布构建、签名、清单工具与 GitHub 发布命令 | **当前有效** |
 | [INSTALL.md](INSTALL.md) | APK 与 `.csgame` 的安装/导入说明 | 当前有效 |
 | [CSGAME-v1.md](CSGAME-v1.md) | 数据包规范（含 intro/highlights）、Flash/Web 样板和验收清单 | **当前有效** |
 | [ASSET_POLICY.md](ASSET_POLICY.md) | 原版素材/第三方/再分发边界 | **当前有效；公开前必须审计** |
@@ -41,23 +42,26 @@
 
 ## 仍缺的文档/事项
 
-1. **CHANGELOG.md**：还没有统一变更日志；本轮记录在 [VERIFICATION-0.1.13.md](VERIFICATION-0.1.13.md)。
-2. **真机验收记录**：只有模拟器结果；见 VERIFICATION-0.1.13.md 待实测表。
-3. **公开仓库**：尚无 GitHub 仓库/凭据；LICENSE 已定为 GPL-3.0；`RELEASE.md` 有发布步骤。
-4. **公开素材审计**：`docs/screenshots/` 历史图、`games-src/snowcraft-remaster/game/art-ref/` 的用户提供 SVG 需确认分发权。
-5. **M4 / 北京浮生记**：尚未开始。
-6. **J2ME**：只有外部基线，未集成；单 APK 方案未定。
+1. **CHANGELOG.md**：还没有统一变更日志；0.1.15 记录在 [RELEASE-NOTES-0.1.15.md](RELEASE-NOTES-0.1.15.md)。
+2. **真机复测**：0.1.15-test 调试包与 1.0.1 数据包已真机验收；**正式签名 0.1.15 只做了模拟器验证**，需真机复测（与调试签名不能覆盖安装）。
+3. **GitHub**：仓库 <https://github.com/jiazong-hub/childhood-save>、Release `v0.1.15`、`catalog.json`/`launcher.json` 已上线；`.github/workflows` 因缺 workflow scope 未推送。
+4. **公开素材审计**：公开仓库暂排除了 `docs/screenshots/` 与 `games-src/snowcraft-remaster/`（含用户提供 SVG）——详见 [ASSET_POLICY.md](ASSET_POLICY.md)。
+5. **启动器自更新**：只有 v0.1.15 一个 Release，真实升级下载要等下一版 versionCode>16 实测。
+6. **M4 / 北京浮生记**：尚未开始。
+7. **J2ME**：只有外部基线，未集成；单 APK 方案未定。
 
 ## 构建/产物位置
 
 - 源码：`D:\童年存档\childhood-save`（构建用 `S:\childhood-save` 映射）
-- 最近测试 APK（当前采用）：`dist/childhood-save-0.1.15-test-debug.apk`（= `dist/childhood-save-launcher-preview-debug.apk`）
+- 正式发布 APK（GitHub Release v0.1.15）：`dist/childhood-save-0.1.15.apk`，8,701,916 字节，SHA-256 `6d8d8072…a56f8faf`
+- 本地测试包：`dist/childhood-save-0.1.15-test-debug.apk`（= `dist/childhood-save-launcher-preview-debug.apk`，debug 签名）
 - 未签名 release：`dist/childhood-save-0.1.15-test-release-unsigned.apk`（检查用）
 - 签名验证包（非发布附件）：`dist/childhood-save-0.1.15-test-release-signed.apk`
 - 已作废的 0.1.16/0.1.17 六个 APK：`dist/void/`（只留历史，勿分发）
 - 新版 SnowCraft 资料包：`D:\童年存档\local\snowcraft-1.0.1.csgame`（= `dist/snowcraft-1.0.1.csgame`，SWF 同原版）
 - 原版 SnowCraft 包：`D:\童年存档\local\snowcraft.csgame`（本地，不入库）
 - QA 备份：`D:\童年存档\qa-0.1.11\`…`qa-0.1.17\`（不入库；0.1.16/17 为作废记录）；发行密钥：`D:\童年存档\release-signing\`（不入库）
+- GitHub 发布 URL：`https://github.com/jiazong-hub/childhood-save`；raw 元数据在 `main` 根的 `catalog.json` / `launcher.json`
 
 ## 维护规则
 

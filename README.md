@@ -2,11 +2,13 @@
 
 Android 经典游戏收藏馆与管理启动器。启动器本身不预装游戏，游戏以独立 `.csgame` 数据包安装、启动、更新与卸载；安装后完全离线运行。Flash 游戏由内置的 Ruffle 运行时执行。
 
-**当前测试版本：`0.1.15-test`（versionCode 16）。** 26 项 JVM 单测通过；`:app:assembleDebug`、`:app:assembleRelease`、`:app:lintRelease` 通过。
-Android 15 / API 35（Pixel_6 AVD）上完成了本轮回归。**尚未公开发布**：真实 GitHub 源、正式发布版本号和真机验收仍待完成，公开源码前还要做素材审计。
+**当前发布版本：`0.1.15`（versionCode 16，正式签名）。** 26 项 JVM 单测通过；`:app:assembleDebug`、`:app:assembleRelease`、`:app:lintRelease` 通过。
 
-- 最新测试 APK：`dist/childhood-save-0.1.15-test-debug.apk`（= `dist/childhood-save-launcher-preview-debug.apk`）
-- 0.1.15 验收记录（详情收藏心形统一为底栏矢量图标；完整等比封面 976×525）：[docs/VERIFICATION-0.1.15.md](docs/VERIFICATION-0.1.15.md)
+- GitHub 仓库：<https://github.com/jiazong-hub/childhood-save>；Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.15>
+- 发布说明与校验：[docs/RELEASE-NOTES-0.1.15.md](docs/RELEASE-NOTES-0.1.15.md)
+- GitHub 发布验证（正式签名 APK、raw 目录/更新清单、真实下载与检查更新）：[docs/VERIFICATION-GITHUB-0.1.15.md](docs/VERIFICATION-GITHUB-0.1.15.md)
+- 0.1.15 验收记录（心形统一、完整等比封面、0.1.14 的返回按钮/长按多选/设置精简）：[docs/VERIFICATION-0.1.15.md](docs/VERIFICATION-0.1.15.md)
+- 本地调试包仍为 `dist/childhood-save-0.1.15-test-debug.apk`（versionName `0.1.15-test`，调试签名；与正式签名版不能互相覆盖）
 - **0.1.16-test / 0.1.17-test 已作废**（封面裁切实验被用户否决；产物已移入 `dist/void/`，文档标记为作废；当前采用并继续基于 0.1.15 开发）
 - 0.1.14 真机反馈修复（封面、长按多选卸载、设置精简、去重、返回按钮）：[docs/VERIFICATION-0.1.14.md](docs/VERIFICATION-0.1.14.md)
 - 0.1.13 验收记录（本地导入闭环、关于/隐私/GPL 页面、简介、字体自适应、动效）：[docs/VERIFICATION-0.1.13.md](docs/VERIFICATION-0.1.13.md)
@@ -18,7 +20,7 @@ Android 15 / API 35（Pixel_6 AVD）上完成了本轮回归。**尚未公开发
 
 - 四个一级页面：游戏库 / 我的游戏 / 收藏 / 设置；5 套主题；搜索与平台筛选、列表位置保留。
 - `.csgame` v1：ZIP 路径/条目/体积校验 → staging 解压 → 原子切换；SAF 本地导入；同版本重装、拒绝降级、损坏包保留旧版、卸载保留 `saves/<gameId>`。
-- 在线目录（手动/首次刷新、离线缓存、封面与包下载、SHA-256 校验与更新）与启动器更新清单（GitHub Releases、APK 大小/SHA-256/标识/版本/签名核对后交系统安装）。地址通过 Gradle 属性在构建时配置；未配置时不显示入口。
+- 在线目录（手动/首次刷新、离线缓存、包下载、SHA-256 校验与更新）与启动器更新清单（GitHub Releases、APK 大小/SHA-256/标识/版本/签名核对后交系统安装）。0.1.15 正式包已接入 GitHub `catalog.json` 与 `launcher.json`。
 - `flash-ruffle`：Ruffle 自托管、WebViewAssetLoader 本地 HTTPS 源、原版 SWF 等比完整舞台、Flash 存档写入 `saves/<gameId>/storage.json`。
 - `web-js`：每个游戏 ID 使用隔离的本地 HTTPS 源，支持 localStorage；早期 `file://` 存储不自动迁移。
 - 暂停菜单：横竖屏统一为竖排「继续游戏 → 重新开始 → 退出游戏」，居中限宽 360 dp，2 倍字体下已验证三个动作。
@@ -43,14 +45,17 @@ Set-Location S:\childhood-save
 
 - Debug 产物：`app/build/outputs/apk/debug/app-debug.apk`（含 Ruffle 与仅调试用的自研 Demo）。
 - Release：`:app:assembleRelease`。正式签名通过环境变量 `CHILDHOOD_RELEASE_KEYSTORE`、`CHILDHOOD_RELEASE_STORE_PASSWORD`、`CHILDHOOD_RELEASE_KEY_ALIAS`、`CHILDHOOD_RELEASE_KEY_PASSWORD` 提供（见 [RELEASE.md](docs/RELEASE.md)）。未配置时产出未签名检查用 APK。
-- 在线地址用 `-PchildhoodCatalogUrl=https://…/catalog.json`、`-PchildhoodLauncherUpdateUrl=https://…/launcher.json`；未配置时相应入口不显示。当前没有正式源地址。
-- 关于页源码地址用 `-PchildhoodSourceUrl=https://github.com/…`；未配置时不显示该行。
+- 正式包用的地址：`-PchildhoodCatalogUrl=https://raw.githubusercontent.com/jiazong-hub/childhood-save/main/catalog.json`、
+  `-PchildhoodLauncherUpdateUrl=https://raw.githubusercontent.com/jiazong-hub/childhood-save/main/launcher.json`；
+  未配置时相应入口不显示。
+- 关于页源码地址用 `-PchildhoodSourceUrl=https://github.com/jiazong-hub/childhood-save`；未配置时不显示该行。
 
 ## 数据包与本地原版包
 
 规范见 [docs/CSGAME-v1.md](docs/CSGAME-v1.md)。`.csgame` 是 ZIP，根目录有 `manifest.json`，运行文件在 `game/`，可选封面与说明。
-《打雪仗》原版包只在本机 `D:\童年存档\local\snowcraft.csgame`（版权归 Nicholson NY，**不进入仓库与 APK**）。
-在「游戏库 → SnowCraft → 本地导入」或「我的游戏 → 本地导入」选择它即可；覆盖升级会保留该包。
+源码仓库与启动器 APK 不包含游戏数据；SnowCraft 1.0.1 数据包作为 v0.1.15 的 GitHub Release 附件分发
+（`snowcraft-1.0.1.csgame`，SHA-256 `a4b3be22…c59dec37`）。游戏库同步在线目录后可直接点「下载」；
+也可以用「游戏库 → SnowCraft → 本地导入」或「我的游戏 → 本地导入」安装已有的数据包。
 
 ## 目录结构
 
@@ -62,7 +67,7 @@ app/                         Android 应用（Kotlin）
   src/debug/assets/          仅调试的自研 demo.csgame
   src/test/java/...          JVM 单测（当前 26 项）
 games-src/demo/              自研 Web Demo 源码
-games-src/snowcraft-remaster/  历史重制源码（当前路线暂停，不随 release 构建）
+games-src/snowcraft-remaster/  历史重制源码（当前路线暂停，不随 release 构建；公开仓库未纳入）
 tools/                       打包、目录/清单生成脚本
 docs/                        交接、验收、规范、历史记录；screenshots/
 dist/                        本地构建/交付副本（不入库）
@@ -73,5 +78,5 @@ dist/                        本地构建/交付副本（不入库）
 - **本应用源代码、界面与自研示例游戏以 GNU General Public License v3.0 (GPL-3.0) 发布**，Copyright © 2026 童年的你；见根目录 [LICENSE](LICENSE)。GPL 不适用于游戏中属于原作者的第三方素材。
 - 仓库不包含原版 SWF、原版数据包或重制包；release 构建拒绝 `src` 非 debug 资源目录内的 `.csgame`/`.swf`。
 - Ruffle 许可与第三方组件见 [THIRD_PARTY.md](THIRD_PARTY.md)。
-- **公开源码前必须审计** `docs/screenshots/` 的历史截图和 `games-src/snowcraft-remaster/game/art-ref/` 的用户提供 SVG；详见 [docs/ASSET_POLICY.md](docs/ASSET_POLICY.md)。
+- **公开仓库暂未纳入** `docs/screenshots/` 的历史截图和 `games-src/snowcraft-remaster/`（含用户提供 SVG）；详见 [docs/ASSET_POLICY.md](docs/ASSET_POLICY.md)。因此这些文档链接在 GitHub 上不可用，属正常现象。
 - 发行密钥在本机仓库外 `D:\童年存档\release-signing\`，未入库；用户已确认并已备份。

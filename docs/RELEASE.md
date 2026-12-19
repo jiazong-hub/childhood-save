@@ -2,6 +2,22 @@
 
 正式分发使用 GitHub Releases。源码和 APK 的素材范围见 [素材政策](ASSET_POLICY.md)。
 
+## 0.1.15 GitHub 正式发布（2026-12-19，最新）
+
+- 仓库：<https://github.com/jiazong-hub/childhood-save>（Public，main），Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.15>。
+- 正式签名版：`dist/childhood-save-0.1.15.apk`（Release 资产 `childhood-save-0.1.15.apk`，8,701,916 字节，
+  SHA-256 `6d8d807296e9fb24a94d8f59262517a4054acb4f470261d62fddaf16a56f8faf`，versionName 0.1.15 / versionCode 16，
+  非 debuggable，v2，证书 `673409a9…ed286`）。数据包附件 `snowcraft-1.0.1.csgame`（796,342 字节，`a4b3be22…c59dec37`）。
+- 正式包构建参数：`-PchildhoodVersionCode=16 -PchildhoodVersionName=0.1.15`，
+  `-PchildhoodCatalogUrl=https://raw.githubusercontent.com/jiazong-hub/childhood-save/main/catalog.json`，
+  `-PchildhoodLauncherUpdateUrl=https://raw.githubusercontent.com/jiazong-hub/childhood-save/main/launcher.json`，
+  `-PchildhoodSourceUrl=https://github.com/jiazong-hub/childhood-save`；用发行密钥签名。
+- 仓库根 `catalog.json`（SnowCraft 1.0.1 在线条目，无 coverAsset）与 `launcher.json`（v0.1.15 更新清单）由 tools 生成后提交；
+  提交 `d9e7544`（初始源码，120 文件）+ `45d809e`（两个 JSON）。
+- 实测记录：[VERIFICATION-GITHUB-0.1.15.md](VERIFICATION-GITHUB-0.1.15.md)。待做：正式签名版真机复测、下一版实际启动器更新下载。
+- 公开仓库未纳入 `docs/screenshots/`、`games-src/snowcraft-remaster/`、`dist/`、`build/`、签名文件；
+  `.github/workflows` 因 gh OAuth 无 workflow scope 未推送。**签名密钥/口令/原版 1.0.0 包绝不上传。**
+
 ## 0.1.15-test 当前采用基线（2026-12-19 回退确认）
 
 - 用户确认：**0.1.16-test、0.1.17-test 作废**，继续以 **0.1.15-test / versionCode 16** 为当前版本开发。
