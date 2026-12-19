@@ -42,7 +42,7 @@ private fun MainActivity.renderSubPage(back: Boolean) {
         SubPage.GPL3 -> documentPageView("GNU GPL v3.0", "legal/GPL-3.0.txt")
         SubPage.APACHE2 -> documentPageView("Apache License 2.0", "legal/APACHE-2.0.txt")
         SubPage.RUFFLE_MIT -> documentPageView("Ruffle MIT License", "legal/RUFFLE-MIT.txt")
-        SubPage.THIRD_PARTY -> documentPageView("第三方组件说明", "legal/THIRD_PARTY.md")
+        SubPage.THIRD_PARTY -> documentPageView(tr("第三方组件说明"), "legal/THIRD_PARTY.md")
     }
     content.removeAllViews()
     content.addView(view, FrameLayout.LayoutParams(MATCH, MATCH))
@@ -63,7 +63,7 @@ private fun MainActivity.subPageScaffold(title: String, build: (LinearLayout) ->
     return scroll
 }
 
-private fun MainActivity.aboutPageView(): View = subPageScaffold("关于") { col ->
+private fun MainActivity.aboutPageView(): View = subPageScaffold(tr("关于")) { col ->
     val info = packageManager.getPackageInfo(packageName, 0)
     val version = info.versionName.orEmpty()
     val code = info.longVersionCode
@@ -76,7 +76,7 @@ private fun MainActivity.aboutPageView(): View = subPageScaffold("关于") { col
         logo,
         LinearLayout.LayoutParams(dp(92f), dp(92f)).apply { gravity = Gravity.CENTER_HORIZONTAL }
     )
-    add(col, tv("童年存档", 28f, Palette.TEXT, true).apply { gravity = Gravity.CENTER }, 12f, 0f)
+    add(col, tv(tr("童年存档"), 28f, Palette.TEXT, true).apply { gravity = Gravity.CENTER }, 12f, 0f)
     add(
         col,
         tv("CHILDHOOD SAVE", 12f, Palette.TEXT2).apply {
@@ -85,9 +85,9 @@ private fun MainActivity.aboutPageView(): View = subPageScaffold("关于") { col
         },
         4f, 0f
     )
-    add(col, tv("童年已存档，快乐可继续。", 13f, Palette.TEXT2).apply { gravity = Gravity.CENTER }, 10f, 0f)
+    add(col, tv(tr("童年已存档，快乐可继续。"), 13f, Palette.TEXT2).apply { gravity = Gravity.CENTER }, 10f, 0f)
 
-    val pill = tv("版本 $version · build $code", 12f, Palette.PRIMARY, true).apply {
+    val pill = tv(trf("版本 {0} · build {1}", version, code), 12f, Palette.PRIMARY, true).apply {
         gravity = Gravity.CENTER
         background = rounded(Palette.CHIP, 20f)
         setPadding(dp(14f), dp(6f), dp(14f), dp(6f))
@@ -111,23 +111,19 @@ private fun MainActivity.aboutPageView(): View = subPageScaffold("关于") { col
     add(col, intentCard, 20f, 0f)
 
     val infoCard = aboutCard()
-    addAboutRow(infoCard, "开发者", LegalContent.DEVELOPER)
+    addAboutRow(infoCard, tr("开发者"), LegalContent.DEVELOPER)
     addAboutDivider(infoCard)
-    addAboutRow(infoCard, "联系邮箱", LegalContent.CONTACT_EMAIL) { openEmail() }
+    addAboutRow(infoCard, tr("联系邮箱"), LegalContent.CONTACT_EMAIL) { openEmail() }
     if (BuildConfig.SOURCE_URL.isNotBlank()) {
         addAboutDivider(infoCard)
-        addAboutRow(infoCard, "源代码", BuildConfig.SOURCE_URL) { openExternalUrl(BuildConfig.SOURCE_URL) }
-    }
-    if (UpdateClient.isConfigured) {
-        addAboutDivider(infoCard)
-        addAboutRow(infoCard, "检查更新", "当前版本 $version") { UpdateClient.check(this) }
+        addAboutRow(infoCard, tr("源代码"), BuildConfig.SOURCE_URL) { openExternalUrl(BuildConfig.SOURCE_URL) }
     }
     add(col, infoCard, 16f, 0f)
 
     val legalCard = aboutCard()
-    addAboutRow(legalCard, "隐私政策", "查看") { openSubPage(SubPage.PRIVACY) }
+    addAboutRow(legalCard, tr("隐私政策"), tr("查看")) { openSubPage(SubPage.PRIVACY) }
     addAboutDivider(legalCard)
-    addAboutRow(legalCard, "版权与开源许可", "查看") { openSubPage(SubPage.LICENSE) }
+    addAboutRow(legalCard, tr("版权与开源许可"), tr("查看")) { openSubPage(SubPage.LICENSE) }
     add(col, legalCard, 12f, 0f)
 
     add(
@@ -181,10 +177,14 @@ private fun MainActivity.addAboutRow(
     card.addView(row, LinearLayout.LayoutParams(MATCH, WRAP))
 }
 
-private fun MainActivity.privacyPageView(): View = subPageScaffold("隐私政策") { col ->
+private fun MainActivity.privacyPageView(): View = subPageScaffold(tr("隐私政策")) { col ->
     add(
         col,
-        tv("生效日期：${LegalContent.EFFECTIVE_DATE} · 版本 ${LegalContent.PRIVACY_VERSION}", 12f, Palette.TEXT2),
+        tv(
+            trf("生效日期：{0} · 版本 {1}", LegalContent.EFFECTIVE_DATE, LegalContent.PRIVACY_VERSION),
+            12f,
+            Palette.TEXT2
+        ),
         0f, 4f
     )
     add(
@@ -195,37 +195,37 @@ private fun MainActivity.privacyPageView(): View = subPageScaffold("隐私政策
     addInfoSections(col, LegalContent.PRIVACY_SECTIONS)
 }
 
-private fun MainActivity.licensePageView(): View = subPageScaffold("版权与开源许可") { col ->
+private fun MainActivity.licensePageView(): View = subPageScaffold(tr("版权与开源许可")) { col ->
     add(
         col,
-        tv("GNU General Public License v3.0 · Copyright © 2026 童年的你", 12f, Palette.TEXT2),
+        tv(tr("GNU General Public License v3.0 · Copyright © 2026 童年的你"), 12f, Palette.TEXT2),
         0f, 4f
     )
     addInfoSections(col, LegalContent.COPYRIGHT_SECTIONS)
-    add(col, tv("许可证与第三方文本", 17f, Palette.TEXT, true), 22f, 4f)
+    add(col, tv(tr("许可证与第三方文本"), 17f, Palette.TEXT, true), 22f, 4f)
     add(
         col,
-        actionButton("GNU GPL v3.0 许可证全文", filled = false) { openSubPage(SubPage.GPL3) },
+        actionButton(tr("GNU GPL v3.0 许可证全文"), filled = false) { openSubPage(SubPage.GPL3) },
         8f, 0f
     )
     add(
         col,
-        actionButton("Apache License 2.0 全文", filled = false) { openSubPage(SubPage.APACHE2) },
+        actionButton(tr("Apache License 2.0 全文"), filled = false) { openSubPage(SubPage.APACHE2) },
         8f, 0f
     )
     add(
         col,
-        actionButton("Ruffle MIT License 全文", filled = false) { openSubPage(SubPage.RUFFLE_MIT) },
+        actionButton(tr("Ruffle MIT License 全文"), filled = false) { openSubPage(SubPage.RUFFLE_MIT) },
         8f, 0f
     )
     add(
         col,
-        actionButton("第三方组件说明", filled = false) { openSubPage(SubPage.THIRD_PARTY) },
+        actionButton(tr("第三方组件说明"), filled = false) { openSubPage(SubPage.THIRD_PARTY) },
         8f, 22f
     )
 }
 
-private fun MainActivity.helpPageView(): View = subPageScaffold("导入与离线游玩") { col ->
+private fun MainActivity.helpPageView(): View = subPageScaffold(tr("导入与离线游玩")) { col ->
     addInfoSections(col, LegalContent.HELP_SECTIONS)
 }
 
@@ -233,7 +233,7 @@ private fun MainActivity.documentPageView(title: String, asset: String): View =
     subPageScaffold(title) { col ->
         val text = runCatching {
             assets.open(asset).bufferedReader(Charsets.UTF_8).use { it.readText() }
-        }.getOrElse { "无法加载文本。\n${friendlyErrorMessage(it)}" }
+        }.getOrElse { trf("无法加载文本。\n{0}", friendlyErrorMessage(it)) }
         add(
             col,
             tv(text, 12f, Palette.TEXT2).apply {
@@ -264,9 +264,9 @@ private fun MainActivity.openEmail() {
             Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${LegalContent.CONTACT_EMAIL}"))
         )
     } catch (_: ActivityNotFoundException) {
-        showThemedDialog("联系开发者", "请发送邮件至 ${LegalContent.CONTACT_EMAIL}")
+        showThemedDialog(tr("联系开发者"), trf("请发送邮件至 {0}", LegalContent.CONTACT_EMAIL))
     } catch (_: SecurityException) {
-        showThemedDialog("联系开发者", "请发送邮件至 ${LegalContent.CONTACT_EMAIL}")
+        showThemedDialog(tr("联系开发者"), trf("请发送邮件至 {0}", LegalContent.CONTACT_EMAIL))
     }
 }
 
@@ -274,6 +274,6 @@ private fun MainActivity.openExternalUrl(url: String) {
     try {
         startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
     } catch (_: ActivityNotFoundException) {
-        showThemedDialog("无法打开链接", url)
+        showThemedDialog(tr("无法打开链接"), url)
     }
 }

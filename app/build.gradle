@@ -24,8 +24,12 @@ android {
     defaultConfig {
         def catalogUrl = providers.gradleProperty("childhoodCatalogUrl").getOrElse("")
         buildConfigField "String", "CATALOG_URL", groovy.json.JsonOutput.toJson(catalogUrl)
+        def giteeCatalogUrl = providers.gradleProperty("childhoodGiteeCatalogUrl").getOrElse("")
+        buildConfigField "String", "GITEE_CATALOG_URL", groovy.json.JsonOutput.toJson(giteeCatalogUrl)
         def updateUrl = providers.gradleProperty("childhoodLauncherUpdateUrl").getOrElse("")
         buildConfigField "String", "LAUNCHER_UPDATE_URL", groovy.json.JsonOutput.toJson(updateUrl)
+        def giteeUpdateUrl = providers.gradleProperty("childhoodGiteeLauncherUpdateUrl").getOrElse("")
+        buildConfigField "String", "GITEE_LAUNCHER_UPDATE_URL", groovy.json.JsonOutput.toJson(giteeUpdateUrl)
         // 「关于」页的源代码地址；未配置时该行不显示。
         def sourceUrl = providers.gradleProperty("childhoodSourceUrl").getOrElse("")
         buildConfigField "String", "SOURCE_URL", groovy.json.JsonOutput.toJson(sourceUrl)

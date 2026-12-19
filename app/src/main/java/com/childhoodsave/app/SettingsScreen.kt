@@ -24,16 +24,58 @@ internal fun MainActivity.applyTheme(theme: ThemePalette) {
 
 internal fun MainActivity.settingsView(): View {
     val (scroll, col) = page()
-    addHeader(col, "设置", "外观与应用信息")
+    addHeader(col, tr("设置"), tr("外观与应用信息"))
 
-    add(col, sectionLabel("外观"), 2f, 2f)
-    add(col, infoRow("主题", ThemeManager.current.name) {
+    add(col, sectionLabel(tr("外观")), 2f, 2f)
+    add(col, infoRow(tr("主题"), themeDisplayName(ThemeManager.current.id)) {
         showThemePicker { applyTheme(it) }
     })
+    val languageSummary = when (LanguageManager.selected(this)) {
+        LanguageManager.CHINESE -> "简体中文"
+        LanguageManager.ENGLISH -> "English"
+        else -> tr("跟随系统")
+    }
+    add(col, infoRow(tr("语言"), languageSummary) {
+        showLanguagePicker { value ->
+            LanguageManager.setSelected(this, value)
+            recreate()
+        }
+    })
 
-    add(col, sectionLabel("应用信息"), 12f, 2f)
+    add(col, sectionLabel(tr("下载设置")), 12f, 2f)
+    add(
+        col,
+        infoRow(tr("数据源"), DownloadSourceSettings.selected(this).label()) {
+            showDownloadSourcePicker { value ->
+                DownloadSourceSettings.setSelected(this, value)
+                recreate()
+            }
+        }
+    )
+
+    add(col, sectionLabel(tr("应用信息")), 12f, 2f)
     val version = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
-    add(col, infoRow("关于童年存档", version) { openSubPage(SubPage.ABOUT) })
+    val pendingUpdate = UpdateState.launcherUpdate
+    if (UpdateClient.isConfigured) {
+        add(
+            col,
+            infoRow(
+                tr("检查更新"),
+                if (pendingUpdate != null) trf("发现新版本 {0}", pendingUpdate.name) else trf("当前版本 {0}", version),
+                showUpdateDot = pendingUpdate != null
+            ) { UpdateClient.check(this) }
+        )
+    }
+    val localHistory = Changelog.loadLauncher(applicationContext)
+        .filter { it.versionCode <= BuildConfig.VERSION_CODE }
+    val launcherHistory = Changelog.merge(localHistory, pendingUpdate?.changelog.orEmpty())
+    if (launcherHistory.isNotEmpty()) {
+        add(col, infoRow(tr("更新日志"), tr("查看")) {
+            showThemedDialog(tr("更新日志"), Changelog.format(launcherHistory), compact = true)
+        })
+    }
+    add(col, infoRow(tr("分享"), tr("分享链接或二维码")) { showShareDialog() })
+    add(col, infoRow(tr("关于"), version) { openSubPage(SubPage.ABOUT) })
     return scroll
 }
 
@@ -47,11 +89,15 @@ internal fun MainActivity.showStorageUsage() {
         runOnUiThread {
             if (!isFinishing && !isDestroyed && currentTab == expectedTab) {
                 showThemedDialog(
-                    "存储用量",
-                    "已安装游戏包  ${formatSizeOrZero(installed)}\n" +
-                        "独立游戏存档  ${formatSizeOrZero(saves)}\n" +
-                        "应用缓存  ${formatSizeOrZero(cache)}（含目录封面 ${formatSizeOrZero(covers)}）",
-                    neutral = if (covers > 0) "清理封面" else null,
+                    tr("存储用量"),
+                    trf(
+                        "已安装游戏包  {0}\n独立游戏存档  {1}\n应用缓存  {2}（含目录封面 {3}）",
+                        formatSizeOrZero(installed),
+                        formatSizeOrZero(saves),
+                        formatSizeOrZero(cache),
+                        formatSizeOrZero(covers)
+                    ),
+                    neutral = if (covers > 0) tr("清理封面") else null,
                     onNeutral = { confirmCoverCleanup() }
                 )
             }
@@ -61,16 +107,16 @@ internal fun MainActivity.showStorageUsage() {
 
 private fun MainActivity.confirmCoverCleanup() {
     showThemedDialog(
-        "清理目录封面",
-        "将删除下载的目录封面。下次联网浏览时可重新下载。已安装游戏的封面和存档仍可使用。",
-        positive = "清理",
-        negative = "取消",
+        tr("清理目录封面"),
+        tr("将删除下载的目录封面。下次联网浏览时可重新下载。已安装游戏的封面和存档仍可使用。"),
+        positive = tr("清理"),
+        negative = tr("取消"),
         onPositive = {
             GameCovers.clearCache(this) { cleared, failed ->
                 runOnUiThread {
                     if (!isFinishing && !isDestroyed) {
-                        val details = if (failed == 0) "" else "，$failed 张未能清理"
-                        toast("已清理 $cleared 张缓存封面$details")
+                        val details = if (failed == 0) "" else trf("，{0} 张未能清理", failed)
+                        toast(trf("已清理 {0} 张缓存封面{1}", cleared, details))
                     }
                 }
             }
@@ -80,3 +126,14 @@ private fun MainActivity.confirmCoverCleanup() {
 
 internal fun MainActivity.sectionLabel(text: String): View =
     tv(text, 12f, Palette.TEXT2, true).apply { setPadding(0, dp(4f), 0, 0) }
+
+internal fun themeDisplayName(themeId: String): String = tr(
+    when (themeId) {
+        "warm" -> "暖米白"
+        "sage" -> "鼠尾草绿"
+        "blue" -> "雾霾蓝"
+        "mauve" -> "藕荷"
+        "graphite" -> "石墨"
+        else -> "暖米白"
+    }
+)

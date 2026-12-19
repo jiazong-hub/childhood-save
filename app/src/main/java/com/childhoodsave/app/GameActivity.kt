@@ -3,7 +3,9 @@ package com.childhoodsave.app
 import android.app.Activity
 import android.content.Context
 import android.content.pm.ActivityInfo
+import android.graphics.Rect
 import android.graphics.drawable.ColorDrawable
+import android.os.Build
 import android.os.Bundle
 import android.net.Uri
 import android.view.View
@@ -41,6 +43,7 @@ class GameActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        LanguageManager.apply(this)
         ThemeManager.init(this)
 
         val gameId = intent.getStringExtra("gameId")
@@ -66,7 +69,8 @@ class GameActivity : Activity() {
         applyOrientation(manifest)
         configureWindow(isFlash)
 
-        web = WebView(this)
+        val snowCraftInput = needsSnowCraftRightEdgeExclusion(gameId, isFlash)
+        web = if (snowCraftInput) SnowCraftWebView(this) else WebView(this)
         web.setFitsSystemWindows(false)
         with(web.settings) {
             javaScriptEnabled = true
@@ -147,8 +151,44 @@ class GameActivity : Activity() {
             }
             setContentView(stageContainer)
             stageContainer.requestApplyInsets()
+            if (snowCraftInput) {
+                excludeRightEdgeFromBackGesture()
+            }
         } else {
             setContentView(web, fillWindow)
+        }
+    }
+
+    /**
+     * 仅原版 SnowCraft 使用的特例：红队在我方右侧，拖到屏幕右边缘时 Android 手势导航可能把这次拖动
+     * 识别为返回并截走触摸（WebView 收到 pointercancel），Flash 里得不到 mouse-up，角色就会
+     * 停在「拖动中」：人被拖到舞台外消失，下一次点按还会跟过去。
+     *
+     * 游戏进行中只把屏幕右侧边缘排除在系统返回手势之外；左侧边缘仍可滑动返回，
+     * 继续用作打开启动器暂停菜单的入口。Android 10（API 29）起支持，单侧上限 200dp。
+     */
+    private fun excludeRightEdgeFromBackGesture() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
+        val root = window.decorView
+        val maxEdge = (200f * resources.displayMetrics.density).toInt()
+        val update = View.OnLayoutChangeListener { view, _, _, _, _, _, _, _, _ ->
+            val width = view.width
+            val height = view.height
+            if (width > 0 && height > 0) {
+                val edge = minOf(maxEdge, width)
+                val rect = Rect(width - edge, 0, width, height)
+                view.systemGestureExclusionRects = listOf(rect)
+                android.util.Log.i("GameHost", "right-edge gesture exclusion ${rect.toShortString()}")
+            }
+        }
+        root.addOnLayoutChangeListener(update)
+        root.post {
+            if (root.width > 0 && root.height > 0) {
+                val edge = minOf(maxEdge, root.width)
+                val rect = Rect(root.width - edge, 0, root.width, root.height)
+                root.systemGestureExclusionRects = listOf(rect)
+                android.util.Log.i("GameHost", "right-edge gesture exclusion ${rect.toShortString()}")
+            }
         }
     }
 
@@ -220,14 +260,14 @@ class GameActivity : Activity() {
     private fun showPauseMenu() {
         pauseGame()
         showThemedDialog(
-            title = "游戏已暂停",
-            message = "启动器暂停菜单",
+            title = tr("游戏已暂停"),
+            message = tr("启动器暂停菜单"),
             // 横竖屏统一为「继续游戏 → 重新开始 → 退出游戏」的竖排按钮，
             // 主按钮在最上方并突出显示；两者都居中并限制最大宽度为 360dp。
             compact = true,
-            positive = "继续游戏",
-            negative = "退出游戏",
-            neutral = "重新开始",
+            positive = tr("继续游戏"),
+            negative = tr("退出游戏"),
+            neutral = tr("重新开始"),
             onPositive = {
                 paused = false
                 pauseGeneration++

@@ -48,7 +48,7 @@ private fun Context.dialogButton(label: String, style: DialogButtonStyle, action
 fun Context.showThemedDialog(
     title: String,
     message: String,
-    positive: String = "好",
+    positive: String = tr("好"),
     negative: String? = null,
     neutral: String? = null,
     onPositive: () -> Unit = {},
@@ -162,7 +162,7 @@ class TaskProgressDialog(
                 button.setOnClickListener {
                     button.isEnabled = false
                     button.isClickable = false
-                    button.text = "正在取消…"
+                    button.text = tr("正在取消…")
                     onCancel()
                 }
                 content.addView(button, LinearLayout.LayoutParams(MATCH, WRAP).apply {
@@ -232,9 +232,9 @@ fun Context.showThemePicker(onPick: (ThemePalette) -> Unit) {
         setPadding(dp(20f), dp(18f), dp(20f), dp(12f))
         background = rounded(Palette.CARD, 18f)
     }
-    root.addView(tv("主题", 18f, Palette.TEXT, true))
+    root.addView(tv(tr("主题"), 18f, Palette.TEXT, true))
     root.addView(
-        tv("只改变启动器配色，游戏画面保持原版。", 12f, Palette.TEXT2)
+        tv(tr("只改变启动器配色，游戏画面保持原版。"), 12f, Palette.TEXT2)
             .apply { setPadding(0, dp(6f), 0, dp(10f)) }
     )
 
@@ -269,20 +269,100 @@ fun Context.showThemePicker(onPick: (ThemePalette) -> Unit) {
         }
         row.addView(dots)
         row.addView(
-            tv(theme.name, 15f, Palette.TEXT, true).apply { setPadding(dp(12f), 0, 0, 0) },
+            tv(themeDisplayName(theme.id), 15f, Palette.TEXT, true).apply { setPadding(dp(12f), 0, 0, 0) },
             LinearLayout.LayoutParams(0, WRAP, 1f)
         )
-        if (selected) row.addView(tv("已选", 12f, Palette.PRIMARY, true))
+        if (selected) row.addView(tv(tr("已选"), 12f, Palette.PRIMARY, true))
         root.addView(row, LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(4f) })
     }
 
     dialog.setContentView(root)
     dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-    dialog.window?.setTitle("主题")
+    dialog.window?.setTitle(tr("主题"))
     dialog.window?.setLayout(
         minOf((resources.displayMetrics.widthPixels * 0.86f).toInt(), dp(360f)),
         WRAP
     )
     dialog.show()
     root.animateDialogIn()
+}
+
+/** 语言、数据源等单选设置共用的选择器；选择后由调用方保存并重建界面。 */
+private fun Context.showChoicePicker(
+    title: String,
+    subtitle: String,
+    selected: String,
+    options: List<Pair<String, String>>,
+    onPick: (String) -> Unit
+) {
+    val dialog = Dialog(this)
+    val root = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(20f), dp(18f), dp(20f), dp(12f))
+        background = rounded(Palette.CARD, 18f)
+    }
+    root.addView(tv(title, 18f, Palette.TEXT, true))
+    root.addView(
+        tv(subtitle, 12f, Palette.TEXT2)
+            .apply { setPadding(0, dp(6f), 0, dp(10f)) }
+    )
+    options.forEach { (value, label) ->
+        val selectedOption = value == selected
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = dp(48f)
+            setPadding(dp(10f), dp(10f), dp(10f), dp(10f))
+            isClickable = true
+            isSelected = selectedOption
+            background = if (selectedOption) {
+                rippleBackground(Palette.CHIP, 12f, null, withAlpha(Palette.PRIMARY, 0x40))
+            } else {
+                rippleBackground(Color.TRANSPARENT, 12f, null, withAlpha(Palette.TEXT, 0x20))
+            }
+            setOnClickListener {
+                dialog.dismiss()
+                onPick(value)
+            }
+        }
+        row.addView(tv(label, 15f, Palette.TEXT, true), LinearLayout.LayoutParams(0, WRAP, 1f))
+        if (selectedOption) row.addView(tv(tr("已选"), 12f, Palette.PRIMARY, true))
+        root.addView(row, LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(4f) })
+    }
+
+    dialog.setContentView(root)
+    dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+    dialog.window?.setTitle(title)
+    dialog.window?.setLayout(
+        minOf((resources.displayMetrics.widthPixels * 0.86f).toInt(), dp(360f)),
+        WRAP
+    )
+    dialog.show()
+    root.animateDialogIn()
+}
+
+/** 语言选择器：跟随系统 / 简体中文 / English。选择后由调用方保存并重建界面。 */
+fun Context.showLanguagePicker(onPick: (String) -> Unit) {
+    showChoicePicker(
+        title = tr("语言"),
+        subtitle = tr("启动器与游戏目录的显示语言"),
+        selected = LanguageManager.selected(this),
+        options = listOf(
+            LanguageManager.SYSTEM to tr("跟随系统"),
+            LanguageManager.CHINESE to "简体中文",
+            LanguageManager.ENGLISH to "English"
+        ),
+        onPick = onPick
+    )
+}
+
+/** 下载数据源选择器：自动（Gitee 优先）/ Gitee / GitHub。 */
+fun Context.showDownloadSourcePicker(onPick: (DownloadSource) -> Unit) {
+    showChoicePicker(
+        title = tr("数据源"),
+        subtitle = tr("启动器更新、游戏目录和下载使用的来源"),
+        selected = DownloadSourceSettings.selected(this).key,
+        options = DownloadSource.entries.map { it.key to it.label() },
+        onPick = { key -> DownloadSource.fromKey(key)?.let(onPick) }
+    )
 }

@@ -1,10 +1,11 @@
 {
   "schemaVersion": 1,
   "gameId": "demo",
-  "version": "1.0.1",
-  "versionCode": 10001,
+  "version": "1.0.3",
+  "versionCode": 10003,
   "title": {
-    "zh-CN": "示例游戏"
+    "zh-CN": "示例游戏",
+    "en": "Demo Game"
   },
   "runtime": {
     "id": "web-js",
@@ -28,5 +29,55 @@
     "点中移动的圆点得分，越快越难",
     "自研测试包，不含任何原版素材",
     "可验证安装、启动、暂停与退出"
+  ],
+  "locales": {
+    "en": {
+      "subtitle": "In-house test package",
+      "description": "A small test game built into Childhood Save for checking installation, launching, the pause menu and offline play.",
+      "intro": "The demo game is a tiny test game bundled with Childhood Save, here to accompany every launcher update. Dots keep moving across the screen: tap one to score a point, and each point makes the next dot a little faster. It has no saves; press Back to bring up the launcher's pause menu.",
+      "highlights": [
+        "Tap the moving dots to score; they get faster as you go",
+        "In-house test package with no original game assets",
+        "Try installation, launch, pause and exit"
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "versionCode": 10003,
+      "version": "1.0.3",
+      "changes": {
+        "zh": [
+          "新增版本更新日志。"
+        ],
+        "en": [
+          "Added release notes."
+        ]
+      }
+    },
+    {
+      "versionCode": 10002,
+      "version": "1.0.2",
+      "changes": {
+        "zh": [
+          "新增英文资料，支持英文界面显示。"
+        ],
+        "en": [
+          "Added English metadata for the English launcher."
+        ]
+      }
+    },
+    {
+      "versionCode": 10001,
+      "version": "1.0.1",
+      "changes": {
+        "zh": [
+          "自研示例游戏的初版。"
+        ],
+        "en": [
+          "Initial in-house demo game."
+        ]
+      }
+    }
   ]
 }

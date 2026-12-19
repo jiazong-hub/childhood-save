@@ -38,9 +38,9 @@ def main() -> None:
                 raise ValueError("versionCode must be a positive integer")
             if args.min_launcher_version_code <= 0:
                 raise ValueError("minimum launcher version code must be positive")
-            title = manifest["title"]
-            title = title.get("zh-CN") or title.get("en") or next(
-                (value for value in title.values() if value.strip()), ""
+            title_map = manifest["title"]
+            title = title_map.get("zh-CN") or title_map.get("en") or next(
+                (value for value in title_map.values() if value.strip()), ""
             )
             if not title.strip():
                 raise ValueError("manifest title is required")
@@ -57,6 +57,17 @@ def main() -> None:
                            if isinstance(value, str) and value.strip()][:6]
                 if cleaned:
                     item["highlights"] = cleaned
+            localized = _localized_fields(manifest.get("locales")).get("locales", {})
+            # title 沿用旧清单的多语言对象；目录的旧 title 字段是字符串，
+            # 所以把其中非基础语言的名称放进 locales.<lang>.title。
+            for language, value in title_map.items():
+                if isinstance(language, str) and isinstance(value, str) and value.strip():
+                    localized.setdefault(language, {}).setdefault("title", value)
+            if localized:
+                item["locales"] = localized
+            changelog = _clean_changelog(manifest.get("changelog"))
+            if changelog:
+                item["changelog"] = changelog
 
             if args.download_url:
                 size = args.package.stat().st_size
@@ -80,6 +91,65 @@ def main() -> None:
         parser.exit(2, f"{error}\n")
 
     print(json.dumps({"schema": 1, "games": [item]}, ensure_ascii=True, indent=2))
+
+
+def _localized_fields(locales: object) -> dict:
+    """Copy the optional v1 `locales` extension verbatim (apart from trimming highlights)."""
+    if not isinstance(locales, dict):
+        return {}
+    result = {}
+    for language, values in locales.items():
+        if not isinstance(language, str) or not isinstance(values, dict):
+            continue
+        cleaned = {}
+        for key in ("title", "subtitle", "description", "intro", "controls"):
+            value = values.get(key)
+            if isinstance(value, str) and value.strip():
+                cleaned[key] = value
+        highlights = values.get("highlights")
+        if isinstance(highlights, list):
+            entries = [value.strip() for value in highlights
+                       if isinstance(value, str) and value.strip()][:6]
+            if entries:
+                cleaned["highlights"] = entries
+        if cleaned:
+            result[language] = cleaned
+    return {"locales": result} if result else {}
+
+
+def _clean_changelog(entries: object) -> list:
+    """Copy a package's own version history into its catalog entry for pre-download display."""
+    if entries is None:
+        return []
+    if not isinstance(entries, list):
+        raise ValueError("manifest changelog must be a list")
+    result = []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            raise ValueError("changelog entry must be an object")
+        code = entry.get("versionCode")
+        version = entry.get("version")
+        changes = entry.get("changes")
+        if type(code) is not int or code <= 0:
+            raise ValueError("changelog versionCode must be a positive integer")
+        if not isinstance(version, str) or not version.strip():
+            raise ValueError("changelog version is required")
+        if not isinstance(changes, dict):
+            raise ValueError("changelog changes must be an object")
+        cleaned = {}
+        for language, lines in changes.items():
+            if not isinstance(language, str) or not isinstance(lines, list):
+                raise ValueError("changelog changes must map languages to lists")
+            values = [line.strip() for line in lines
+                      if isinstance(line, str) and line.strip()]
+            if len(values) != len(lines):
+                raise ValueError("changelog change lines must be non-empty strings")
+            if values:
+                cleaned[language] = values
+        if not cleaned:
+            raise ValueError("changelog entry has no change lines")
+        result.append({"versionCode": code, "version": version.strip(), "changes": cleaned})
+    return result
 
 
 if __name__ == "__main__":

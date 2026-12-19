@@ -2,10 +2,13 @@ package com.childhoodsave.app
 
 import android.content.res.ColorStateList
 import android.graphics.Color
+import android.graphics.Rect
 import android.view.Gravity
+import android.view.TouchDelegate
 import android.view.View
 import android.widget.CheckBox
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 
 internal fun MainActivity.myGamesView(): View {
@@ -17,48 +20,57 @@ internal fun MainActivity.myGamesView(): View {
 
     val outer = FrameLayout(this)
     val (scroll, col) = page()
-    addHeader(col, "我的游戏", "已安装游戏与本地存档")
-    add(col, storageCard(), 0f, 10f)
+    addHeader(col, tr("我的游戏"), tr("已安装游戏与本地存档"))
+    add(col, storageCard(), 0f, 4f)
 
-    if (!myGamesSelecting) {
-        // 使用帮助与本地导入放在同一行，两个都是等宽次级按钮。
-        val actions = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-        }
-        actions.addView(
-            actionButton("使用帮助", filled = false) { openSubPage(SubPage.HELP) },
-            LinearLayout.LayoutParams(0, WRAP, 1f)
-        )
-        actions.addView(
-            actionButton("本地导入", filled = false) { pickFile() },
-            LinearLayout.LayoutParams(0, WRAP, 1f).apply { leftMargin = dp(10f) }
-        )
-        add(col, actions, 0f, 4f)
-    }
-
+    val largeFont = resources.configuration.fontScale >= 1.5f
     val section = LinearLayout(this).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
+        orientation = LinearLayout.VERTICAL
     }
     if (myGamesSelecting) {
         section.addView(
-            tv("已选择 ${myGamesSelected.size} 款", 18f, Palette.TEXT, true),
-            LinearLayout.LayoutParams(0, WRAP, 1f)
+            tv(trf("已选择 {0} 款", myGamesSelected.size), 18f, Palette.TEXT, true),
+            LinearLayout.LayoutParams(MATCH, WRAP)
         )
     } else {
-        section.addView(
-            tv("已安装游戏", 18f, Palette.TEXT, true),
-            LinearLayout.LayoutParams(0, WRAP, 1f)
+        val titleRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        titleRow.addView(
+            tv(tr("已安装游戏"), 18f, Palette.TEXT, true),
+            LinearLayout.LayoutParams(WRAP, WRAP)
         )
-        if (installed.isNotEmpty()) {
-            section.addView(tv("长按可多选", 12f, Palette.TEXT2))
+        titleRow.addView(
+            titleIconButton(R.drawable.ic_help_outline, tr("使用帮助")) { openSubPage(SubPage.HELP) }
+        )
+        titleRow.addView(
+            titleIconButton(
+                R.drawable.ic_folder_open_line,
+                tr("本地导入"),
+                iconSizeDp = 22f
+            ) { pickFile() }
+        )
+        titleRow.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
+        val hint = if (installed.isNotEmpty()) tv(tr("长按可多选"), 12f, Palette.TEXT2) else null
+        if (hint != null && !largeFont) {
+            titleRow.addView(
+                hint,
+                LinearLayout.LayoutParams(WRAP, WRAP).apply { leftMargin = dp(8f) }
+            )
+        }
+        section.addView(titleRow, LinearLayout.LayoutParams(MATCH, WRAP))
+        if (hint != null && largeFont) {
+            section.addView(
+                hint,
+                LinearLayout.LayoutParams(WRAP, WRAP).apply { topMargin = dp(4f) }
+            )
         }
     }
-    add(col, section, 10f, 8f)
+    add(col, section, 4f, 2f)
 
     if (installed.isEmpty()) {
-        add(col, emptyBlock("还没有安装游戏", "从游戏库下载，或本地导入 .csgame"), 18f, 0f)
+        add(col, emptyBlock(tr("还没有安装游戏"), tr("从游戏库下载，或本地导入 .csgame")), 18f, 0f)
     } else {
         for (game in installed) {
             add(
@@ -89,6 +101,7 @@ internal fun MainActivity.myGamesView(): View {
 }
 
 private fun MainActivity.storageCard(): View {
+    val installed = catalog.count { installer.isInstalled(it.id) }
     val card = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         setPadding(dp(18f), dp(16f), dp(18f), dp(16f))
@@ -100,19 +113,54 @@ private fun MainActivity.storageCard(): View {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
     }
-    head.addView(tv("已安装游戏占用", 13f, Palette.TEXT), LinearLayout.LayoutParams(0, WRAP, 1f))
-    head.addView(tv("查看用量  ›", 12f, Palette.TEXT2))
+    head.addView(
+        tv(trf("已安装游戏占用（{0}款）", installed), 13f, Palette.TEXT),
+        LinearLayout.LayoutParams(0, WRAP, 1f)
+    )
+    head.addView(tv(tr("查看用量  ›"), 12f, Palette.TEXT2))
     card.addView(head)
     card.addView(
         tv(formatSizeOrZero(installer.totalInstalledBytes()), 30f, Palette.TEXT, true)
             .apply { setPadding(0, dp(4f), 0, 0) }
     )
-    val installed = catalog.count { installer.isInstalled(it.id) }
-    card.addView(
-        tv("已安装 $installed 款 · 离线可玩", 12.5f, Palette.TEXT2)
-            .apply { setPadding(0, dp(6f), 0, 0) }
-    )
     return card
+}
+
+/**
+ * 「已安装游戏」标题旁的小图标入口：32dp 可见圆形、
+ * 24dp 线条图标、48dp 触控热区（通过 TouchDelegate 扩展），读屏名称使用 description。
+ */
+private fun MainActivity.titleIconButton(
+    iconRes: Int,
+    description: String,
+    iconSizeDp: Float = 24f,
+    onClick: () -> Unit
+): View {
+    val button = FrameLayout(this).apply {
+        contentDescription = description
+        isClickable = true
+        isFocusable = true
+        background = rippleBackground(Palette.CHIP, 16f, null, withAlpha(Palette.TEXT, 0x24))
+        setOnClickListener { onClick() }
+        attachPressScale()
+    }
+    button.addView(
+        ImageView(this).apply {
+            setImageResource(iconRes)
+            imageTintList = ColorStateList.valueOf(Palette.TEXT)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        },
+        FrameLayout.LayoutParams(dp(iconSizeDp), dp(iconSizeDp), Gravity.CENTER)
+    )
+    return FrameLayout(this).apply {
+        layoutParams = LinearLayout.LayoutParams(dp(48f), dp(48f))
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        addView(button, FrameLayout.LayoutParams(dp(32f), dp(32f), Gravity.CENTER))
+        addOnLayoutChangeListener { view, _, _, _, _, _, _, _, _ ->
+            view.touchDelegate = TouchDelegate(Rect(0, 0, view.width, view.height), button)
+        }
+    }
 }
 
 private fun MainActivity.selectionBar(): View {
@@ -123,9 +171,9 @@ private fun MainActivity.selectionBar(): View {
         setPadding(dp(16f), dp(10f), dp(16f), dp(10f))
         background = rounded(Palette.CARD, 16f, Palette.DIVIDER)
     }
-    val count = tv("已选 ${myGamesSelected.size} 项", 14f, Palette.TEXT, true)
-    val cancel = actionButton("取消", filled = false) { exitMyGamesSelection() }
-    val uninstall = actionButton("卸载") { confirmUninstallSelected() }
+    val count = tv(trf("已选 {0} 项", myGamesSelected.size), 14f, Palette.TEXT, true)
+    val cancel = actionButton(tr("取消"), filled = false) { exitMyGamesSelection() }
+    val uninstall = actionButton(tr("卸载")) { confirmUninstallSelected() }
     if (largeFont) {
         bar.addView(count)
         val row = LinearLayout(this).apply {
@@ -151,7 +199,7 @@ private fun MainActivity.selectionBar(): View {
 
 private fun MainActivity.installedRow(game: GameInfo, selecting: Boolean, selected: Boolean): View {
     val version = installer.installedVersion(game.id) ?: game.version
-    val versionLine = "v$version · 安装占用 ${formatSize(installer.gameDir(game.id).treeSize())}"
+    val versionLine = trf("v{0} · 安装占用 {1}", version, formatSize(installer.gameDir(game.id).treeSize()))
     val onRowClick: () -> Unit = if (selecting) {
         { toggleMyGamesSelection(game.id) }
     } else {
@@ -194,7 +242,7 @@ private fun MainActivity.installedRow(game: GameInfo, selecting: Boolean, select
             tv(versionLine, 12f, Palette.TEXT2)
                 .apply { setPadding(0, dp(3f), 0, 0) }
         )
-        info.addView(tv("离线可玩", 12f, Palette.SUCCESS).apply { setPadding(0, dp(3f), 0, 0) })
+        info.addView(tv(tr("离线可玩"), 12f, Palette.SUCCESS).apply { setPadding(0, dp(3f), 0, 0) })
         return info
     }
 
@@ -217,7 +265,7 @@ private fun MainActivity.installedRow(game: GameInfo, selecting: Boolean, select
         stacked.addView(top, LinearLayout.LayoutParams(MATCH, WRAP))
         if (!selecting) {
             stacked.addView(
-                actionButton("开始游戏") { launchGame(game.id) },
+                actionButton(tr("开始游戏")) { launchGame(game.id) },
                 LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(10f) }
             )
         }
@@ -238,7 +286,7 @@ private fun MainActivity.installedRow(game: GameInfo, selecting: Boolean, select
     row.addView(infoView(), lp)
     if (!selecting) {
         // 默认只保留「开始游戏」，与游戏库的卡片一致；卸载收进长按多选。
-        row.addView(actionButton("开始游戏") { launchGame(game.id) })
+        row.addView(actionButton(tr("开始游戏")) { launchGame(game.id) })
     }
     return row
 }
@@ -266,17 +314,17 @@ private fun MainActivity.confirmUninstallSelected() {
     val ids = myGamesSelected.toList()
     if (ids.isEmpty()) return
     val singleTitle = ids.singleOrNull()?.let { id -> catalog.firstOrNull { it.id == id }?.title }
-    val title = if (singleTitle != null) "卸载 $singleTitle？" else "卸载 ${ids.size} 款游戏？"
+    val title = if (singleTitle != null) trf("卸载 {0}？", singleTitle) else trf("卸载 {0} 款游戏？", ids.size)
     val message = if (ids.size == 1) {
-        "将删除游戏包，默认保留存档与收藏。"
+        tr("将删除游戏包，默认保留存档与收藏。")
     } else {
-        "将删除所选 ${ids.size} 款游戏的游戏包，默认保留每个游戏的存档与收藏。"
+        trf("将删除所选 {0} 款游戏的游戏包，默认保留每个游戏的存档与收藏。", ids.size)
     }
     showThemedDialog(
         title = title,
         message = message,
-        positive = "卸载",
-        negative = "取消",
+        positive = tr("卸载"),
+        negative = tr("取消"),
         onPositive = {
             var count = 0
             for (id in ids) {
@@ -286,9 +334,10 @@ private fun MainActivity.confirmUninstallSelected() {
                 }
             }
             catalog = Catalog.load(this, installer)
+            refreshGameUpdateState()
             myGamesSelecting = false
             myGamesSelected.clear()
-            toast("已卸载 $count 款游戏")
+            toast(trf("已卸载 {0} 款游戏", count))
             setTab(1)
         }
     )

@@ -2,7 +2,24 @@
 
 正式分发使用 GitHub Releases。源码和 APK 的素材范围见 [素材政策](ASSET_POLICY.md)。
 
-## 0.1.15 GitHub 正式发布（2026-12-19，最新）
+## 0.1.18 正式发布（2026-12-19，当前版本）
+
+- GitHub Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.18>；Gitee 镜像：<https://gitee.com/jiazong-hub/childhood-save-mirror>（`master`）。
+- 正式签名 APK：`dist/childhood-save-0.1.18.apk`，8,867,984 字节，SHA-256 `96d9f3ebe3ec6d309bb741e52e7f6c0b7e5668813d394e544e1d754855984327`，versionName `0.1.18` / versionCode `19`，非 debuggable，v2，证书 `673409a9…ed286`。
+- 附件：`snowcraft-1.0.3.csgame`（797,004 字节，`8129b8d7…0423b9bb`）、`cover.png`（411,762 字节，`a18391e1…6b2917`）；Gitee `files/` 备份同一组与 APK。
+- 本版构建参数：`-PchildhoodVersionCode=19 -PchildhoodVersionName=0.1.18`，GitHub/Gitee 源地址与 0.1.15 相同；签名用发行密钥。51 项单测通过，`:app:assembleDebug`、`:app:assembleRelease`、`:app:lintRelease` 通过，lint 0 errors / 10 warnings。
+- 清理：GitHub `main` 的 0.1.18-test 提交已移除并恢复到 0.1.15 正式状态 `985f600`，然后提交本正式版；`v0.1.15` Tag/Release 未改，未保留任何测试 Release。发布说明：[RELEASE-NOTES-0.1.18.md](RELEASE-NOTES-0.1.18.md)。
+
+## Gitee 国内镜像（0.1.18 起）
+
+- 仓库：<https://gitee.com/jiazong-hub/childhood-save-mirror>（Public，`master`）；只放 `README.md`、`catalog.json`、`launcher.json`、`files/` 的 APK / `.csgame` / `cover.png`，不放源码或历史包。
+- 两个平台的根 `catalog.json` / `launcher.json` **逐字节相同**。Gitee 仓库 URL 形如 `https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/<basename>`；继续保留 GitHub `url` 供旧客户端使用。
+- 给清单补镜像：`python tools/prepare-mirror.py`（默认 Gitee raw base 已是本仓库 `files/`，`--base` 可覆盖）。每个 `download` / `coverAsset` 增加 `mirrors.gitee`；不要在 Gitee 上放另一份不同内容。
+- 构建时另传 `childhoodGiteeCatalogUrl` 与 `childhoodGiteeLauncherUpdateUrl`（值为本仓库 raw 根的 `catalog.json` / `launcher.json`）。自动顺序 Gitee → GitHub，Gitee 连接超时 4 s、元数据读超时 8 s；手动模式不回退并在连接失败时询问切换。
+- 上传时把 `gitee-token.txt` 当口令使用 Gitee HTTPS Git（或 Gitee OpenAPI 写文件）。**令牌只放仓库外**（本机为 `D:\童年存档\.toolchain\gitee-token.txt`），不能写入 `git remote`、脚本、日志或 APK。Gitee Contents API 适合小文件；>1 MB 的 APK/数据包用 `git push` 到 `master`。上传后匿名请求五个 raw 地址，核对字节数和 SHA-256，并确认 `catalog.json`/`launcher.json` 与 GitHub 根文件哈希一致。
+- 正式发布新版时，先更新两平台根清单与 `mirrors.gitee` 文件，再创建 GitHub Release 与更新 `launcher.json`；Gitee 的 `launcher.json` 需与新 GitHub 清单一同替换。Gitee 仓库目前还不能代替 GitHub Release 页面。
+
+## 0.1.15 GitHub 正式发布（2026-12-19，历史版本；Release 保留）
 
 - 仓库：<https://github.com/jiazong-hub/childhood-save>（Public，main），Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.15>。
 - 正式签名版：`dist/childhood-save-0.1.15.apk`（Release 资产 `childhood-save-0.1.15.apk`，8,701,916 字节，
@@ -143,7 +160,7 @@
 .\gradlew.bat :app:testDebugUnitTest :app:assembleRelease
 ```
 
-正式发布时以 Gradle 参数传入递增的 `childhoodVersionCode`、展示版本 `childhoodVersionName`、`childhoodCatalogUrl`、`childhoodLauncherUpdateUrl` 和 `childhoodSourceUrl`。HTTPS 清单字段见 [开发状态](DEVELOPMENT_STATUS.md)。
+正式发布时以 Gradle 参数传入递增的 `childhoodVersionCode`、展示版本 `childhoodVersionName`、`childhoodCatalogUrl`、`childhoodLauncherUpdateUrl`、`childhoodGiteeCatalogUrl`、`childhoodGiteeLauncherUpdateUrl` 和 `childhoodSourceUrl`。HTTPS 清单字段见 [开发状态](DEVELOPMENT_STATUS.md)。
 
 签名读取环境变量 `CHILDHOOD_RELEASE_KEYSTORE`、`CHILDHOOD_RELEASE_STORE_PASSWORD`、`CHILDHOOD_RELEASE_KEY_ALIAS` 和 `CHILDHOOD_RELEASE_KEY_PASSWORD`。四项齐备时生成已签名的发布 APK。未配置时生成未签名构建，仅供检查。保存正式密钥的离线备份，后续 GitHub 发行版沿用该密钥。
 

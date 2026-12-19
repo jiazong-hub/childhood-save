@@ -79,7 +79,7 @@ class GameInstaller(private val ctx: Context) {
             } ?: -1L
         }.getOrDefault(-1L)
         val input = ctx.contentResolver.openInputStream(uri)
-            ?: throw IllegalStateException("无法读取所选文件")
+            ?: throw IllegalStateException(tr("无法读取所选文件"))
         val tmp = File.createTempFile("import-", ".csgame", stagingDir)
         try {
             var copied = 0L
@@ -88,12 +88,12 @@ class GameInstaller(private val ctx: Context) {
                 tmp.outputStream().use { output ->
                     val buffer = ByteArray(64 * 1024)
                     while (true) {
-                        if (isCancelled()) throw CancellationException("已取消导入")
+                        if (isCancelled()) throw CancellationException(tr("已取消导入"))
                         val count = source.read(buffer)
                         if (count < 0) break
                         copied += count
                         require(copied <= PackageValidator.MAX_UNCOMPRESSED_BYTES) {
-                            "数据包过大（上限 512 MB）"
+                            tr("数据包过大（上限 512 MB）")
                         }
                         output.write(buffer, 0, count)
                         if (copied - reported >= 128 * 1024 || (total > 0 && copied == total)) {
@@ -103,7 +103,7 @@ class GameInstaller(private val ctx: Context) {
                     }
                 }
             }
-            require(copied > 0) { "所选文件为空" }
+            require(copied > 0) { tr("所选文件为空") }
             onProgress(copied, total)
             return synchronized(installLock) { installZip(tmp, null, null, onPhase) }
         } finally {
@@ -119,7 +119,7 @@ class GameInstaller(private val ctx: Context) {
     ): InstallResult {
         val download = requireNotNull(game.download)
         val launcherVersion = ctx.packageManager.getPackageInfo(ctx.packageName, 0).longVersionCode
-        require(launcherVersion >= download.minLauncherVersionCode) { "请先更新启动器" }
+        require(launcherVersion >= download.minLauncherVersionCode) { tr("请先更新启动器") }
         stagingDir.mkdirs()
         val tmp = File.createTempFile("download-", ".csgame", stagingDir)
         try {
@@ -128,7 +128,8 @@ class GameInstaller(private val ctx: Context) {
                 target = tmp,
                 progress = progress,
                 onVerifying = { onPhase(InstallPhase.VERIFY) },
-                isCancelled = isCancelled
+                isCancelled = isCancelled,
+                order = DownloadSourceSettings.order(ctx)
             )
             return synchronized(installLock) {
                 installZip(tmp, game.id, download.versionCode, onPhase)
@@ -157,14 +158,14 @@ class GameInstaller(private val ctx: Context) {
         onPhase(InstallPhase.VERIFY)
         ZipFile(zipFile).use { zip ->
             val validated = PackageValidator.validate(zip, expectedId).also {
-                require(expectedVersion == null || it.versionCode == expectedVersion) { "包版本与目录不一致" }
+                require(expectedVersion == null || it.versionCode == expectedVersion) { tr("包版本与目录不一致") }
             }
             val id = validated.gameId
             val version = validated.version
             val entries = zip.entries().toList()
             val installedCode = manifest(id)?.optInt("versionCode", 0)
             require(installedCode == null || validated.versionCode >= installedCode) {
-                "当前已安装较新的版本，不能覆盖降级"
+                tr("当前已安装较新的版本，不能覆盖降级")
             }
             onPhase(InstallPhase.INSTALL)
 
@@ -177,7 +178,7 @@ class GameInstaller(private val ctx: Context) {
             try {
                 for (e in entries) {
                     val out = File(extractDir, e.name)
-                    require(out.canonicalPath.startsWith(rootPath)) { "非法解压路径: ${e.name}" }
+                    require(out.canonicalPath.startsWith(rootPath)) { trf("非法解压路径: {0}", e.name) }
                     if (e.isDirectory) {
                         out.mkdirs()
                     } else {
@@ -186,24 +187,24 @@ class GameInstaller(private val ctx: Context) {
                             val count = out.outputStream().use { o ->
                                 copyLimited(i, o, PackageValidator.MAX_UNCOMPRESSED_BYTES - written)
                             }
-                            require(count == e.size && i.checksum.value == e.crc) { "数据损坏: ${e.name}" }
+                            require(count == e.size && i.checksum.value == e.crc) { trf("数据损坏: {0}", e.name) }
                             written += count
                         }
                     }
-                    require(written <= PackageValidator.MAX_UNCOMPRESSED_BYTES) { "解压体积超过限制" }
+                    require(written <= PackageValidator.MAX_UNCOMPRESSED_BYTES) { tr("解压体积超过限制") }
                 }
 
                 val target = File(gamesDir, id)
                 gamesDir.mkdirs()
                 backupsDir.mkdirs()
                 val backup = File(backupsDir, id)
-                require(!backup.exists()) { "先前安装备份未能恢复，请重启启动器后重试" }
+                require(!backup.exists()) { tr("先前安装备份未能恢复，请重启启动器后重试") }
                 if (target.exists()) {
-                    require(target.renameTo(backup)) { "安装失败：无法备份现有版本" }
+                    require(target.renameTo(backup)) { tr("安装失败：无法备份现有版本") }
                 }
                 if (!extractDir.renameTo(target)) {
                     if (backup.exists()) backup.renameTo(target)
-                    throw IllegalStateException("安装失败：无法切换到游戏目录")
+                    throw IllegalStateException(tr("安装失败：无法切换到游戏目录"))
                 }
                 backup.deleteRecursively()
                 File(savesDir, id).mkdirs()
@@ -221,7 +222,7 @@ class GameInstaller(private val ctx: Context) {
             val n = input.read(buf)
             if (n < 0) break
             total += n
-            require(total <= limit) { "解压体积超过限制" }
+            require(total <= limit) { tr("解压体积超过限制") }
             out.write(buf, 0, n)
         }
         return total

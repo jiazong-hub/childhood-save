@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 与定稿渲染一致：外圈直径约 17.5dp，描边 1.2dp。 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12,3.8a8.2,8.2 0,1 0,0 16.4a8.2,8.2 0,1 0,0 -16.4" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M9.15,9.25C9.15,7.65 10.35,6.35 12.05,6.35C13.85,6.35 15.05,7.55 15.05,9.1C15.05,10.55 14.1,11.2 13.05,11.8C12.15,12.35 12,12.9 12,13.65L12,14.05" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2.05"
+        android:strokeLineCap="round"
+        android:pathData="M12,16.1L12,16.16" />
+</vector>

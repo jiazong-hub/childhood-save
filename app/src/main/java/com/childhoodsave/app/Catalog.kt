@@ -23,95 +23,148 @@ data class GameInfo(
     /** 详情页的展开介绍（多段）；旧包/旧目录没有该字段时退回 description。 */
     val intro: String = "",
     /** 详情页的短看点；最多展示 6 条。 */
-    val highlights: List<String> = emptyList()
+    val highlights: List<String> = emptyList(),
+    /** 该数据包自己的版本历史（来自包内 manifest；目录中的副本仅供下载前展示）。 */
+    val changelog: List<ChangelogEntry> = emptyList()
 )
 
 object Catalog {
 
-    fun parse(text: String, online: Boolean = false): List<GameInfo> {
+    fun parse(
+        text: String,
+        online: Boolean = false,
+        language: AppLanguage = LanguageManager.current
+    ): List<GameInfo> {
         val root = JSONObject(text)
-        require(root.optInt("schema") == 1) { "不支持的目录格式" }
+        require(root.optInt("schema") == 1) { tr("不支持的目录格式") }
         val entries = root.getJSONArray("games")
         val games = linkedMapOf<String, GameInfo>()
         for (index in 0 until entries.length()) {
             val item = entries.getJSONObject(index)
             val id = item.getString("id")
-            require(id.matches(Regex("[a-z0-9][a-z0-9-]{1,63}"))) { "目录游戏 ID 无效" }
+            require(id.matches(Regex("[a-z0-9][a-z0-9-]{1,63}"))) { tr("目录游戏 ID 无效") }
             val versionCode = item.optInt("versionCode", 1)
             val download = if (online) item.optJSONObject("download")?.let {
                 GameDownload(
                     it.getString("url"), it.getLong("bytes"), it.getString("sha256"),
-                    versionCode, it.optInt("minLauncherVersionCode", 1)
+                    versionCode, it.optInt("minLauncherVersionCode", 1),
+                    mirrorsOf(it.optJSONObject("mirrors"))
                 )
             } else null
             val game = GameInfo(
                 id = id,
-                title = item.optString("title", id).ifBlank { id },
-                subtitle = item.optString("subtitle"),
+                title = localizedTitle(item, language, id),
+                subtitle = localizedString(item, "subtitle", language),
                 platform = item.optString("platform"),
                 year = item.optInt("year"),
                 version = item.optString("version", "1.0.0"),
                 versionCode = versionCode,
                 builtin = !online && item.optBoolean("builtin"),
-                description = item.optString("description"),
+                description = localizedString(item, "description", language),
                 sizeLabel = download?.let { formatSize(it.bytes) }.orEmpty(),
                 author = item.optString("author"),
-                controls = item.optString("controls"),
+                controls = localizedString(item, "controls", language),
                 hasSave = item.optBoolean("hasSave"),
                 download = download,
                 directoryCover = if (online) item.optJSONObject("coverAsset")?.let {
-                    DirectoryCover(it.getString("url"), it.getLong("bytes"), it.getString("sha256"))
+                    DirectoryCover(
+                        it.getString("url"), it.getLong("bytes"), it.getString("sha256"),
+                        mirrorsOf(it.optJSONObject("mirrors"))
+                    )
                 } else null,
-                intro = item.optString("intro"),
-                highlights = highlightsOf(item)
+                intro = localizedString(item, "intro", language),
+                highlights = highlightsOf(item, language),
+                changelog = Changelog.parse(item.optJSONArray("changelog"))
             )
-            require(games.put(id, game) == null) { "目录含重复游戏 ID" }
+            require(games.put(id, game) == null) { tr("目录含重复游戏 ID") }
         }
         return games.values.toList()
     }
 
-    fun load(ctx: Context, installer: GameInstaller): List<GameInfo> {
+    fun load(
+        ctx: Context,
+        installer: GameInstaller,
+        language: AppLanguage = LanguageManager.current
+    ): List<GameInfo> {
         val text = ctx.assets.open("catalog.json").bufferedReader().use { it.readText() }
-        val games = parse(text).filter { !it.builtin || BuildConfig.DEBUG }
+        val games = parse(text, language = language).filter { !it.builtin || BuildConfig.DEBUG }
             .associateByTo(linkedMapOf()) { it.id }
-        for (game in OnlineCatalog.cached(ctx)) {
+        for (game in OnlineCatalog.cached(ctx, language)) {
             if (games[game.id]?.builtin != true) games[game.id] = game
         }
 
         for (id in installer.installedIds().sorted()) {
             val manifest = installer.manifest(id) ?: continue
-            val titleObj = manifest.optJSONObject("title")
-            val title = titleObj?.optString("zh-CN")?.takeIf { it.isNotBlank() }
-                ?: titleObj?.optString("en")?.takeIf { it.isNotBlank() }
-                ?: id
             val listing = games[id]
             games[id] = GameInfo(
                 id = id,
-                title = title,
-                subtitle = manifest.optString("subtitle", "本地导入"),
+                title = localizedTitle(manifest, language, id),
+                subtitle = localizedString(manifest, "subtitle", language).ifBlank { tr("本地导入") },
                 platform = manifest.optString("platform", "Local"),
                 year = manifest.optInt("year", 0),
                 version = manifest.optString("version", "1.0.0"),
                 versionCode = manifest.optInt("versionCode", 0),
                 builtin = listing?.builtin == true,
-                description = manifest.optString("description", ""),
+                description = localizedString(manifest, "description", language),
                 sizeLabel = "",
                 author = manifest.optString("author", ""),
-                controls = manifest.optString("controls", ""),
+                controls = localizedString(manifest, "controls", language),
                 hasSave = manifest.optBoolean("hasSave", false),
                 cover = manifest.optString("cover", ""),
                 download = listing?.download,
                 directoryCover = listing?.directoryCover,
-                intro = manifest.optString("intro").takeIf { it.isNotBlank() }
+                intro = localizedString(manifest, "intro", language).takeIf { it.isNotBlank() }
                     ?: listing?.intro.orEmpty(),
-                highlights = highlightsOf(manifest).ifEmpty { listing?.highlights.orEmpty() }
+                highlights = highlightsOf(manifest, language).ifEmpty { listing?.highlights.orEmpty() },
+                changelog = Changelog.merge(
+                    Changelog.parse(manifest.optJSONArray("changelog")),
+                    listing?.changelog.orEmpty()
+                )
             )
         }
         return games.values.toList()
     }
 
-    private fun highlightsOf(item: JSONObject): List<String> {
-        val array = item.optJSONArray("highlights") ?: return emptyList()
+    private fun languageKey(language: AppLanguage): String =
+        if (language == AppLanguage.EN) "en" else "zh"
+
+    private fun JSONObject.localizedObject(language: AppLanguage): JSONObject? =
+        optJSONObject("locales")?.optJSONObject(languageKey(language))
+
+    /** locales.<lang> 优先；缺字段时回退到旧版基础字段（兼容旧包/旧目录）。 */
+    private fun localizedString(item: JSONObject, key: String, language: AppLanguage): String {
+        val translated = item.localizedObject(language)?.optString(key).orEmpty()
+        if (translated.isNotBlank()) return translated
+        return (item.opt(key) as? String).orEmpty()
+    }
+
+    /**
+     * title 有两代结构：旧目录是字符串，数据包/新目录可以是 { "zh-CN": …, "en": … }。
+     * 先看 locales.<lang>.title，再按语言选择 title 对象，最后回退到给定默认值。
+     */
+    private fun localizedTitle(item: JSONObject, language: AppLanguage, fallback: String): String {
+        val translated = item.localizedObject(language)?.optString("title").orEmpty()
+        if (translated.isNotBlank()) return translated
+        val raw = item.opt("title")
+        val candidate = when (raw) {
+            is JSONObject -> {
+                val keys = if (language == AppLanguage.EN) {
+                    listOf("en", "zh-CN", "zh")
+                } else {
+                    listOf("zh-CN", "zh", "en")
+                }
+                keys.asSequence().map { raw.optString(it) }.firstOrNull { it.isNotBlank() }.orEmpty()
+            }
+            is String -> raw
+            else -> ""
+        }
+        return candidate.ifBlank { fallback }
+    }
+
+    private fun highlightsOf(item: JSONObject, language: AppLanguage): List<String> {
+        val translated = item.localizedObject(language)?.optJSONArray("highlights")
+        val array = translated?.takeIf { it.length() > 0 } ?: item.optJSONArray("highlights")
+            ?: return emptyList()
         return (0 until array.length())
             .mapNotNull { index -> array.optString(index).trim().takeIf { it.isNotEmpty() } }
             .take(6)
@@ -123,9 +176,10 @@ data class GameDownload(
     val bytes: Long,
     val sha256: String,
     val versionCode: Int,
-    val minLauncherVersionCode: Int
+    val minLauncherVersionCode: Int,
+    val mirrors: Map<String, String> = emptyMap()
 ) {
-    internal val file = VerifiedDownload(url, bytes, sha256)
+    internal val file = VerifiedDownload(url, bytes, sha256, mirrors)
 
     init {
         require(versionCode > 0 && minLauncherVersionCode > 0)
@@ -133,10 +187,15 @@ data class GameDownload(
 }
 
 
-data class DirectoryCover(val url: String, val bytes: Long, val sha256: String) {
-    internal val file = VerifiedDownload(url, bytes, sha256)
+data class DirectoryCover(
+    val url: String,
+    val bytes: Long,
+    val sha256: String,
+    val mirrors: Map<String, String> = emptyMap()
+) {
+    internal val file = VerifiedDownload(url, bytes, sha256, mirrors)
 
     init {
-        require(bytes <= 2L * 1024 * 1024) { "目录封面文件过大" }
+        require(bytes <= 2L * 1024 * 1024) { tr("目录封面文件过大") }
     }
 }

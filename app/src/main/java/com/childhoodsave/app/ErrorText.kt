@@ -15,12 +15,12 @@ import javax.net.ssl.SSLException
  * 带中文说明的业务异常（如包校验、下载校验）保留原文。
  */
 fun friendlyErrorMessage(error: Throwable): String = when (error) {
-    is CancellationException -> "已取消"
-    is SocketTimeoutException -> "网络连接超时，请检查网络后重试"
-    is UnknownHostException, is ConnectException -> "无法连接服务器，请检查网络后重试"
-    is SSLException -> "安全连接失败，请稍后重试"
-    is JSONException -> "内容格式无效，可能已损坏"
-    is ZipException -> "文件不是有效的数据包"
-    is FileNotFoundException -> "找不到所选文件或无法读取"
-    else -> error.message?.trim()?.takeIf { it.isNotEmpty() } ?: "请稍后重试"
+    is CancellationException -> tr("已取消")
+    is SocketTimeoutException -> tr("网络连接超时，请检查网络后重试")
+    is UnknownHostException, is ConnectException -> tr("无法连接服务器，请检查网络后重试")
+    is SSLException -> tr("安全连接失败，请稍后重试")
+    is JSONException -> tr("内容格式无效，可能已损坏")
+    is ZipException -> tr("文件不是有效的数据包")
+    is FileNotFoundException -> tr("找不到所选文件或无法读取")
+    else -> error.message?.trim()?.takeIf { it.isNotEmpty() } ?: tr("请稍后重试")
 }

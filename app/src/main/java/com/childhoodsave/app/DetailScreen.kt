@@ -21,7 +21,7 @@ internal fun MainActivity.showDetail(game: GameInfo) {
     }
     val back = backButton { setTab(currentTab) }
     top.addView(back, LinearLayout.LayoutParams(dp(48f), dp(48f)).apply { rightMargin = dp(4f) })
-    top.addView(tv("游戏详情", 22f, Palette.TEXT, true), LinearLayout.LayoutParams(0, WRAP, 1f))
+    top.addView(tv(tr("游戏详情"), 22f, Palette.TEXT, true), LinearLayout.LayoutParams(0, WRAP, 1f))
     val favorite = isFavorite(game.id)
     // 与底栏「收藏」使用同一套 24dp 矢量心形，不再用字体字符「♡ / ♥」。
     val favoriteIcon = ImageView(this).apply {
@@ -33,9 +33,13 @@ internal fun MainActivity.showDetail(game: GameInfo) {
     val favoriteButton = FrameLayout(this).apply {
         minimumWidth = dp(48f)
         minimumHeight = dp(48f)
-        contentDescription = if (favorite) "取消收藏 ${game.title}" else "收藏 ${game.title}"
+        contentDescription = if (favorite) {
+            trf("取消收藏 {0}", game.title)
+        } else {
+            trf("收藏 {0}", game.title)
+        }
         isSelected = favorite
-        if (Build.VERSION.SDK_INT >= 30) stateDescription = if (favorite) "已收藏" else "未收藏"
+        if (Build.VERSION.SDK_INT >= 30) stateDescription = if (favorite) tr("已收藏") else tr("未收藏")
         background = rippleBackground(Palette.CHIP, 24f, null, withAlpha(Palette.TEXT, 0x30))
         isClickable = true
     }
@@ -50,10 +54,10 @@ internal fun MainActivity.showDetail(game: GameInfo) {
         favoriteIcon.imageTintList =
             ColorStateList.valueOf(if (nowFavorite) Palette.PRIMARY else Palette.TEXT2)
         favoriteButton.contentDescription =
-            if (nowFavorite) "取消收藏 ${game.title}" else "收藏 ${game.title}"
+            if (nowFavorite) trf("取消收藏 {0}", game.title) else trf("收藏 {0}", game.title)
         favoriteButton.isSelected = nowFavorite
         if (Build.VERSION.SDK_INT >= 30) {
-            favoriteButton.stateDescription = if (nowFavorite) "已收藏" else "未收藏"
+            favoriteButton.stateDescription = if (nowFavorite) tr("已收藏") else tr("未收藏")
         }
     }
     favoriteButton.setOnClickListener {
@@ -61,7 +65,7 @@ internal fun MainActivity.showDetail(game: GameInfo) {
         val nowFavorite = isFavorite(game.id)
         syncFavoriteButton(nowFavorite)
         favoriteButton.animateFavoritePop()
-        toast(if (nowFavorite) "已收藏 ${game.title}" else "已取消收藏 ${game.title}")
+        toast(if (nowFavorite) trf("已收藏 {0}", game.title) else trf("已取消收藏 {0}", game.title))
     }
     top.addView(favoriteButton, LinearLayout.LayoutParams(dp(48f), dp(48f)))
     add(col, top, 0f, 14f)
@@ -79,12 +83,12 @@ internal fun MainActivity.showDetail(game: GameInfo) {
     val installBytes = if (installed) installer.gameDir(game.id).treeSize() else null
     val downloadBytes = game.download?.bytes
     val stats = listOf(
-        (game.year.takeIf { it > 0 }?.toString() ?: "—") to "发行年份",
-        (installedVersion ?: "未安装") to "已安装版本",
+        (game.year.takeIf { it > 0 }?.toString() ?: "—") to tr("发行年份"),
+        (installedVersion ?: tr("未安装")) to tr("已安装版本"),
         when {
-            installed -> formatSize(installBytes ?: 0L) to "安装占用"
-            downloadBytes != null -> formatSize(downloadBytes) to "下载大小"
-            else -> game.version to "游戏版本"
+            installed -> formatSize(installBytes ?: 0L) to tr("安装占用")
+            downloadBytes != null -> formatSize(downloadBytes) to tr("下载大小")
+            else -> game.version to tr("游戏版本")
         }
     )
     if (resources.configuration.fontScale >= 1.5f) {
@@ -109,18 +113,14 @@ internal fun MainActivity.showDetail(game: GameInfo) {
     )
     if (installed) {
         actions.addView(
-            actionButton("卸载", filled = false) { confirmUninstall(game) },
+            actionButton(tr("卸载"), filled = false) { confirmUninstall(game) },
             LinearLayout.LayoutParams(WRAP, WRAP).apply { leftMargin = dp(10f) }
         )
     }
     add(col, actions, 0f, 20f)
-    val update = game.download
-    if (installed && update != null && update.versionCode > game.versionCode) {
-        add(col, actionButton("更新游戏", filled = false) { install(game) }, 0f, 12f)
-    }
 
-    add(col, tv("游戏简介", 18f, Palette.TEXT, true), 6f, 6f)
-    val introText = game.intro.ifBlank { game.description }.ifBlank { "暂无简介。" }
+    add(col, tv(tr("游戏简介"), 18f, Palette.TEXT, true), 6f, 6f)
+    val introText = game.intro.ifBlank { game.description }.ifBlank { tr("暂无简介。") }
     add(
         col,
         tv(introText, 14f, Palette.TEXT2).apply { setLineSpacing(0f, 1.4f) },
@@ -128,7 +128,7 @@ internal fun MainActivity.showDetail(game: GameInfo) {
         if (game.highlights.isEmpty()) 14f else 10f
     )
     if (game.highlights.isNotEmpty()) {
-        add(col, tv("看点", 12f, Palette.PRIMARY, true), 0f, 4f)
+        add(col, tv(tr("看点"), 12f, Palette.PRIMARY, true), 0f, 4f)
         for (item in game.highlights) {
             add(
                 col,
@@ -140,31 +140,34 @@ internal fun MainActivity.showDetail(game: GameInfo) {
         add(col, space(10f), 0f, 0f)
     }
 
-    add(col, infoRow("操作说明", if (game.controls.isBlank()) "查看" else "触屏") {
+    add(col, infoRow(tr("操作说明"), if (game.controls.isBlank()) tr("查看") else tr("触屏")) {
         showThemedDialog(
-            "操作说明",
-            game.controls.ifBlank { "暂无操作说明。" }
+            tr("操作说明"),
+            controlsMessage(game)
         )
     })
-    add(col, infoRow("存档", if (game.hasSave) "自动保存" else "无存档") {
+    add(col, infoRow(tr("存档"), if (game.hasSave) tr("自动保存") else tr("无存档")) {
         showThemedDialog(
-            "存档说明",
+            tr("存档说明"),
             if (game.hasSave) {
-                "本游戏支持自动保存，退出后进度保留在本地。"
+                tr("本游戏支持自动保存，退出后进度保留在本地。")
             } else {
-                "本游戏没有存档，退出即结束本局。\n这不是数据丢失，是原版规则如此。"
+                tr("本游戏没有存档，退出即结束本局。\n这不是数据丢失，是原版规则如此。")
             }
         )
     })
-    add(col, infoRow("原作者", game.author.ifBlank { "未知" }) {
+    add(col, infoRow(tr("原作者"), game.author.ifBlank { tr("未知") }) {
         showThemedDialog(
-            "版权信息",
-            "${game.author.ifBlank { "原作者未知" }}\n原版内容版权归原作者所有，仅用于本地个人收藏与游玩。"
+            tr("版权信息"),
+            trf(
+                "{0}\n原版内容版权归原作者所有，仅用于本地个人收藏与游玩。",
+                game.author.ifBlank { tr("原作者未知") }
+            )
         )
     })
-    add(col, infoRow("版本信息", "v${game.version}") {
+    add(col, infoRow(tr("版本信息"), "v${game.version}") {
         showThemedDialog(
-            "版本信息",
+            tr("版本信息"),
             versionInfoText(
                 version = game.version,
                 versionCode = game.versionCode,
@@ -174,9 +177,34 @@ internal fun MainActivity.showDetail(game: GameInfo) {
             )
         )
     })
+    if (installed && OnlineCatalog.configured) {
+        val newer = UpdateState.gameUpdates[game.id]
+        val updateLabel = when {
+            newer != null -> trf("发现新版本 {0}", newer.version)
+            game.download == null -> tr("无在线版本")
+            else -> tr("已是最新")
+        }
+        add(
+            col,
+            infoRow(tr("检查更新"), updateLabel, showUpdateDot = newer != null) {
+                checkGameUpdate(game.id)
+            }
+        )
+    }
+    if (game.changelog.isNotEmpty()) {
+        add(col, infoRow(tr("更新日志"), tr("查看")) {
+            showThemedDialog(tr("更新日志"), Changelog.format(game.changelog), compact = true)
+        })
+    }
 
     content.addView(scroll, FrameLayout.LayoutParams(MATCH, MATCH))
     scroll.animatePageIn(forward = true)
+}
+
+private fun controlsMessage(game: GameInfo): String {
+    val base = game.controls.ifBlank { tr("暂无操作说明。") }
+    if (!needsSnowCraftRightEdgeExclusion(game.id, game.platform.equals("Flash", ignoreCase = true))) return base
+    return "$base\n\n" + tr("《打雪仗》的启动器手势说明：屏幕右侧边缘留给游戏拖动；按返回键，或从屏幕左侧边缘向内滑动，打开暂停菜单。长按空白处不再弹出 Ruffle 菜单。")
 }
 
 private fun MainActivity.statCard(value: String, label: String): android.view.View {

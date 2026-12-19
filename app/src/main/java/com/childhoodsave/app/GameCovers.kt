@@ -50,8 +50,8 @@ internal object GameCovers {
         val downloaded = runCatching {
             val temp = File.createTempFile("cover-", ".tmp", dir)
             try {
-                remote.writeTo(temp, progress = {})
-                val image = decode(temp) ?: error("封面图片无效")
+                remote.writeTo(temp, progress = {}, order = DownloadSourceSettings.order(context))
+                val image = decode(temp) ?: error(tr("封面图片无效"))
                 if (temp.renameTo(target)) trim(dir, target)
                 image
             } finally {

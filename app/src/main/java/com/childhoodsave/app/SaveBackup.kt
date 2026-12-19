@@ -14,15 +14,15 @@ internal class SaveBackup(private val savesDir: File) {
             if (!gameId.matches(dir.name) || !dir.isDirectory) continue
             val path = File(dir, "storage.json")
             if (!path.isFile) continue
-            require(path.length() <= remainingBytes) { "存档备份过大" }
+            require(path.length() <= remainingBytes) { tr("存档备份过大") }
             remainingBytes -= path.length().toInt()
             val values = AtomicFile(path).openRead().use { JSONObject(readLimited(it)) }
             if (values.length() > 0) games.put(dir.name, values)
         }
-        require(games.length() > 0) { "没有可备份的 Flash 存档" }
+        require(games.length() > 0) { tr("没有可备份的 Flash 存档") }
         return JSONObject().put("schema", 1).put("games", games)
             .toString().toByteArray(Charsets.UTF_8).also {
-                require(it.size <= MAX_BYTES) { "存档备份过大" }
+                require(it.size <= MAX_BYTES) { tr("存档备份过大") }
             }
     }
 
@@ -48,14 +48,14 @@ internal class SaveBackup(private val savesDir: File) {
 
         fun parse(input: InputStream): Map<String, String> {
             val root = JSONObject(readLimited(input))
-            require(root.opt("schema") == 1) { "不支持的存档备份格式" }
+            require(root.opt("schema") == 1) { tr("不支持的存档备份格式") }
             val games = root.getJSONObject("games")
-            require(games.length() in 1..5000) { "备份内的存档数量无效" }
+            require(games.length() in 1..5000) { tr("备份内的存档数量无效") }
             return games.keys().asSequence().associateWith { id ->
-                require(gameId.matches(id)) { "备份中的游戏 ID 无效" }
+                require(gameId.matches(id)) { tr("备份中的游戏 ID 无效") }
                 val data = games.getJSONObject(id)
                 require(data.length() > 0 && data.keys().asSequence().all { data.get(it) is String }) {
-                    "备份中包含无效的 Flash 存档"
+                    tr("备份中包含无效的 Flash 存档")
                 }
                 data.toString()
             }
@@ -79,7 +79,7 @@ internal class SaveBackup(private val savesDir: File) {
             while (true) {
                 val count = input.read(buffer)
                 if (count < 0) break
-                require(output.size() + count <= MAX_BYTES) { "存档备份过大" }
+                require(output.size() + count <= MAX_BYTES) { tr("存档备份过大") }
                 output.write(buffer, 0, count)
             }
             return output.toString(Charsets.UTF_8.name())

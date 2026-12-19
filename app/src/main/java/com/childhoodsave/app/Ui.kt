@@ -124,7 +124,7 @@ fun Context.backButton(onClick: () -> Unit): View {
     val container = FrameLayout(this).apply {
         minimumWidth = dp(48f)
         minimumHeight = dp(48f)
-        contentDescription = "返回"
+        contentDescription = tr("返回")
         isClickable = true
         background = rippleBackground(Palette.CHIP, 24f, null, withAlpha(Palette.TEXT, 0x30))
         setOnClickListener { onClick() }
@@ -148,7 +148,7 @@ fun Context.chip(label: String, selected: Boolean): TextView {
     val t = tv(label, 13f, if (selected) Palette.ON_PRIMARY else Palette.TEXT2, selected)
     t.gravity = Gravity.CENTER
     t.setPadding(dp(14f), dp(7f), dp(14f), dp(7f))
-    t.minimumHeight = dp(48f)
+    t.minimumHeight = dp(36f)
     t.isSelected = selected
     t.background = if (selected) {
         rippleBackground(Palette.PRIMARY, 20f, null, withAlpha(Palette.ON_PRIMARY, 0x40))
@@ -239,20 +239,58 @@ internal fun MainActivity.gameCoverView(
     return container
 }
 
-/** 设置/详情通用行：标题 + 值 + ›，底部带分割线 */
-fun Context.infoRow(title: String, value: String, onClick: () -> Unit): View {
+/** 设置/详情通用行：标题 + [绿色圆点] + 值 + ›，底部带分割线 */
+fun Context.infoRow(
+    title: String,
+    value: String,
+    showUpdateDot: Boolean = false,
+    onClick: () -> Unit
+): View {
+    val stacked = resources.configuration.fontScale >= 1.5f
     val row = LinearLayout(this).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
+        orientation = if (stacked) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
+        if (!stacked) gravity = Gravity.CENTER_VERTICAL
         setPadding(0, dp(14f), 0, dp(14f))
         minimumHeight = dp(48f)
         background = rippleBackground(Color.TRANSPARENT, 12f, null, withAlpha(Palette.TEXT, 0x1F))
         isClickable = true
         setOnClickListener { onClick() }
     }
-    row.addView(tv(title, 16f, Palette.TEXT, true), LinearLayout.LayoutParams(0, WRAP, 1f))
-    row.addView(tv(value, 13f, Palette.TEXT2))
-    row.addView(tv("  ›", 16f, Palette.TEXT2))
+    fun updateDot(): View = View(this).apply {
+        background = rounded(Palette.SUCCESS, 4f)
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+    }
+    if (stacked) {
+        // 大字体下英文标签与值并排会把标题挤成逐字换行；标题/圆点与值改为上下两行。
+        val titleLine = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        titleLine.addView(tv(title, 16f, Palette.TEXT, true))
+        if (showUpdateDot) {
+            titleLine.addView(
+                updateDot(),
+                LinearLayout.LayoutParams(dp(8f), dp(8f)).apply { marginStart = dp(8f) }
+            )
+        }
+        titleLine.addView(View(this), LinearLayout.LayoutParams(0, dp(1f), 1f))
+        titleLine.addView(tv("  ›", 16f, Palette.TEXT2))
+        row.addView(titleLine, LinearLayout.LayoutParams(MATCH, WRAP))
+        row.addView(
+            tv(value, 13f, Palette.TEXT2).apply { setPadding(0, dp(4f), 0, 0) },
+            LinearLayout.LayoutParams(MATCH, WRAP)
+        )
+    } else {
+        row.addView(tv(title, 16f, Palette.TEXT, true), LinearLayout.LayoutParams(0, WRAP, 1f))
+        if (showUpdateDot) {
+            row.addView(
+                updateDot(),
+                LinearLayout.LayoutParams(dp(8f), dp(8f)).apply { rightMargin = dp(6f) }
+            )
+        }
+        row.addView(tv(value, 13f, Palette.TEXT2))
+        row.addView(tv("  ›", 16f, Palette.TEXT2))
+    }
     val wrap = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     wrap.addView(row, LinearLayout.LayoutParams(MATCH, WRAP))
     wrap.addView(divider(), LinearLayout.LayoutParams(MATCH, dp(1f)))

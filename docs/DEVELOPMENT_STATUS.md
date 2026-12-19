@@ -1,10 +1,45 @@
 # 童年存档 · 开发状态盘点
 
-盘点日期：2026-12-19（下方历史盘点日期 2026-12-12；0.1.13/0.1.14 均在 12-18~19 交接中）  
-工作区：`D:\童年存档\childhood-save`  
+> **2026-12-19 正式发布：0.1.18 / versionCode 19 已发布至 GitHub Release 与 Gitee 镜像。** 下方 `0.1.18-test` 段落是发布前验证记录；正式包、哈希与校验以 [RELEASE-NOTES-0.1.18.md](RELEASE-NOTES-0.1.18.md) 为准。
+
+盘点日期：2026-12-19（下方历史盘点日期 2026-12-12；0.1.13/0.1.14 均在 12-18~19 交接中）
+工作区：`D:\童年存档\childhood-save`
 用途：给当前开发者/交接者一个**以源码和构建产物为准**的真实状态，不沿用旧文档里过期的“v0.1 / 未接音效 / 未接存档”等描述。
 
 最新基线、验证与下一批任务见 [DeepSeek Harness 交接](HANDOFF_DEEPSEEK.md)。
+
+### 0.1.18-test 追加：Gitee 下载源 + 分享（2026-12-19，同一候选待真机复验）
+
+- 同一 0.1.18-test 候选追加。新增 `DownloadSource.kt`：设置持久化 `download_source`（默认 AUTO）；自动顺序 GITEE→GITHUB，手动只含所选项。`OnlineCatalog` / `UpdateClient` 按序取元数据（连接 4 s、元数据读取 8 s），仅当前操作回退；`VerifiedDownload` 保存 GitHub `url` 与 `mirrors.gitee`，只对 `IOException` 回退下一地址，大小/摘要校验错误不当作连不上。手动源连接失败且用户确认才改设置并重试（`SourceSwitchDialog.kt`）；自动模式不弹切换提示。
+- `Catalog`/`UpdateClient.parse` 读取可选 `mirrors`；根 `catalog.json`（SnowCraft 1.0.3 下载/封面）与 `launcher.json`（v0.1.15 APK）新增 `mirrors.gitee`，两个平台文件逐字节相同。`tools/prepare-mirror.py` 可重复补镜像地址；Gitee 镜像 <https://gitee.com/jiazong-hub/childhood-save-mirror> `master` 仅 README、两份清单、0.1.15 APK、SnowCraft 1.0.3、cover。Gitee API token 在仓库外，不入库。
+- 右侧边缘系统手势排除仅对 `snowcraft` 的 Flash 游戏启用（`GameInputPolicy.kt` + `GameInputPolicyTest`），其它 Flash 不启用。
+- 设置新增「下载设置 → 数据源」，默认显示 `自动（Gitee 优先）`；应用信息在「更新日志」后、「关于」前新增「分享」。`ShareCenter.kt` 文字分享同时含 Gitee/GitHub 真实链接；图片分享把 `res/raw/share_qr_card.png` 写入 cache `shares/` 经 FileProvider 发 `image/png`，需 `ClipData` + 读权限；不新增存储权限。卡片为已确认的 1080×1080 方形版（75,690 字节，`798bb86e…3a275b`），两个 QR 经 zxing-cpp 解码为两个真实地址。
+- 本轮最终候选仍是未发布的 **0.1.18-test / versionCode 19**（0.1.18 未发布前不另立 0.1.19），signed `dist/childhood-save-0.1.18-test-release-signed.apk` 8,867,988 字节 `54f21848…c9af7565`（v2，证书 `673409a9…ed286`）；debug 10,282,301 字节 `fd929c58…365235ad`。**51 项单测通过**（含新增 `GameInputPolicyTest`），`:app:assembleDebug :app:assembleRelease :app:lintRelease` 通过，lint 0 errors / 10 warnings。同一 0.1.18-test / 19 早期构建的 signed `75660ffe…` 已被本轮取代；未发布 GitHub Release，线上仍为 0.1.15。
+- 模拟器验收：Gitee/GitHub 手动检查更新都真实成功；关闭数据后手动 Gitee 显示「数据源无法连接」→ 恢复网络切 GitHub 并重试成功；临时 root iptables 封 Gitee 三个 IP 后 **Auto 回退 GitHub 成功**；Gitee 刷新目录后卸载 SnowCraft 并从 Gitee raw 重新下载、校验、安装成功；中英分享面板、文字 chooser 双链接、图片 chooser 预览、共享文件哈希一致均通过。根 Gitee/GitHub 的 catalog/launcher 五个文件匿名 raw 实测 200 且哈希匹配。详见 [VERIFICATION-0.1.18-SOURCES.md](VERIFICATION-0.1.18-SOURCES.md)。 另已完成「我的游戏」标题右侧 32dp 帮助/本地导入图标（帮助圆环 1.2dp、打开文件夹图标、48dp TouchDelegate 热区；英文提示缩为 Long-press to multi-select，1.5× 字体提示换行；长按多选时隐藏图标），设计稿 `design/my-games-card-final.png`，见同验证文档的 My Games 验收行。
+- 仍待：真机复验；0.1.18-test 正式发布时替换 Gitee `launcher.json`/APK 与根清单，并保留 0.1.15 旧客户端仍走 GitHub 的兼容 `url`。
+
+- **SnowCraft 输入层修复（仅 SnowCraft；模拟器复测通过，真机待复验）**：红队拖出可见舞台后在右侧黑边松手不复位、下次点击瞬移。根因是坐标越界（舞台 592×320 无右边界）与只注册 `onRelease` 导致拖动状态残留。新增 `SnowCraftInput.kt`：仅当门控为 `snowcraft` 的 Flash 才创建 `SnowCraftWebView`，把舞台外 `MOVE/UP` 夹回 592×320（右侧留 12 舞台像素安全边距），把 `ACTION_CANCEL` 转成最后有效坐标的 `ACTION_UP`；其它游戏不进入该输入层。按同一 `input swipe 1320 810 2385 810 800` 复测：修复前消失/下次点击瞬移；修复后角色完整留在右侧安全边距、正常抛出雪球，下一次点屏不再跳转。未改 SWF 或 1.0.3 数据包。详见 [ANALYSIS-0.1.18-SNOWCRAFT-DRAG.md](ANALYSIS-0.1.18-SNOWCRAFT-DRAG.md)。
+
+### 0.1.18-test 候选：手势排除尝试 + 更新提醒 + 中英双语（2026-12-19，待真机复验）
+
+- 用户真机反馈：拖红队到最右侧边缘后角色消失、下次点按跟过来；长按空白处弹出无用菜单。
+- 改动均在启动器：`GameActivity.excludeRightEdgeFromBackGesture()` 用 `setSystemGestureExclusionRects`
+  排除右侧 200dp（保留左侧返回手势作暂停）；`host.html` 的 Ruffle 配置 `contextMenu:"off"` 关闭长按菜单。
+  不改数据包、SWF 或玩法。
+- 本地候选 `0.1.18-test` / versionCode 19（尚未发布到 GitHub）：`dist/childhood-save-0.1.18-test-release-signed.apk`
+  8,703,516 字节，SHA-256 `a5788b6a…158061e5`，与 0.1.15 同发行密钥，可直接覆盖 0.1.15 保留数据。
+- 模拟器：修前 0.1.15 长按能复现 Ruffle 菜单；0.1.18-test 长按不再出现；返回键仍打开暂停菜单；
+  logcat/dumpsys 确认 `mSystemGestureExclusion=SkRegion((1875,0,2400,1080))`。26 单测、lint 0/10。
+- 仍待真机：拖红队到右边缘是否不再消失/粘连、左边缘滑动是否能打开暂停菜单（adb 注入手势不触发系统手势，模拟器无法验证）。
+  详见 [VERIFICATION-0.1.18.md](VERIFICATION-0.1.18.md)。
+- **更新提醒（同候选）**：设置页新增「检查更新」（从关于页移出，当前绿点+发现新版本），底栏设置图标绿点；
+  每次进程冷启动一次静默检查（失败不重试，不自动下载）；详情「版本信息」下新增「检查更新」行（绿点+发现新版本，
+  点按刷新目录并提示，不自动下载）；安装/本地导入成功后静默刷新一次目录。`UpdateState` 为进程级；
+  已移除旧「仅首次安装后自动刷新目录」门槛。模拟器实测：真实 GitHub 检查返回已是最新；本机缓存模拟 1.0.2 时
+  详情出现绿点；临时 gist 模拟启动器 0.1.19 时设置行与底栏出现绿点；冷启动自动刷新可清除过期更新状态。
+  加入更新日志前的候选 signed 8,747,612 字节 `a0a702b8…5e06ae`（已被 §7 更新日志最终版取代）；见 VERIFICATION-0.1.18.md §5–7。
+- **中英双语（同候选）**：`LanguageManager` 存 system/zh/en，设置 → 外观 → 语言；`tr()`/`trf()` + `EnText.kt` 278 条英文覆盖全部 UI/对话框/错误/读屏/法律帮助页；隐私版本 1.0 与生效日期 2026-12-18 不变，只翻译并修正旧入口引用。`Catalog` 读取 v1 兼容 `locales.en`（缺字段回退中文），`prepare-catalog.py`/规范/示例已更新；SnowCraft 1.0.2（10002，仅加 locales.en，SWF/封面不变，796,708 字节 `063d1ecc…d0bbb`）、Demo 1.0.2、内置 catalog 双语；根 catalog 双语已推送 main；SnowCraft 1.0.2 已作为 v0.1.15 Release 的额外附件上传（原 APK 未动），0.1.18-test APK 仍未发布。34 项单测全部通过（新增 I18nTest 3、CatalogLocalizationTest 5）；lint 0/10。模拟器实测：系统 en-US 初始英文→手动中文→English→跟随系统，全英文 About/Privacy/License/主题/语言/存储/离线错误/暂停菜单；本地导入 1.0.2 后英文资料与 Up to date；1.3/2.0 英文排版（大字体 infoRow/搜索区/底栏自适应、My games 小标题上下排列）。真实 GitHub 在线升级也已实测（1.0.1 → 1.0.2，英文详情/Up to date）。最终产物见 VERIFICATION-0.1.18.md §6.3。
+- **更新日志与 Flash 手势说明（最终候选）**：`ChangelogEntry` 解析共用；两套日志互相独立——启动器 `launcher.json` + APK 内置 `assets/launcher-changelog.json`（`tools/prepare-launcher.py` 同步，当前内置 0.1.18-test/19 + 0.1.15/16；在线仍是 0.1.15/16 一条）；数据包 `manifest.json` 的 `changelog` 随包安装，并由 `prepare-catalog.py` 复制到 catalog 供下载前展示。设置「更新日志」、详情「更新日志」断网可看并在有新版时合并线上/目录日志；检查更新弹窗只显示状态/版本/操作；Flash 操作说明追加中英手势说明（右侧边缘保留、左边缘/返回键暂停、关闭 Ruffle 长按菜单）。SnowCraft 1.0.3（10003，+changelog，797,004 字节 `8129b8d7…0423b9bb`）、Demo 1.0.3 已更新；1.0.3 已上传 v0.1.15 额外附件、带日志 catalog 已推送。新增 ChangelogTest 6 项，共 40 项单测通过。**随后按真机 UI 反馈精简**：筛选胶囊视觉 36dp/触控 48dp（TouchDelegate）、详情顶部重复的更新按钮删除、设置改「关于」、启动器与数据包检查更新弹窗都不再重复日志（更新日志入口合并线上/目录新版条目）。最终 signed 8,761,432 字节 `75660ffe…0b3c81f6`、debug 10,477,260 字节 `a5306079…59b78297`，待真机复验。
 
 ### 0.1.15 GitHub 正式发布（2026-12-19，最新）
 
@@ -457,7 +492,7 @@ Pop-Location
 | 原版 Credits 动画 | `85` |
 | 侧视/参考图角色 | `87`、`93`、`96` |
 
-注意：`73` 是测试构建（红 999 / 绿 1 / 自动贴近）的全清证据，不是正式 2 血通关。  
+注意：`73` 是测试构建（红 999 / 绿 1 / 自动贴近）的全清证据，不是正式 2 血通关。
 清理时已删除错误截图（My Games / Downloads / Launcher 等），因此**没有可用的姿态验收截图**；这不改变“姿态未验收”的结论。
 
 ---

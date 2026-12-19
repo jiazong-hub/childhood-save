@@ -1,0 +1,114 @@
+package com.childhoodsave.app
+
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+
+class ChangelogTest {
+    @After
+    fun resetLanguage() {
+        LanguageManager.current = AppLanguage.ZH
+    }
+
+    private val fixture = """
+        {"changelog":[
+          {"versionCode":3,"version":"1.0.3","changes":{"zh":["新增日志"],"en":["Added release notes"]}},
+          {"versionCode":2,"version":"1.0.2","changes":{"zh":["新增英文资料"]}},
+          {"versionCode":1,"version":"1.0.1","changes":{"zh":["新增简介"],"en":["Added intro"]}},
+          {"versionCode":3,"version":"duplicate","changes":{"zh":["忽略重复"]}},
+          {"versionCode":0,"version":"bad","changes":{"zh":["忽略非法"]}},
+          {"versionCode":4,"version":"no changes","changes":{}}
+        ]}
+    """.trimIndent()
+
+    @Test
+    fun parsesNewestFirstDropsInvalidAndDuplicateEntries() {
+        val entries = Changelog.parseRoot(fixture)
+        assertEquals(listOf(3, 2, 1), entries.map { it.versionCode })
+        assertEquals("1.0.3", entries.first().version)
+        assertEquals(listOf("Added release notes"), entries.first().lines(AppLanguage.EN))
+    }
+
+    @Test
+    fun languageFallbackAndFormattingWork() {
+        val entries = Changelog.parseRoot(fixture)
+        val onlyChinese = entries.first { it.versionCode == 2 }
+        assertEquals(listOf("新增英文资料"), onlyChinese.lines(AppLanguage.EN))
+        val onlyEnglish = Changelog.parseRoot(
+            """{"changelog":[{"versionCode":1,"version":"1","changes":{"en":["Only English"]}}]}"""
+        ).single()
+        assertEquals(listOf("Only English"), onlyEnglish.lines(AppLanguage.ZH))
+        LanguageManager.current = AppLanguage.EN
+        assertEquals("v1.0.3\n• Added release notes", Changelog.format(listOf(entries.first())))
+    }
+
+    @Test
+    fun rangeAndLatestUseVersionCodes() {
+        val entries = Changelog.parseRoot(fixture)
+        assertEquals(listOf(3, 2), Changelog.between(entries, 1, 3).map { it.versionCode })
+        assertEquals(2, Changelog.latestUpTo(entries, 2)?.versionCode)
+        assertEquals(3, Changelog.latestUpTo(entries, 99)?.versionCode)
+        assertEquals(null, Changelog.latestUpTo(entries, 0))
+    }
+
+    @Test
+    fun mergePrefersInstalledHistoryAndAddsNewerCatalogEntries() {
+        val installed = Changelog.parseRoot(
+            """{"changelog":[{"versionCode":2,"version":"1.0.2","changes":{"zh":["已安装包里的记录"]}}]}"""
+        )
+        val fromCatalog = Changelog.parseRoot(
+            """{"changelog":[
+              {"versionCode":3,"version":"1.0.3","changes":{"zh":["目录里的新版本"]}},
+              {"versionCode":2,"version":"1.0.2-catalog","changes":{"zh":["目录里的旧版副本"]}}
+            ]}"""
+        )
+        val merged = Changelog.merge(installed, fromCatalog)
+        assertEquals(listOf(3, 2), merged.map { it.versionCode })
+        assertEquals("1.0.3", merged.first().version)
+        assertEquals(listOf("已安装包里的记录"), merged.last().lines(AppLanguage.ZH))
+        assertEquals(2, Changelog.merge(emptyList(), fromCatalog).size)
+    }
+
+    @Test
+    fun launcherAndCatalogParsersCarryTheirOwnLogs() {
+        val release = UpdateClient.parse(
+            """{"launcher":{"versionCode":2,"versionName":"1.0",
+               "releaseUrl":"https://github.com/example/launcher/releases/tag/v1",
+               "changelog":[{"versionCode":2,"version":"1.0","changes":{"zh":["启动器更新"],"en":["Launcher update"]}}]}}"""
+        )
+        assertEquals(listOf("Launcher update"), release.changelog.single().lines(AppLanguage.EN))
+
+        val game = Catalog.parse(
+            """{"schema":1,"games":[{"id":"sample","title":"Sample","versionCode":10003,
+               "changelog":[{"versionCode":10003,"version":"1.0.3","changes":{"zh":["数据包更新"],"en":["Data package update"]}}]}]}""",
+            language = AppLanguage.EN
+        ).single()
+        assertEquals(10003, game.changelog.single().versionCode)
+        assertEquals(listOf("Data package update"), game.changelog.single().lines(AppLanguage.EN))
+    }
+
+    @Test
+    fun bundledLauncherSnapshotIsValidAndIncludesTheCandidateVersion() {
+        val file = locateAsset("launcher-changelog.json")
+        val entries = Changelog.parseRoot(file.readText(Charsets.UTF_8))
+        assertTrue(entries.size >= 2)
+        assertEquals(entries.map { it.versionCode }.sortedDescending(), entries.map { it.versionCode })
+        assertEquals(19, entries.first().versionCode)
+        assertTrue(entries.all { it.lines(AppLanguage.EN).isNotEmpty() && it.lines(AppLanguage.ZH).isNotEmpty() })
+    }
+
+    private fun locateAsset(name: String): File {
+        var dir = File(System.getProperty("user.dir")!!).absoluteFile
+        while (true) {
+            for (candidate in listOf(
+                File(dir, "src/main/assets/$name"),
+                File(dir, "app/src/main/assets/$name")
+            )) {
+                if (candidate.isFile) return candidate
+            }
+            dir = dir.parentFile ?: error("cannot locate asset $name")
+        }
+    }
+}

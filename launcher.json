@@ -1,12 +1,57 @@
 {
   "launcher": {
-    "versionCode": 16,
-    "versionName": "0.1.15",
-    "releaseUrl": "https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.15",
+    "versionCode": 19,
+    "versionName": "0.1.18",
+    "releaseUrl": "https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.18",
     "download": {
-      "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.15/childhood-save-0.1.15.apk",
-      "bytes": 8701916,
-      "sha256": "6d8d807296e9fb24a94d8f59262517a4054acb4f470261d62fddaf16a56f8faf"
-    }
+      "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.18/childhood-save-0.1.18.apk",
+      "bytes": 8867984,
+      "sha256": "96d9f3ebe3ec6d309bb741e52e7f6c0b7e5668813d394e544e1d754855984327",
+      "mirrors": {
+        "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/childhood-save-0.1.18.apk"
+      }
+    },
+    "changelog": [
+      {
+        "versionCode": 19,
+        "version": "0.1.18",
+        "changes": {
+          "zh": [
+            "打雪仗关闭 Ruffle 长按菜单，并仅在它的右侧边缘加入系统手势排除。",
+            "设置页与游戏详情新增检查更新提醒，冷启动时静默刷新目录。",
+            "新增 English 与跟随系统；数据包和目录随启动器语言显示。",
+            "新增内置更新日志；Flash 操作说明补充手势提示。",
+            "新增下载设置：自动（Gitee 优先）/ Gitee / GitHub；手动源失败时可切换重试，自动失败会回退。",
+            "更新清单支持 Gitee 镜像；启动器、SnowCraft 数据包、目录与封面仍校验大小和 SHA-256。",
+            "新增分享入口：可分享双链接文字，或分享含 Gitee / GitHub 二维码的 1080×1080 方形图片。",
+            "「我的游戏」把使用帮助与本地导入收为标题旁的 32dp 图标按钮，移除整行按钮；本地导入改为打开的文件夹图标。占用卡片把已安装数量并入首行并移除底部状态行，标题上下留白进一步收紧。"
+          ],
+          "en": [
+            "Disabled Ruffle's long-press menu for SnowCraft and added right-edge system gesture exclusion only for that game.",
+            "Added update checks to Settings and game details, with a silent catalog refresh at cold start.",
+            "Added English and Follow system; data packages and the catalog now follow the launcher language.",
+            "Added built-in release notes and a Flash gesture note in Controls.",
+            "Added Download settings: Auto (Gitee first), Gitee only, or GitHub only, with fallback in Auto mode and a one-tap retry after switching when a manually selected source cannot connect.",
+            "Catalog and launcher manifests now include Gitee mirror URLs for the launcher APK, SnowCraft data package, catalog and cover image.",
+            "Added Share: send both download links as text, or share a square 1080×1080 card containing Gitee and GitHub QR codes.",
+            "Moved Help and Local import into 32dp icon buttons beside the Installed games heading, removing the full button row; Local import now uses an open-folder icon. The storage card now shows the installed count in its heading and omits the bottom status line, with tighter spacing around the section heading."
+          ]
+        }
+      },
+      {
+        "versionCode": 16,
+        "version": "0.1.15",
+        "changes": {
+          "zh": [
+            "统一收藏心形与底栏图标；恢复完整等比封面。",
+            "发布签名 APK 与 SnowCraft 1.0.1 数据包。"
+          ],
+          "en": [
+            "Unified the favorite heart and bottom-navigation icons; restored the full aspect-ratio cover.",
+            "Released the signed APK and the SnowCraft 1.0.1 data package."
+          ]
+        }
+      }
+    ]
   }
 }

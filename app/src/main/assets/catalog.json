@@ -7,8 +7,8 @@
       "subtitle": "打雪仗 · 3v3",
       "platform": "Flash",
       "year": 1999,
-      "version": "1.0.1",
-      "versionCode": 10001,
+      "version": "1.0.3",
+      "versionCode": 10003,
       "description": "Nicholson NY 1998/1999 年的经典雪球对战：3v3，拖拽蓄力、松手投掷。",
       "author": "Nicholson NY",
       "controls": "按住红队角色可拖动并蓄力，松手投掷雪球；击倒本关所有绿队角色即可过关。",
@@ -18,6 +18,73 @@
         "一拖一放，立刻开打：按住红队角色蓄力，松手投掷",
         "3v3 雪地对战：击倒本关全部绿队角色过关",
         "原版舞台：原版 SWF 本地运行，无存档、离线可玩"
+      ],
+      "locales": {
+        "en": {
+          "title": "SnowCraft",
+          "subtitle": "Snowball fight · 3v3",
+          "description": "Nicholson NY's classic 1998/1999 snowball battle: 3v3. Hold to charge, release to throw.",
+          "intro": "SnowCraft (Snowball Fight) is a Flash snowball-battle game created by Nicholson NY in 1998/1999. The stage is a hand-drawn snowy field where two teams of three — red and green — throw snowballs at each other across the snow.",
+          "controls": "Press and hold a red-team player to aim and charge; release to throw a snowball. Knock out all green-team players to clear the stage.",
+          "highlights": [
+            "Drag and release to start playing: hold a red-team player to charge, release to throw",
+            "3v3 snowball battle: knock out all green-team players to clear the stage",
+            "Original stage: the original SWF runs locally — no saves, playable offline"
+          ]
+        },
+        "zh-CN": {
+          "title": "SnowCraft"
+        }
+      },
+      "changelog": [
+        {
+          "versionCode": 10003,
+          "version": "1.0.3",
+          "changes": {
+            "zh": [
+              "新增各版本更新日志。"
+            ],
+            "en": [
+              "Added version history."
+            ]
+          }
+        },
+        {
+          "versionCode": 10002,
+          "version": "1.0.2",
+          "changes": {
+            "zh": [
+              "新增英文资料：副标题、简介、操作说明与看点。"
+            ],
+            "en": [
+              "Added English metadata: subtitle, description, controls and highlights."
+            ]
+          }
+        },
+        {
+          "versionCode": 10001,
+          "version": "1.0.1",
+          "changes": {
+            "zh": [
+              "新增游戏简介与三条看点。"
+            ],
+            "en": [
+              "Added an extended introduction and three highlights."
+            ]
+          }
+        },
+        {
+          "versionCode": 10000,
+          "version": "1.0.0",
+          "changes": {
+            "zh": [
+              "首个数据包版本：原版 SWF 与封面。"
+            ],
+            "en": [
+              "Initial data package: original SWF and cover."
+            ]
+          }
+        }
       ]
     },
     {
@@ -26,18 +93,71 @@
       "subtitle": "自研测试包",
       "platform": "Demo",
       "year": 2026,
-      "version": "1.0.1",
-      "versionCode": 10001,
-      "builtin": true,
-      "sizeLabel": "",
+      "version": "1.0.3",
+      "versionCode": 10003,
       "description": "童年存档自带的自研测试游戏，用来验证安装、启动、暂停菜单与离线运行。",
+      "author": "童年的你",
       "intro": "示例游戏是童年存档自带的小型测试游戏，用来陪伴启动器的每一次更新。屏幕上的圆点会不停移动，点中它就能得一分，每得一分它就再快一点。它没有存档，按返回键可以唤出启动器的暂停菜单。",
       "highlights": [
         "点中移动的圆点得分，越快越难",
         "自研测试包，不含任何原版素材",
         "可验证安装、启动、暂停与退出"
       ],
-      "author": "童年的你"
+      "locales": {
+        "en": {
+          "subtitle": "In-house test package",
+          "description": "A small test game built into Childhood Save for checking installation, launching, the pause menu and offline play.",
+          "intro": "The demo game is a tiny test game bundled with Childhood Save, here to accompany every launcher update. Dots keep moving across the screen: tap one to score a point, and each point makes the next dot a little faster. It has no saves; press Back to bring up the launcher's pause menu.",
+          "highlights": [
+            "Tap the moving dots to score; they get faster as you go",
+            "In-house test package with no original game assets",
+            "Try installation, launch, pause and exit"
+          ],
+          "title": "Demo Game"
+        },
+        "zh-CN": {
+          "title": "示例游戏"
+        }
+      },
+      "changelog": [
+        {
+          "versionCode": 10003,
+          "version": "1.0.3",
+          "changes": {
+            "zh": [
+              "新增版本更新日志。"
+            ],
+            "en": [
+              "Added release notes."
+            ]
+          }
+        },
+        {
+          "versionCode": 10002,
+          "version": "1.0.2",
+          "changes": {
+            "zh": [
+              "新增英文资料，支持英文界面显示。"
+            ],
+            "en": [
+              "Added English metadata for the English launcher."
+            ]
+          }
+        },
+        {
+          "versionCode": 10001,
+          "version": "1.0.1",
+          "changes": {
+            "zh": [
+              "自研示例游戏的初版。"
+            ],
+            "en": [
+              "Initial in-house demo game."
+            ]
+          }
+        }
+      ],
+      "builtin": true
     }
   ]
 }

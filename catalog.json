@@ -4,31 +4,104 @@
     {
       "id": "snowcraft",
       "title": "SnowCraft",
-      "subtitle": "\u6253\u96ea\u4ed7 \u00b7 3v3",
+      "subtitle": "打雪仗 · 3v3",
       "platform": "Flash",
       "year": 1999,
-      "version": "1.0.1",
-      "versionCode": 10001,
-      "description": "Nicholson NY 1998/1999 \u5e74\u7684\u7ecf\u5178\u96ea\u7403\u5bf9\u6218\uff1a3v3\uff0c\u62d6\u62fd\u84c4\u529b\u3001\u677e\u624b\u6295\u63b7\u3002",
+      "version": "1.0.3",
+      "versionCode": 10003,
+      "description": "Nicholson NY 1998/1999 年的经典雪球对战：3v3，拖拽蓄力、松手投掷。",
       "author": "Nicholson NY",
-      "controls": "\u6309\u4f4f\u7ea2\u961f\u89d2\u8272\u53ef\u62d6\u52a8\u5e76\u84c4\u529b\uff0c\u677e\u624b\u6295\u63b7\u96ea\u7403\uff1b\u51fb\u5012\u672c\u5173\u6240\u6709\u7eff\u961f\u89d2\u8272\u5373\u53ef\u8fc7\u5173\u3002",
+      "controls": "按住红队角色可拖动并蓄力，松手投掷雪球；击倒本关所有绿队角色即可过关。",
       "hasSave": false,
-      "intro": "SnowCraft\uff08\u300a\u6253\u96ea\u4ed7\u300b\uff09\u662f Nicholson NY \u5728 1998/1999 \u5e74\u521b\u4f5c\u7684 Flash \u96ea\u7403\u5bf9\u6218\u5c0f\u6e38\u620f\u3002\u821e\u53f0\u662f\u4e00\u7247\u624b\u7ed8\u8d28\u611f\u7684\u96ea\u5730\uff1a\u7ea2\u961f\u4e0e\u7eff\u961f\u5404\u4e09\u540d\u961f\u5458\uff0c\u9694\u7740\u96ea\u5730\u4e92\u76f8\u6295\u63b7\u96ea\u7403\u3002",
+      "intro": "SnowCraft（《打雪仗》）是 Nicholson NY 在 1998/1999 年创作的 Flash 雪球对战小游戏。舞台是一片手绘质感的雪地：红队与绿队各三名队员，隔着雪地互相投掷雪球。",
       "highlights": [
-        "\u4e00\u62d6\u4e00\u653e\uff0c\u7acb\u523b\u5f00\u6253\uff1a\u6309\u4f4f\u7ea2\u961f\u89d2\u8272\u84c4\u529b\uff0c\u677e\u624b\u6295\u63b7",
-        "3v3 \u96ea\u5730\u5bf9\u6218\uff1a\u51fb\u5012\u672c\u5173\u5168\u90e8\u7eff\u961f\u89d2\u8272\u8fc7\u5173",
-        "\u539f\u7248\u821e\u53f0\uff1a\u539f\u7248 SWF \u672c\u5730\u8fd0\u884c\uff0c\u65e0\u5b58\u6863\u3001\u79bb\u7ebf\u53ef\u73a9"
+        "一拖一放，立刻开打：按住红队角色蓄力，松手投掷",
+        "3v3 雪地对战：击倒本关全部绿队角色过关",
+        "原版舞台：原版 SWF 本地运行，无存档、离线可玩"
+      ],
+      "locales": {
+        "en": {
+          "title": "SnowCraft",
+          "subtitle": "Snowball fight · 3v3",
+          "description": "Nicholson NY's classic 1998/1999 snowball battle: 3v3. Hold to charge, release to throw.",
+          "intro": "SnowCraft (Snowball Fight) is a Flash snowball-battle game created by Nicholson NY in 1998/1999. The stage is a hand-drawn snowy field where two teams of three — red and green — throw snowballs at each other across the snow.",
+          "controls": "Press and hold a red-team player to aim and charge; release to throw a snowball. Knock out all green-team players to clear the stage.",
+          "highlights": [
+            "Drag and release to start playing: hold a red-team player to charge, release to throw",
+            "3v3 snowball battle: knock out all green-team players to clear the stage",
+            "Original stage: the original SWF runs locally — no saves, playable offline"
+          ]
+        },
+        "zh-CN": {
+          "title": "SnowCraft"
+        }
+      },
+      "changelog": [
+        {
+          "versionCode": 10003,
+          "version": "1.0.3",
+          "changes": {
+            "zh": [
+              "新增各版本更新日志。"
+            ],
+            "en": [
+              "Added version history."
+            ]
+          }
+        },
+        {
+          "versionCode": 10002,
+          "version": "1.0.2",
+          "changes": {
+            "zh": [
+              "新增英文资料：副标题、简介、操作说明与看点。"
+            ],
+            "en": [
+              "Added English metadata: subtitle, description, controls and highlights."
+            ]
+          }
+        },
+        {
+          "versionCode": 10001,
+          "version": "1.0.1",
+          "changes": {
+            "zh": [
+              "新增游戏简介与三条看点。"
+            ],
+            "en": [
+              "Added an extended introduction and three highlights."
+            ]
+          }
+        },
+        {
+          "versionCode": 10000,
+          "version": "1.0.0",
+          "changes": {
+            "zh": [
+              "首个数据包版本：原版 SWF 与封面。"
+            ],
+            "en": [
+              "Initial data package: original SWF and cover."
+            ]
+          }
+        }
       ],
       "download": {
-        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.15/snowcraft-1.0.1.csgame",
-        "bytes": 796342,
-        "sha256": "a4b3be226db7d84b80fb4d7045bf9d2be7af178247cb7e8bdda69dd0c59dec37",
-        "minLauncherVersionCode": 1
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.18/snowcraft-1.0.3.csgame",
+        "bytes": 797004,
+        "sha256": "8129b8d7201b4cd2a6322af7ff173d85210bc6ea7b9b4b7e7c42d5520423b9bb",
+        "minLauncherVersionCode": 1,
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/snowcraft-1.0.3.csgame"
+        }
       },
       "coverAsset": {
-        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.15/cover.png",
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.18/cover.png",
         "bytes": 411762,
-        "sha256": "a18391e130958adc0f2ca65ec2bec38af44ecd954fff0c01524f2977561b2917"
+        "sha256": "a18391e130958adc0f2ca65ec2bec38af44ecd954fff0c01524f2977561b2917",
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/cover.png"
+        }
       }
     }
   ]

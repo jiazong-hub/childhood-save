@@ -32,6 +32,7 @@ class MainActivity : Activity() {
     private lateinit var navBar: LinearLayout
     private val navIconViews = ArrayList<ImageView>()
     private val navLabels = ArrayList<TextView>()
+    private var navSettingsBadge: View? = null
     private val navOff = intArrayOf(
         R.drawable.ic_nav_library_filled,
         R.drawable.ic_nav_games,
@@ -69,9 +70,11 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        LanguageManager.apply(this)
         ThemeManager.init(this)
         installer = GameInstaller(this)
         catalog = Catalog.load(this, installer)
+        refreshGameUpdateState()
         prefs = getSharedPreferences("childhood_save", MODE_PRIVATE)
         libraryQuery = savedInstanceState?.getString("libraryQuery").orEmpty()
         libraryPlatform = savedInstanceState?.getString("libraryPlatform").orEmpty()
@@ -83,10 +86,18 @@ class MainActivity : Activity() {
         buildRoot()
         applySystemBars()
         setTab(savedInstanceState?.getInt("tab") ?: 0)
-        if (savedInstanceState == null && OnlineCatalog.configured &&
-            prefs.getLong("catalogRefreshedAt", 0L) == 0L
-        ) {
-            refreshCatalog(manual = false)
+        if (!UpdateState.coldStartChecked) {
+            // 每次进程冷启动只检查一次：失败不重试；只记录状态，不自动下载或安装。
+            UpdateState.coldStartChecked = true
+            if (UpdateClient.isConfigured) {
+                UpdateClient.checkSilently(this) { release ->
+                    if (release != null) {
+                        UpdateState.launcherUpdate = release
+                        onLauncherUpdateStateChanged()
+                    }
+                }
+            }
+            if (OnlineCatalog.configured) refreshCatalog(manual = false)
         }
     }
 
@@ -139,10 +150,11 @@ class MainActivity : Activity() {
         }
         root.addView(navBar, LinearLayout.LayoutParams(MATCH, WRAP))
 
-        addNavItem(0, "游戏库")
-        addNavItem(1, "我的游戏")
-        addNavItem(2, "收藏")
-        addNavItem(3, "设置")
+        addNavItem(0, tr("游戏库"))
+        addNavItem(1, tr("我的游戏"))
+        addNavItem(2, tr("收藏"))
+        addNavItem(3, tr("设置"))
+        updateNavSettingsBadge()
 
         if (Build.VERSION.SDK_INT >= 30) {
             root.setOnApplyWindowInsetsListener { view, insets ->
@@ -178,14 +190,59 @@ class MainActivity : Activity() {
             )
             contentDescription = label
         }
+        val largeFont = resources.configuration.fontScale >= 1.5f
         val text = tv(label, 11f, Palette.TEXT2).apply { gravity = Gravity.CENTER }
-        col.addView(icon, LinearLayout.LayoutParams(dp(24f), dp(24f)))
-        col.addView(text, LinearLayout.LayoutParams(WRAP, WRAP).apply { topMargin = dp(3f) })
+        if (largeFont) {
+            // 英文标签在 2x 字体下比中文长；限定为一列并自动缩到能放进四等分底栏的宽度。
+            text.maxLines = 1
+            text.setAutoSizeTextTypeUniformWithConfiguration(
+                8, 11, 1, android.util.TypedValue.COMPLEX_UNIT_SP
+            )
+        }
+        if (index == 3) {
+            val iconBox = FrameLayout(this)
+            iconBox.addView(icon, FrameLayout.LayoutParams(dp(24f), dp(24f)))
+            val dot = View(this).apply {
+                background = rounded(Palette.SUCCESS, 4f)
+                visibility = View.GONE
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }
+            iconBox.addView(
+                dot,
+                FrameLayout.LayoutParams(dp(8f), dp(8f), Gravity.TOP or Gravity.END)
+            )
+            navSettingsBadge = dot
+            col.addView(iconBox, LinearLayout.LayoutParams(dp(24f), dp(24f)))
+        } else {
+            col.addView(icon, LinearLayout.LayoutParams(dp(24f), dp(24f)))
+        }
+        col.addView(
+            text,
+            LinearLayout.LayoutParams(if (largeFont) MATCH else WRAP, WRAP).apply { topMargin = dp(3f) }
+        )
         col.contentDescription = label
         icon.contentDescription = null
         navBar.addView(col, LinearLayout.LayoutParams(0, WRAP, 1f))
         navIconViews.add(icon)
         navLabels.add(text)
+    }
+
+    internal fun updateNavSettingsBadge() {
+        val hasUpdate = UpdateState.launcherUpdate != null
+        navSettingsBadge?.visibility = if (hasUpdate) View.VISIBLE else View.GONE
+        (navBar.getChildAt(3) as? View)?.contentDescription =
+            if (hasUpdate) tr("设置，有可用更新") else tr("设置")
+    }
+
+    /** 启动器更新状态变化（冷启动静默检查或手动检查）后刷新提醒。 */
+    internal fun onLauncherUpdateStateChanged() {
+        updateNavSettingsBadge()
+        if (currentTab == 3 && subPage == null && currentDetail == null) setTab(3)
+    }
+
+    /** 数据源设置由提示框切换后，让仍然打开的设置页立即显示新选项。 */
+    internal fun onDownloadSourceChanged() {
+        if (currentTab == 3 && subPage == null && currentDetail == null) setTab(3)
     }
 
     private fun findScrollView(view: View?): ScrollView? {
@@ -301,16 +358,16 @@ class MainActivity : Activity() {
             pickFile()
             return
         }
-        if (installing) return toast("已有游戏正在安装")
+        if (installing) return toast(tr("已有游戏正在安装"))
         installing = true
         val downloading = game.download != null
         val cancelled = AtomicBoolean(false)
         val phase = AtomicReference(if (downloading) InstallPhase.DOWNLOAD else InstallPhase.INSTALL)
         val progress: TaskProgressDialog? = if (downloading) showTaskProgress(
-            title = "下载 ${game.title}",
-            message = "正在连接下载源…",
+            title = trf("下载 {0}", game.title),
+            message = tr("正在连接下载源…"),
             indeterminate = true,
-            cancelLabel = "取消",
+            cancelLabel = tr("取消"),
             onCancel = { cancelled.set(true) }
         ) else null
         Thread {
@@ -321,7 +378,7 @@ class MainActivity : Activity() {
                         progress = { value ->
                             runOnUiThread {
                                 if (!isDestroyed && phase.get() == InstallPhase.DOWNLOAD) {
-                                    progress?.update("正在下载 ${value}%", value)
+                                    progress?.update(trf("正在下载 {0}%", value), value)
                                 }
                             }
                         },
@@ -335,7 +392,7 @@ class MainActivity : Activity() {
                                     // 进入校验/安装后不可取消，避免切换目录中途留下半成品。
                                     progress?.disableCancel()
                                     progress?.update(
-                                        if (next == InstallPhase.VERIFY) "正在校验安装包…" else "正在安装…",
+                                        if (next == InstallPhase.VERIFY) tr("正在校验安装包…") else tr("正在安装…"),
                                         null,
                                         announce = true
                                     )
@@ -354,30 +411,35 @@ class MainActivity : Activity() {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 result.onSuccess {
                     catalog = Catalog.load(this, installer)
-                    toast("已安装 ${game.title} ${it.version}")
+                    refreshGameUpdateState()
+                    toast(trf("已安装 {0} {1}", game.title, it.version))
                     val installedGame = catalog.firstOrNull { it.id == game.id }
                     if (currentDetail?.id == game.id && installedGame != null) showDetail(installedGame)
                     else setTab(currentTab)
+                    // 数据包安装/更新成功后，再静默刷新一次目录，确认线上版本与更新状态。
+                    if (OnlineCatalog.configured) refreshCatalog(manual = false)
                 }.onFailure { error ->
                     if (error is CancellationException) {
                         toast(
-                            if (installer.isInstalled(game.id)) "已取消下载，已安装版本保持不变"
-                            else "已取消下载"
+                            if (installer.isInstalled(game.id)) tr("已取消下载，已安装版本保持不变")
+                            else tr("已取消下载")
                         )
+                    } else if (showSourceSwitchPrompt(error) { install(game) }) {
+                        // 提示框会切换数据源并重试同一安装任务。
                     } else {
                         val kept = if (installer.isInstalled(game.id)) {
-                            "\n已安装的版本会保留，可以继续游玩。"
+                            tr("\n已安装的版本会保留，可以继续游玩。")
                         } else ""
                         val title = when {
-                            phase.get() == InstallPhase.DOWNLOAD -> "下载失败"
-                            installer.isInstalled(game.id) -> "更新失败"
-                            else -> "安装失败"
+                            phase.get() == InstallPhase.DOWNLOAD -> tr("下载失败")
+                            installer.isInstalled(game.id) -> tr("更新失败")
+                            else -> tr("安装失败")
                         }
                         showThemedDialog(
                             title,
                             friendlyErrorMessage(error) + kept,
-                            positive = "重试",
-                            negative = "取消",
+                            positive = tr("重试"),
+                            negative = tr("取消"),
                             onPositive = { install(game) }
                         )
                     }
@@ -388,16 +450,16 @@ class MainActivity : Activity() {
 
     /** 本地导入：读取进度可取消；校验/安装阶段不可取消；失败可重试同一个 URI。 */
     internal fun importLocal(uri: Uri) {
-        if (installing) return toast("已有游戏正在安装，请稍候")
+        if (installing) return toast(tr("已有游戏正在安装，请稍候"))
         installing = true
         lastImportUri = uri
         val cancelled = AtomicBoolean(false)
         val phase = AtomicReference(InstallPhase.READ)
         val progress = showTaskProgress(
-            title = "导入数据包",
-            message = "正在读取所选文件…",
+            title = tr("导入数据包"),
+            message = tr("正在读取所选文件…"),
             indeterminate = true,
-            cancelLabel = "取消",
+            cancelLabel = tr("取消"),
             onCancel = { cancelled.set(true) }
         )
         Thread {
@@ -409,9 +471,9 @@ class MainActivity : Activity() {
                             if (!isDestroyed && phase.get() == InstallPhase.READ) {
                                 if (total > 0) {
                                     val percent = ((copied * 100) / total).toInt().coerceIn(0, 100)
-                                    progress.update("正在读取所选文件… $percent%", percent)
+                                    progress.update(trf("正在读取所选文件… {0}%", percent), percent)
                                 } else {
-                                    progress.update("正在读取所选文件… ${formatSize(copied)}", null)
+                                    progress.update(trf("正在读取所选文件… {0}", formatSize(copied)), null)
                                 }
                             }
                         }
@@ -429,7 +491,7 @@ class MainActivity : Activity() {
                                     // 进入校验/安装后不可取消，避免切换游戏目录中途留下半成品。
                                     progress.disableCancel()
                                     progress.update(
-                                        if (next == InstallPhase.VERIFY) "正在校验安装包…" else "正在安装…",
+                                        if (next == InstallPhase.VERIFY) tr("正在校验安装包…") else tr("正在安装…"),
                                         null,
                                         announce = true
                                     )
@@ -447,23 +509,25 @@ class MainActivity : Activity() {
                 result.onSuccess {
                     lastImportUri = null
                     catalog = Catalog.load(this, installer)
+                    refreshGameUpdateState()
                     toast(
-                        if (it.reinstalled) "已重新导入 ${it.gameId} ${it.version}"
-                        else "已导入 ${it.gameId} ${it.version}"
+                        if (it.reinstalled) trf("已重新导入 {0} {1}", it.gameId, it.version)
+                        else trf("已导入 {0} {1}", it.gameId, it.version)
                     )
                     setTab(1)
+                    if (OnlineCatalog.configured) refreshCatalog(manual = false)
                 }.onFailure { error ->
                     if (error is CancellationException) {
-                        toast("已取消导入，现有游戏未受影响")
+                        toast(tr("已取消导入，现有游戏未受影响"))
                     } else {
                         val kept = if (installer.installedIds().isNotEmpty()) {
-                            "\n已安装的游戏不会受影响。"
+                            tr("\n已安装的游戏不会受影响。")
                         } else ""
                         showThemedDialog(
-                            "导入失败",
+                            tr("导入失败"),
                             friendlyErrorMessage(error) + kept,
-                            positive = "重试",
-                            negative = "取消",
+                            positive = tr("重试"),
+                            negative = tr("取消"),
                             onPositive = {
                                 val retryUri = lastImportUri
                                 if (retryUri != null) importLocal(retryUri) else pickFile()
@@ -499,9 +563,9 @@ class MainActivity : Activity() {
             return
         }
         showThemedDialog(
-            "允许安装更新",
-            "Android 需要授权童年存档发起安装。返回后由系统确认安装。",
-            positive = "前往系统设置", negative = "取消",
+            tr("允许安装更新"),
+            tr("Android 需要授权童年存档发起安装。返回后由系统确认安装。"),
+            positive = tr("前往系统设置"), negative = tr("取消"),
             onNegative = { apk.delete() },
             onPositive = {
                 pendingUpdate = apk
@@ -514,21 +578,103 @@ class MainActivity : Activity() {
                 } catch (_: android.content.ActivityNotFoundException) {
                     pendingUpdate = null
                     apk.delete()
-                    showThemedDialog("缺少安装权限入口", "请从 GitHub 发布页获取 APK。")
+                    showThemedDialog(tr("缺少安装权限入口"), tr("请从 GitHub 发布页获取 APK。"))
                 }
             }
         )
     }
 
+    /** 冷启动/刷新目录后，对比已安装版本与在线目录中的下载版本，维护「可用更新」提示状态。 */
+    internal fun refreshGameUpdateState() {
+        val online = OnlineCatalog.cached(applicationContext).associateBy { it.id }
+        val available = LinkedHashMap<String, GameInfo>()
+        for (id in installer.installedIds()) {
+            val installed = catalog.firstOrNull { it.id == id } ?: continue
+            val listing = online[id] ?: continue
+            val download = listing.download ?: continue
+            if (download.versionCode > installed.versionCode) available[id] = listing
+        }
+        UpdateState.gameUpdates.clear()
+        UpdateState.gameUpdates.putAll(available)
+    }
+
+    /** 用户主动在详情页点「检查更新」：刷新目录并给出明确结果，不自动下载安装。 */
+    internal fun checkGameUpdate(id: String) {
+        if (!OnlineCatalog.configured) {
+            toast(tr("未配置在线目录，无法检查数据包更新"))
+            return
+        }
+        if (refreshingCatalog) {
+            toast(tr("正在刷新游戏目录"))
+            return
+        }
+        refreshingCatalog = true
+        val progress = showTaskProgress(
+            title = tr("检查数据包更新"),
+            message = tr("正在连接目录源…"),
+            indeterminate = true
+        )
+        Thread {
+            val result = runCatching { OnlineCatalog.refresh(applicationContext) }
+            runOnUiThread {
+                refreshingCatalog = false
+                closeTaskProgress(progress)
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                result.onSuccess { count ->
+                    prefs.edit().putLong("catalogRefreshedAt", System.currentTimeMillis()).apply()
+                    catalog = Catalog.load(this, installer)
+                    refreshGameUpdateState()
+                    val updated = catalog.firstOrNull { it.id == id }
+                    if (updated == null) {
+                        toast(tr("目录已刷新，但未找到该游戏"))
+                        return@onSuccess
+                    }
+                    if (currentDetail?.id == id) showDetail(updated)
+                    val newer = UpdateState.gameUpdates[id]
+                    when {
+                        newer != null -> showThemedDialog(
+                            title = tr("发现新版本"),
+                            message = trf("当前版本 {0}，可更新至 {1}。", updated.version, newer.version),
+                            positive = tr("更新游戏"),
+                            negative = tr("以后再说"),
+                            onPositive = { install(updated) }
+                        )
+                        updated.download == null -> showThemedDialog(
+                            title = tr("检查更新"),
+                            message = trf(
+                                "此数据包没有在线更新来源。\n当前版本 {0} 可继续离线使用。",
+                                updated.version
+                            )
+                        )
+                        else -> showThemedDialog(
+                            title = tr("检查更新"),
+                            message = trf("当前版本 {0} 已是最新版本。", updated.version)
+                        )
+                    }
+                }.onFailure { error ->
+                    if (!showSourceSwitchPrompt(error) { checkGameUpdate(id) }) {
+                        showThemedDialog(
+                            tr("检查失败"),
+                            friendlyErrorMessage(error),
+                            positive = tr("重试"),
+                            negative = tr("取消"),
+                            onPositive = { checkGameUpdate(id) }
+                        )
+                    }
+                }
+            }
+        }.start()
+    }
+
     internal fun refreshCatalog(manual: Boolean = true) {
         if (refreshingCatalog) {
-            if (manual) toast("正在刷新游戏目录")
+            if (manual) toast(tr("正在刷新游戏目录"))
             return
         }
         refreshingCatalog = true
         val progress = if (manual) showTaskProgress(
-            title = "刷新游戏目录",
-            message = "正在连接目录源…",
+            title = tr("刷新游戏目录"),
+            message = tr("正在连接目录源…"),
             indeterminate = true
         ) else null
         Thread {
@@ -540,27 +686,33 @@ class MainActivity : Activity() {
                 result.onSuccess { count ->
                     prefs.edit().putLong("catalogRefreshedAt", System.currentTimeMillis()).apply()
                     catalog = Catalog.load(this, installer)
+                    refreshGameUpdateState()
                     val detail = currentDetail
-                    if (manual || (currentTab == 0 && detail == null && currentFocus !is android.widget.EditText)) {
-                        val updated = detail?.let { open -> catalog.firstOrNull { it.id == open.id } }
-                        if (updated != null) showDetail(updated) else setTab(currentTab)
+                    if (detail != null) {
+                        val updated = catalog.firstOrNull { it.id == detail.id }
+                        if (updated != null) showDetail(updated)
+                    } else if (manual || (currentTab == 0 && currentFocus !is android.widget.EditText)) {
+                        setTab(currentTab)
                     }
-                    if (manual) toast("目录已刷新，共 ${count} 款在线条目")
-                }.onFailure {
-                    if (manual) showThemedDialog(
-                        "刷新失败",
-                        "继续使用现有目录。\n${friendlyErrorMessage(it)}",
-                        positive = "重试",
-                        negative = "取消",
-                        onPositive = { refreshCatalog() }
-                    )
+                    if (manual) toast(trf("目录已刷新，共 {0} 款在线条目", count))
+                }.onFailure { error ->
+                    if (manual) {
+                        if (showSourceSwitchPrompt(error) { refreshCatalog() }) return@onFailure
+                        showThemedDialog(
+                            tr("刷新失败"),
+                            trf("继续使用现有目录。\n{0}", friendlyErrorMessage(error)),
+                            positive = tr("重试"),
+                            negative = tr("取消"),
+                            onPositive = { refreshCatalog() }
+                        )
+                    }
                 }
             }
         }.start()
     }
 
     internal fun pickFile() {
-        if (installing) return toast("已有游戏正在安装，请稍候")
+        if (installing) return toast(tr("已有游戏正在安装，请稍候"))
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
             type = "*/*"
@@ -584,7 +736,7 @@ class MainActivity : Activity() {
                     pendingBackup = it
                     openSaveBackupPicker(export = true)
                 }.onFailure {
-                    showThemedDialog("无法备份存档", friendlyErrorMessage(it))
+                    showThemedDialog(tr("无法备份存档"), friendlyErrorMessage(it))
                 }
             }
         }.start()
@@ -607,38 +759,41 @@ class MainActivity : Activity() {
             val result = runCatching {
                 if (export) {
                     val bytes = prepared ?: backup.export()
-                    val stream = contentResolver.openOutputStream(uri, "wt") ?: error("无法写入所选位置")
+                    val stream = contentResolver.openOutputStream(uri, "wt") ?: error(tr("无法写入所选位置"))
                     stream.use { it.write(bytes) }
                     emptyMap()
                 } else {
-                    val stream = contentResolver.openInputStream(uri) ?: error("无法读取备份文件")
+                    val stream = contentResolver.openInputStream(uri) ?: error(tr("无法读取备份文件"))
                     stream.use { SaveBackup.parse(it) }
                 }
             }
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 result.onSuccess { games ->
-                    if (export) toast("Flash 存档已备份")
+                    if (export) toast(tr("Flash 存档已备份"))
                     else showThemedDialog(
-                        "恢复 Flash 存档",
-                        "备份包含 ${games.size} 款游戏的存档。继续会替换这些游戏的本地存档。",
-                        positive = "恢复",
-                        negative = "取消",
+                        tr("恢复 Flash 存档"),
+                        trf("备份包含 {0} 款游戏的存档。继续会替换这些游戏的本地存档。", games.size),
+                        positive = tr("恢复"),
+                        negative = tr("取消"),
                         onPositive = {
                             Thread {
                                 val restored = backup.restore(games)
                                 runOnUiThread {
                                     if (!isFinishing && !isDestroyed) {
                                         val details = if (restored.failed.isEmpty()) ""
-                                            else "\n恢复失败的游戏：${restored.failed.joinToString()}"
-                                        showThemedDialog("恢复结果", "已恢复 ${restored.restored} 款游戏的存档。$details")
+                                            else trf("\n恢复失败的游戏：{0}", restored.failed.joinToString())
+                                        showThemedDialog(
+                                            tr("恢复结果"),
+                                            trf("已恢复 {0} 款游戏的存档。{1}", restored.restored, details)
+                                        )
                                     }
                                 }
                             }.start()
                         }
                     )
                 }.onFailure {
-                    showThemedDialog("存档操作失败", friendlyErrorMessage(it))
+                    showThemedDialog(tr("存档操作失败"), friendlyErrorMessage(it))
                 }
             }
         }.start()
@@ -650,13 +805,13 @@ class MainActivity : Activity() {
             val apk = pendingUpdate
             pendingUpdate = null
             if (apk == null || !apk.isFile) {
-                toast("更新文件已失效，请重新检查更新")
+                toast(tr("更新文件已失效，请重新检查更新"))
                 return
             }
             if (packageManager.canRequestPackageInstalls()) UpdateClient.openInstaller(this, apk)
             else {
                 apk.delete()
-                toast("系统未授权安装")
+                toast(tr("系统未授权安装"))
             }
             return
         }
@@ -698,14 +853,15 @@ class MainActivity : Activity() {
 
     internal fun confirmUninstall(game: GameInfo) {
         showThemedDialog(
-            title = "卸载 ${game.title}",
-            message = "将删除游戏包，默认保留存档与收藏。",
-            positive = "卸载",
-            negative = "取消",
+            title = trf("卸载 {0}", game.title),
+            message = tr("将删除游戏包，默认保留存档与收藏。"),
+            positive = tr("卸载"),
+            negative = tr("取消"),
             onPositive = {
                 installer.uninstall(game.id)
                 catalog = Catalog.load(this, installer)
-                toast("已卸载")
+                refreshGameUpdateState()
+                toast(tr("已卸载"))
                 setTab(currentTab)
             }
         )

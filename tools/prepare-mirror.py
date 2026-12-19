@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Add Gitee mirror URLs to the same catalog.json / launcher.json served by both platforms.
+
+The canonical `url` stays pointing at GitHub.  `mirrors.gitee` is used by new launchers
+according to the download-source setting.  File names on Gitee are the basename of the
+GitHub asset, copied under files/ of the mirror repository.
+"""
+import argparse
+import json
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_BASE = "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/"
+
+
+def set_mirror(asset: dict, base: str) -> bool:
+    if not isinstance(asset, dict) or not isinstance(asset.get("url"), str):
+        return False
+    name = Path(unquote(urlsplit(asset["url"]).path)).name
+    if not name:
+        raise ValueError(f"cannot derive asset name from {asset['url']}")
+    mirrors = asset.setdefault("mirrors", {})
+    if not isinstance(mirrors, dict):
+        raise ValueError("mirrors must be an object")
+    mirrors["gitee"] = base + name
+    return True
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", default=DEFAULT_BASE, help="Gitee raw base URL ending in /")
+    args = parser.parse_args()
+    base = args.base if args.base.endswith("/") else args.base + "/"
+
+    catalog_path = ROOT / "catalog.json"
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    count = 0
+    for game in catalog.get("games", []):
+        for key in ("download", "coverAsset"):
+            if set_mirror(game.get(key), base):
+                count += 1
+    catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+    launcher_path = ROOT / "launcher.json"
+    launcher_doc = json.loads(launcher_path.read_text(encoding="utf-8"))
+    launcher = launcher_doc.get("launcher", {})
+    if set_mirror(launcher.get("download"), base):
+        count += 1
+    launcher_path.write_text(json.dumps(launcher_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(f"set {count} Gitee mirror URLs (base: {base})")
+
+
+if __name__ == "__main__":
+    main()

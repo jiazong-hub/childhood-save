@@ -14,7 +14,7 @@
 | `gameId` | 必填。2–64 个小写 ASCII 字母、数字或连字符，首字符为字母或数字。发布后保持稳定，供目录、安装和存档关联。 |
 | `version` | 必填。面向用户的版本字符串，建议 `MAJOR.MINOR.PATCH`。 |
 | `versionCode` | 必填。正整数，按同一 `gameId` 的发布顺序递增。 |
-| `title` | 必填。语言到名称的对象，至少填写一个非空名称，建议提供 `zh-CN`。 |
+| `title` | 必填。语言到名称的对象，至少填写一个非空名称，建议提供 `zh-CN`；英文名称可放 `title.en`。 |
 | `runtime.id` | 必填。`flash-ruffle` 或 `web-js`。 |
 | `runtime.entry` | 必填。Flash 指向 `game/movie.swf` 等 SWF 文件，Web 指向 `game/index.html` 等 HTML 文件。 |
 | `display.orientation` | 可选。`landscape`、`portrait` 或 `any`，默认 `any`。 |
@@ -22,9 +22,68 @@
 | `subtitle`、`platform`、`year`、`author`、`description`、`controls` | 可选展示资料。建议填充公开目录需要的字段。 |
 | `intro` | 可选。详情页「游戏简介」的多段正文（保留换行为段落）。适合写来历、发布时间与简单玩法，控制在 2–4 句/一小段；关闭或旧的包没有该字段时回退到 `description`。 |
 | `highlights` | 可选。字符串数组，详情页的短看点，最多显示 6 条（每条建议 20 字以内）。旧包/旧目录没有该字段时不显示看点。 |
+| `locales` | 可选（0.1.18 起）。语言标签到本地化覆盖对象的映射；当前启动器读取 `en`。可用键：`title`、`subtitle`、`description`、`intro`、`controls`、`highlights`（数组）。缺失的字段逐项回退到上面的基础字段，因此旧包和只翻译部分字段的包都能正常显示。基础字段仍保留中文。 |
+| `changelog` | 可选（0.1.18 起）。该数据包自己的版本历史，新版本在前。每项 `{ "versionCode": 正整数, "version": "版本名", "changes": { "zh": ["..."], "en": ["..."] } }`；每个版本建议 1–3 条短句。只归属于本 `gameId`，不写启动器版本，也不跨数据包共用。 |
 | `cover` | 可选。包内相对路径，例如 `cover.png`，省略时使用占位图。 |
 | `hasSave` | 可选展示声明，默认 `false`。只在确认游戏确实支持持久化时填 `true`。 |
 | `capabilities` | 可选兼容字段。现有 Demo 带此字段，当前宿主不据此启用能力。 |
+
+### 可选本地化字段 `locales`（0.1.18+）
+
+不带 `locales` 的 v1 清单继续有效，中文为基础语言；旧启动器不认识 `locales` 时会忽略它，仍读取原有基础字段。`schemaVersion` 仍为 `1`，这是一项向后兼容的可选扩展。
+
+```json
+{
+  "title": { "zh-CN": "示例游戏", "en": "Demo Game" },
+  "subtitle": "自研测试包",
+  "description": "中文简介",
+  "locales": {
+    "en": {
+      "subtitle": "In-house test package",
+      "description": "English description",
+      "intro": "English intro",
+      "controls": "English controls",
+      "highlights": ["English highlight one", "English highlight two"]
+    }
+  }
+}
+```
+
+- 启动器的当前语言为英文时，`locales.en` 中存在的字段优先；某字段缺失或为空时回退基础字段（中文）。中文模式始终使用基础字段。
+- 当前启动器只读取 `en`；其它语言标签可保留在数据中，但不会生效。`title.en`（旧清单已有的名称对象）也可直接作为英文标题；`locales.en.title` 优先。
+- `locales` 只影响展示文字，不改变 `gameId`、版本、入口、存档、封面、下载地址或安装校验。
+- 发布修改了展示文字的包仍应递增 `versionCode` 并重新上传；旧包（如 SnowCraft 1.0.1）仍按中文字段回退显示。
+- `tools/prepare-catalog.py` 会把清单的 `locales`（以及 `title` 对象中的其它语言名称）带入生成的目录条目；目录的旧字段仍是中文字符串，新语言读 `locales`。目录与数据包使用同一套字段名和回退规则。
+- 隐私政策等固定界面文案不放在数据包内，由启动器语言决定。数据包不提供独立的语言选择。
+
+### 数据包自己的更新日志 `changelog`（0.1.18+）
+
+```json
+"changelog": [
+  {
+    "versionCode": 10003,
+    "version": "1.0.3",
+    "changes": {
+      "zh": ["新增各版本更新日志。"],
+      "en": ["Added version history."]
+    }
+  },
+  {
+    "versionCode": 10002,
+    "version": "1.0.2",
+    "changes": {
+      "zh": ["新增英文资料。"],
+      "en": ["Added English metadata."]
+    }
+  }
+]
+```
+
+- `changelog` 是**数据包自己的历史**，版本号用该包的 `versionCode`，与启动器版本没有对应关系。每个新版本把新条目放在最前，并保留以前版本的条目；它只随新数据包进入包内 `manifest.json`。
+- 当前启动器语言为英文时读 `changes.en`，中文读 `changes.zh`；该语言缺失或为空时宽松回退到另一语言；`changes` 的其它语言标签可保留但当前不会主动读取。
+- 数据包安装后，详情页的「更新日志」读取本地 `manifest.json`，断网也能看。检查数据包更新时，`tools/prepare-catalog.py` 会把 manifest 的 `changelog` 原样复制到 `catalog.json` 的条目，因此下载前就能显示目标版本的变化。
+- 某版本没有 `changelog` 或字段为空时，启动器保持原有检查更新行为，不显示日志区。旧启动器忽略未知字段；这是 `schemaVersion: 1` 的兼容扩展。
+- 修改了已有内容应递增 `versionCode` 并重新上传，不应原地改写已发布版本；日志只供展示，不参与下载大小、SHA-256、签名或版本比较。
 
 Flash 由 Ruffle 执行，宿主可将 SharedObject 持久化到 `saves/<gameId>`。Web 通过按游戏 ID 分配的本地 HTTPS 源运行，可使用隔离的 WebView `localStorage`。早期测试构建的 `file://` 存储属于旧源，目前不会自动迁移。设置里的备份和恢复仅覆盖 Flash 的独立存档文件。卸载游戏包保留应用内的独立存档目录，卸载启动器会清除应用数据。
 

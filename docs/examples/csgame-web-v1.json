@@ -3,8 +3,11 @@
   "gameId": "demo",
   "version": "1.0.0",
   "versionCode": 10000,
-  "title": { "zh-CN": "示例游戏" },
+  "title": { "zh-CN": "示例游戏", "en": "Demo Game" },
   "runtime": { "id": "web-js", "entry": "game/index.html" },
   "display": { "orientation": "any" },
-  "capabilities": { "pause": true, "nativeSave": false, "snapshot": false }
+  "capabilities": { "pause": true, "nativeSave": false, "snapshot": false },
+  "locales": {
+    "en": { "subtitle": "In-house test package" }
+  }
 }

@@ -22,5 +22,12 @@
     "aspectRatio": "1.85:1"
   },
   "description": "Nicholson NY 1998/1999 年的经典雪球对战：3v3，拖拽蓄力、松手投掷。",
+  "locales": {
+    "en": {
+      "subtitle": "Snowball fight · 3v3",
+      "description": "Nicholson NY's classic 1998/1999 snowball battle: 3v3. Hold to charge, release to throw.",
+      "controls": "Press and hold a red-team player to aim and charge; release to throw a snowball. Knock out all green-team players to clear the stage."
+    }
+  },
   "cover": "cover.png"
 }
