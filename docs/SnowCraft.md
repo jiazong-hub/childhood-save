@@ -1,5 +1,8 @@
 # SnowCraft · 交付记录
 
+> **历史记录**：SnowCraft 初版数据包交付记录。 当前规则与状态见 [INDEX.md](INDEX.md)。
+
+
 日期：2026-12-12
 状态：**v1.0 可交付（模拟器验收通过）**
 运行时：`flash-ruffle`（Ruffle `0.9.0-nightly.2026.12.12`，canvas 渲染器）

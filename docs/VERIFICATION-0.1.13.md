@@ -1,9 +1,12 @@
 # 0.1.13-test 验收记录：本地导入闭环、关于/隐私/GPL 页面、游戏简介、字体自适应与动效
 
-日期：2026-12-18  
-工程：`D:\童年存档\childhood-save`（构建使用 `S:\childhood-save`）  
-测试机：Pixel_6 AVD，Android 15 / API 35，1080×2400，420 dpi，手势导航；字体默认 1.0（另测 1.3 / 2.0），未连接真机  
-版本：`0.1.13-test` / versionCode 14，调试签名  
+> **历史记录**：0.1.13 阶段验证档案。 当前规则与状态见 [INDEX.md](INDEX.md)。
+
+
+日期：2026-12-18
+工程：`D:\童年存档\childhood-save`（构建使用 `S:\childhood-save`）
+测试机：Pixel_6 AVD，Android 15 / API 35，1080×2400，420 dpi，手势导航；字体默认 1.0（另测 1.3 / 2.0），未连接真机
+版本：`0.1.13-test` / versionCode 14，调试签名
 上一版本：[AUDIT-0.1.12.md](AUDIT-0.1.12.md)（全量复审）
 
 ## 1. 构建与产物

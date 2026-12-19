@@ -1,5 +1,8 @@
 # SnowCraft · 矢量重制 v0.1
 
+> **历史记录**：已暂停的矢量重制路线档案，不再作为当前路线。 当前规则与状态见 [INDEX.md](INDEX.md)。
+
+
 > **2026-12-12 盘点提示：本文件部分内容已过期（标题、无存档/无音效/Credits 未接入等描述不再准确）。**
 > 当前真实状态以 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) 为准；交接请读 [HANDOFF_CODEX.md](HANDOFF_CODEX.md)。
 

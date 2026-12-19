@@ -1,13 +1,16 @@
 # 0.1.15-test：详情收藏心形统一为底栏矢量图标
 
+> **历史记录**：0.1.15 测试与验收档案。 当前规则与状态见 [INDEX.md](INDEX.md)。
+
+
 > **当前采用基线（2026-12-19 用户确认）**：0.1.16-test / 0.1.17-test 已作废，回到 0.1.15-test 并继续基于该版开发。
 > 源码已恢复 0.1.15 的完整等比封面；0.1.16/17 的产物移到 `dist/void/`，其验收文档只保留为作废记录。
 > **GitHub 发布**：本版本已作为正式签名的 **0.1.15（versionCode 16）** 发布到
 > <https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.15>；发布构建与 GitHub 实测见
 > [VERIFICATION-GITHUB-0.1.15.md](VERIFICATION-GITHUB-0.1.15.md)。
 
-日期：2026-12-19  
-版本：`0.1.15-test` / versionCode 16（debug 签名）  
+日期：2026-12-19
+版本：`0.1.15-test` / versionCode 16（debug 签名）
 来源：用户真机反馈「游戏详情右侧的心形看起来有点窄、有点奇怪，没有下面导航按钮里的我的收藏舒服」
 
 ## 修改

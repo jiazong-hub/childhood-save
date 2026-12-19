@@ -1,8 +1,11 @@
 # 0.1.15 GitHub 正式发布验收
 
-日期：2026-12-19  
-仓库：<https://github.com/jiazong-hub/childhood-save>（Public，`main`）  
-Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.15>  
+> **历史记录**：0.1.15 正式发布验收档案。 当前规则与状态见 [INDEX.md](INDEX.md)。
+
+
+日期：2026-12-19
+仓库：<https://github.com/jiazong-hub/childhood-save>（Public，`main`）
+Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.15>
 关联：[VERIFICATION-0.1.15.md](VERIFICATION-0.1.15.md)（0.1.15 功能验收，含 0.1.16/0.1.17 作废记录）
 
 ## 1. 发布构建

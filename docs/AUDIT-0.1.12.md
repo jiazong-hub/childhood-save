@@ -1,8 +1,11 @@
 # 童年存档 · 全量复审报告（0.1.11 → 0.1.12-test）
 
-审查日期：2026-12-18  
-范围：全部 Kotlin 源码（20 个文件）、资源、Manifest、构建脚本、既有文档、Release Lint 结果；Android 15 / API 35 Pixel_6 模拟器上的所有页面和主要入口逐项走查。  
-方法：静态代码阅读 + `:app:lintRelease` + JVM 单测 + `adb`/uiautomator 真实入口操作 + 截图对照。  
+> **历史记录**：0.1.12 阶段的全量复审档案。 当前规则与状态见 [INDEX.md](INDEX.md)。
+
+
+审查日期：2026-12-18
+范围：全部 Kotlin 源码（20 个文件）、资源、Manifest、构建脚本、既有文档、Release Lint 结果；Android 15 / API 35 Pixel_6 模拟器上的所有页面和主要入口逐项走查。
+方法：静态代码阅读 + `:app:lintRelease` + JVM 单测 + `adb`/uiautomator 真实入口操作 + 截图对照。
 基线：0.1.11-test（21 单测）→ 复审修复后 **0.1.12-test**（23 单测）。
 
 ## 0. 先给结论

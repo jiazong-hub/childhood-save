@@ -1,5 +1,8 @@
 # 0.1.18 验证记录：双源、分享、SnowCraft 修复与我的游戏 UI
 
+> **历史记录**：0.1.18 发布前验证档案，最终发布验证见 VERIFICATION-GITHUB-0.1.18.md。 当前规则与状态见 [INDEX.md](INDEX.md)。
+
+
 日期：2026-12-19
 状态：**0.1.18 已于 2026-12-19 正式发布（versionCode 19）**。以下保留发布前 0.1.18-test 候选的验证记录；正式 APK、附件哈希与发布链接见 [RELEASE-NOTES-0.1.18.md](RELEASE-NOTES-0.1.18.md)。
 

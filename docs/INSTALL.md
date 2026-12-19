@@ -1,63 +1,43 @@
 # 安装与启动
 
-更新：2026-12-12
+最后更新：2026-12-19
+当前正式版：**0.1.18 / versionCode 19**
 
 ## 1. 两个文件不是一回事
 
-| 文件 | 是什么 | 能不能直接安装 |
+| 文件 | 是什么 | 怎么用 |
 |---|---|---|
-| `childhood-save-0.1.0-debug.apk` | 「童年存档」启动器壳 | 能，Android 安装包 |
-| `snowcraft-remaster-vector.csgame` | SnowCraft 重制版数据包 | 不能，必须在壳内导入 |
+| `childhood-save-0.1.18.apk` | 「童年存档」启动器 | 在 Android 上安装为应用 |
+| `snowcraft-1.0.3.csgame` | SnowCraft 游戏数据包 | 不能直接安装，在启动器里下载或导入 |
 
-当前架构是“单 APK 壳 + 独立 `.csgame` 数据包”，不是每个游戏一个 APK。
+架构是「一个启动器 APK + 独立 `.csgame` 数据包」，不是每个游戏一个 APK。启动器不预装游戏。
 
-## 2. 安装步骤
+## 2. 安装启动器
 
-1. 安装 `dist/childhood-save-0.1.0-debug.apk`。
-2. 打开「童年存档」。
-3. 底部进「我的游戏」。
-4. 点右上「本地导入」。
-5. 选择 `dist/snowcraft-remaster-vector.csgame`。
-6. 导入完成后，在「SnowCraft · 重制」卡片点「开始」。
+1. 从 [GitHub Release v0.1.18](https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.18) 或 [Gitee 镜像](https://gitee.com/jiazong-hub/childhood-save-mirror) 下载 `childhood-save-0.1.18.apk`。
+2. 在 Android 上允许浏览器/文件管理器安装未知来源应用，然后安装并打开「童年存档」。
+3. 已有 0.1.15 或其他正式签名旧版时，可直接覆盖升级并保留数据；调试签名包与正式签名包不能互相覆盖，切换前备份需要保留的存档，卸载可能清除应用数据。
 
-## 3. 旧包优先级
+APK 校验值见 [RELEASE-NOTES-0.1.18.md](RELEASE-NOTES-0.1.18.md)。
 
-- 安装新 APK **不会覆盖**设备上已安装的 `.csgame`。
-- 如果改了游戏但画面没变，先检查游戏详情/包体积，或卸载游戏包后重新导入。
-- 彻底清除应用数据：
+## 3. 安装 SnowCraft
 
-```powershell
-adb shell pm clear com.childhoodsave.app
-```
+任选一种：
 
-会清 WebView `localStorage` 和已安装包；之后需要重新导入。不要随意在用户真机上执行。
+- **在线下载**：在启动器「游戏库」刷新目录后打开 SnowCraft，点「下载」。下载地址优先按设置使用 Gitee 或 GitHub，下载后校验大小与 SHA-256。
+- **本地导入**：先把 `snowcraft-1.0.3.csgame` 放到手机可通过系统文件选择器访问的位置，再在「游戏库 → SnowCraft → 本地导入」或「我的游戏 → 本地导入（打开的文件夹图标）」选择它。文件会先校验再安装。
+- 安装完成后，在「我的游戏」点「开始游戏」。安装后的游戏可离线运行。
 
-## 4. 当前交付副本
+## 4. 升级与数据
 
-```text
-dist/childhood-save-0.1.0-debug.apk
-  size   10,201,866
-  sha256 00045F055D6677E074F9277F829030038826734F9E28D4F096DF73F0BE35218D
+- 安装新 APK 不会覆盖已安装的 `.csgame` 数据包。
+- 目录中有新版数据包时，在游戏详情里检查/更新；本地包可重新导入。
+- 卸载游戏包默认保留 `saves/<gameId>` 与收藏；卸载启动器或执行 `pm clear` 会清掉应用数据，请先确认是否需要备份。
+- 不要对用户真机随意执行清除应用数据或卸载；这些操作会丢失本地存档、已安装包与设置。
+- Flash 存档由启动器管理；不同游戏的存档按 `gameId` 分开。
 
-dist/snowcraft-remaster-vector.csgame
-  size   997,275
-  sha256 A37C01E1B3FFD6626140BA5B21F1CDAA7DCFF933FEA716894540A7A8CD760441
-```
+## 5. 调试与构建
 
-## 5. 存档
-
-- SnowCraft 重制版：WebView `localStorage`，键 `snowcraft-save-v1`，保存关卡起点 + BEST。
-- 卸载应用会清除；卸载游戏包不清除。
-- SnowCraft 原版 Flash：`saves/<gameId>/storage.json`，壳的桥接保存。
-
-## 6. 构建/打包
-
-见 [HANDOFF_CODEX.md](HANDOFF_CODEX.md)。  
-注意：AGP 不接受非 ASCII 路径，构建走 `S:\childhood-save`。
-
-## 7. 已知限制
-
-- 当前只有 debug APK，没有 release 签名。
-- 只有 Pixel_6 / Android 14 模拟器验收；没有真机。
-- 角色动作姿态尚未完成视觉验收（见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)）。
-- 原版 SFX/Credits 帧当前打进了 APK 内置包；公开分发前看 [ASSET_POLICY.md](ASSET_POLICY.md)。
+- 普通用户只装正式 APK 即可，不需要构建。
+- 开发者构建命令与环境见 [README](../README.md)；正式签名与发布见 [RELEASE.md](RELEASE.md)。
+- Debug 包只用于本地调试，可能包含自研 Demo；不要分发给普通用户，也不要把调试签名与正式签名混装。

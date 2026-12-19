@@ -1,8 +1,11 @@
 # 0.1.14-test 真机反馈修复：封面、长按多选卸载、设置精简、关于去重、返回按钮
 
-日期：2026-12-19  
-版本：`0.1.14-test` / versionCode 15（debug 签名）  
-设备验证：Pixel_6 AVD Android 15 / API 35 模拟器（未接真机；本轮问题来自用户真机 0.1.13-test 截图）  
+> **历史记录**：0.1.14 阶段验证档案。 当前规则与状态见 [INDEX.md](INDEX.md)。
+
+
+日期：2026-12-19
+版本：`0.1.14-test` / versionCode 15（debug 签名）
+设备验证：Pixel_6 AVD Android 15 / API 35 模拟器（未接真机；本轮问题来自用户真机 0.1.13-test 截图）
 上一版：[VERIFICATION-0.1.13.md](VERIFICATION-0.1.13.md)
 
 ## 1. 构建结果

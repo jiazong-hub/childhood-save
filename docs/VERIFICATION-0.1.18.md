@@ -1,5 +1,8 @@
 # 0.1.18-test 候选：手势修复 + 更新提醒 + 数据包更新入口 + 中英双语
 
+> **历史记录**：0.1.18 发布前的阶段验证档案；部分状态后来被 SnowCraft 拖动修复与正式发布验收取代。 当前规则与状态见 [INDEX.md](INDEX.md)。
+
+
 > 2026-12-19 后续更正：同一未发布候选继续追加了 Gitee 数据源与分享，并把手势排除限定为仅 SnowCraft；最终产物 hash 见 [VERIFICATION-0.1.18-SOURCES.md](VERIFICATION-0.1.18-SOURCES.md)。本文“手势修复已解决”的早期判断不成立：模拟器用 adb 输入把红队拖到舞台外黑边并松手后可复现角色消失，随后点击使角色出现在斜线边界处。后续已在 SnowCraft 专用输入层修复（同一 0.1.18-test/19 候选，模拟器复测通过，真机待复验）：根因与修复见 [ANALYSIS-0.1.18-SNOWCRAFT-DRAG.md](ANALYSIS-0.1.18-SNOWCRAFT-DRAG.md)。
 
 日期：2026-12-19

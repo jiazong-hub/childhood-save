@@ -1,12 +1,15 @@
 # 0.1.11-test 验收记录：暂停菜单统一、动作文案、详情、触控与下载阶段
 
+> **历史记录**：0.1.11 阶段验证档案。 当前规则与状态见 [INDEX.md](INDEX.md)。
+
+
 > 后续 0.1.12-test 全量复审发现并修复了「我的游戏 · 开始游戏」裁切等 5 项问题，最新状态见
 > [AUDIT-0.1.12.md](AUDIT-0.1.12.md)。本页保留为 0.1.11 的历史验收证据。
 
-日期：2026-12-18  
-工程：`D:\童年存档\childhood-save`（构建使用 ASCII 映射 `S:\childhood-save`）  
-测试机：Pixel_6 AVD，Android 15 / API 35，1080×2400，420 dpi，手势导航；未连接真机  
-测试 APK：`dist/childhood-save-0.1.11-test-debug.apk`（等于 `dist/childhood-save-launcher-preview-debug.apk`）  
+日期：2026-12-18
+工程：`D:\童年存档\childhood-save`（构建使用 ASCII 映射 `S:\childhood-save`）
+测试机：Pixel_6 AVD，Android 15 / API 35，1080×2400，420 dpi，手势导航；未连接真机
+测试 APK：`dist/childhood-save-0.1.11-test-debug.apk`（等于 `dist/childhood-save-launcher-preview-debug.apk`）
 版本：`versionName 0.1.11-test` / `versionCode 12`，调试签名
 
 > 本记录把「已实现」「已实测」「待实测」分开写。模拟器证据不替代真机验收。

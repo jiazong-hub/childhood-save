@@ -1,7 +1,10 @@
 # 童年存档 · Codex 交接文档
 
-交接日期：2026-12-12  
-工作区：`E:\童年存档\childhood-save`  
+> **历史记录**：早期交接与打包线索；旧盘符/重制路线已过期。 当前规则与状态见 [INDEX.md](INDEX.md)。
+
+
+交接日期：2026-12-12
+工作区：`E:\童年存档\childhood-save`
 先读：`docs/DEVELOPMENT_STATUS.md`（真实状态）、`docs/SnowCraftRemaster.md`（重制记录，部分过期）、`docs/M3.md`（J2ME 方案）、`README.md`（项目说明）。
 
 2026-12-13 更新：当前 SnowCraft 开发基线为原版 SWF，由 Ruffle 等比放大。第一优先级为 Android 横屏比例和触屏体验。下文保留 12 月 12 日的历史交接内容，重制版姿态验收和第 9 关验证暂缓，以 [开发状态](DEVELOPMENT_STATUS.md) 顶部的当前方向为准。
@@ -336,9 +339,9 @@ Pop-Location
 
 ## 7. 给 Codex 的第一条执行指令（建议）
 
-> 先读 `docs/DEVELOPMENT_STATUS.md` 和本文件；不要直接改玩法/人数。  
-> 第一步只做动作视觉验收：用当前 APK + `local/snowcraft-remaster-vector.csgame` 进游戏，截 walk1/walk2/charge/throw/hit 五张图，逐个检查 SVG 关节，修 `games-src/snowcraft-remaster/game/art-ref/poses/*.svg`。  
-> 修完重新跑 `tools/pack-game.py` + Gradle，重新导入，再截同一组图。  
+> 先读 `docs/DEVELOPMENT_STATUS.md` 和本文件；不要直接改玩法/人数。
+> 第一步只做动作视觉验收：用当前 APK + `local/snowcraft-remaster-vector.csgame` 进游戏，截 walk1/walk2/charge/throw/hit 五张图，逐个检查 SVG 关节，修 `games-src/snowcraft-remaster/game/art-ref/poses/*.svg`。
+> 修完重新跑 `tools/pack-game.py` + Gradle，重新导入，再截同一组图。
 > 在这之前不要动第 9 关 50 人数据。
 
 ---

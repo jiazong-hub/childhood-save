@@ -1,5 +1,8 @@
 # 童年存档 0.1.15
 
+> **历史记录**：0.1.15 历史发布说明；保留作为旧 Release 档案。 当前规则与状态见 [INDEX.md](INDEX.md)。
+
+
 首个 GitHub 发布：Android 启动器（正式签名，源码以 GPL-3.0 发布）与 SnowCraft 1.0.1 数据包。
 
 - 仓库：<https://github.com/jiazong-hub/childhood-save>

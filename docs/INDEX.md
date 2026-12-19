@@ -1,79 +1,78 @@
 # 文档索引
 
-更新：2026-12-19
-用途：让后续开发者/接手者尽快知道该读哪份文档、哪些文档还缺。
+最后更新：2026-12-19
+当前正式版：**0.1.18 / versionCode 19**
 
-## 先读
+本页负责说明“哪份文档现在有效、哪份只是历史证据”。如果旧文档中的状态与本页或下面四份当前文档冲突，以当前文档为准。
 
-| 文档 | 用途 | 状态 |
-|---|---|---|
-| [HANDOFF_DEEPSEEK.md](HANDOFF_DEEPSEEK.md) | 当前基线、验证、待办和发布交接 | **优先阅读** |
-| [VERIFICATION-0.1.18-SOURCES.md](VERIFICATION-0.1.18-SOURCES.md) | 0.1.18 正式发布验证：Gitee/GitHub 数据源、自动回退、分享、SnowCraft 修复与我的游戏 UI | **正式发布验证记录** |
-| [VERIFICATION-0.1.18.md](VERIFICATION-0.1.18.md) | 同一 0.1.18 候选的基础验收：手势修复尝试、更新提醒、中英双语、更新日志、UI 精简、SnowCraft 1.0.3 | 同候选基础记录（部分 hash 已被追加记录取代） |
-| [ANALYSIS-0.1.18-SNOWCRAFT-DRAG.md](ANALYSIS-0.1.18-SNOWCRAFT-DRAG.md) | SnowCraft 红队拖出右侧舞台、松手不复位、下次点击瞬移：复现、ActionScript 依据与仅 SnowCraft 的输入层修复 | **模拟器已修复复测，真机待复验** |
-| [RELEASE-NOTES-0.1.18.md](RELEASE-NOTES-0.1.18.md) | 0.1.18 正式发布说明、附件与 SHA-256 | **当前发布记录** |
-| [VERIFICATION-GITHUB-0.1.18.md](VERIFICATION-GITHUB-0.1.18.md) | 0.1.18 双平台发布验收：GitHub Release、Gitee 镜像、签名与下载 | **当前发布验收** |
-| [VERIFICATION-GITHUB-0.1.15.md](VERIFICATION-GITHUB-0.1.15.md) | GitHub 正式发布验收：签名构建、raw JSON、Release 下载、关于页检查更新/源代码 | 0.1.15 历史记录（Release 保留） |
-| [VERIFICATION-0.1.15.md](VERIFICATION-0.1.15.md) | 详情收藏心形改为与底栏同源矢量图标；完整等比封面 976×525（当前采用） | **最新验收记录 / 当前基线** |
-| [VERIFICATION-0.1.17.md](VERIFICATION-0.1.17.md) | 封面顶部对齐 + 1.175× 轻缩放取景 | **已作废**（只作历史记录） |
-| [VERIFICATION-0.1.16.md](VERIFICATION-0.1.16.md) | 封面 2.18:1 顶对齐裁切 | **已作废**（只作历史记录） |
-| [VERIFICATION-0.1.14.md](VERIFICATION-0.1.14.md) | 真机反馈修复：封面比例、长按多选卸载、设置精简、关于去重、矢量返回按钮 | 上一轮验收 |
-| [VERIFICATION-0.1.13.md](VERIFICATION-0.1.13.md) | 本地导入闭环、关于/隐私/GPL 页面、简介、字体自适应、动效与 26 项单测 | 历史验收 |
-| [AUDIT-0.1.12.md](AUDIT-0.1.12.md) | 全量复审：逐页走查、已修/未修问题、设置文案原文、成熟度结论 | 最近一次全量审查 |
-| [VERIFICATION-0.1.11.md](VERIFICATION-0.1.11.md) | 0.1.11 已实现 / 已实测 / 待实测、截图索引、签名验证 | 历史验收 |
-| [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) | 真实开发状态、已完成/未完成、阻塞点（下方旧盘点保留为历史） | **当前有效（顶部最新）** |
-| [RELEASE.md](RELEASE.md) | 发布构建、签名、清单工具与 GitHub 发布命令 | **当前有效** |
-| [INSTALL.md](INSTALL.md) | APK 与 `.csgame` 的安装/导入说明 | 当前有效 |
-| [CSGAME-v1.md](CSGAME-v1.md) | 数据包规范（含 intro/highlights）、Flash/Web 样板和验收清单 | **当前有效** |
-| [ASSET_POLICY.md](ASSET_POLICY.md) | 原版素材/第三方/再分发边界 | **当前有效；公开前必须审计** |
-| [HANDOFF_CODEX.md](HANDOFF_CODEX.md) | 旧交接、打包及代码线索 | 历史参考（E 盘路径与重制版信息以新交接为准） |
+## 开始工作先读
 
-## 里程碑与游戏
+| 顺序 | 文档 | 用途 |
+|---:|---|---|
+| 1 | [WORKING_RULES.md](WORKING_RULES.md) | **强制规则**：方案确认、远端授权、批次与版本、验证、凭据、文档纪律 |
+| 2 | [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) | 当前基线、已完成、已知限制、下一步 |
+| 3 | [HANDOFF_DEEPSEEK.md](HANDOFF_DEEPSEEK.md) | 代码地图、交接路径与本机信息 |
+| 4 | [RELEASE.md](RELEASE.md) | 正式发布手册、检查清单、双平台步骤 |
+| 5 | [RETROSPECTIVE-0.1.18.md](RETROSPECTIVE-0.1.18.md) | 0.1.15→0.1.18 开发过程、有效经验和教训 |
+
+产品总览与本地构建入口在 [README.md](../README.md)。
+
+## 产品与使用
 
 | 文档 | 内容 | 状态 |
 |---|---|---|
-| [M1.md](M1.md) | 壳骨架、主题、包安装/卸载、详情 | 历史记录，功能已实现 |
-| [M2.md](M2.md) | Ruffle Flash 运行时、SnowCraft 原版、Flash 存档 | 历史记录，已实现 |
-| [M3.md](M3.md) | J2ME 可行性、三种集成路线与风险 | 基线通过；**未集成** |
-| [SnowCraft.md](SnowCraft.md) | SnowCraft 原版 Flash 交付与验收 | 当前有效（模拟器） |
-| [SnowCraftRemaster.md](SnowCraftRemaster.md) | SnowCraft 矢量重制记录 | **历史路线，已暂停**；旧结论不采信 |
-| [screenshots/0.1.11](screenshots/0.1.11) | 0.1.11 验收截图 | 历史证据 |
-| [screenshots/0.1.12](screenshots/0.1.12) | 0.1.12 全量复审截图 | 历史证据 |
-| [screenshots/0.1.13](screenshots/0.1.13) | 0.1.13 关于/隐私/许可/导入/字体/动效证据 | 历史证据 |
-| [screenshots/0.1.14](screenshots/0.1.14) | 0.1.14 封面/多选卸载/设置/返回按钮证据 | 历史证据 |
-| [screenshots/0.1.15](screenshots/0.1.15) | 0.1.15 详情心形（未收藏/已收藏）截图 | 当前证据 |
-| [screenshots/0.1.18-sources](screenshots/0.1.18-sources) | 0.1.18：数据源选择、Gitee 断网提示、Auto 回退、分享面板/选择器 | 最新证据（本地） |
-| [screenshots/0.1.18](screenshots/0.1.18) | 0.1.18 候选：修前长按 Ruffle 菜单、修后无菜单、返回键暂停 | 上一轮证据（本地） |
-| [screenshots/0.1.16](screenshots/0.1.16) | 0.1.16 详情封面裁切截图 | 已作废记录 |
-| [screenshots/0.1.17](screenshots/0.1.17) | 0.1.17 详情封面轻缩放截图 | 已作废记录 |
+| [README.md](../README.md) | 当前版本、功能、构建、目录结构、文档导航 | **当前** |
+| [INSTALL.md](INSTALL.md) | 启动器 APK 与 `.csgame` 的安装/升级说明 | 当前 |
+| [CSGAME-v1.md](CSGAME-v1.md) | `.csgame` 数据包规范 | 当前技术规范 |
+| [ASSET_POLICY.md](ASSET_POLICY.md) | 素材、版权与公开范围 | 当前规则 |
+| [THIRD_PARTY.md](../THIRD_PARTY.md) | Ruffle 与其它第三方组件 | 当前 |
+| [LICENSE](../LICENSE) | GNU GPL v3.0 | 当前 |
 
-## 仍缺的文档/事项
+## 0.1.18 当前发布档案
 
-1. **CHANGELOG.md**：还没有统一变更日志；0.1.15 记录在 [RELEASE-NOTES-0.1.15.md](RELEASE-NOTES-0.1.15.md)。
-2. **真机复测**：0.1.15-test 调试包与 1.0.1 数据包已真机验收；**正式签名 0.1.15 只做了模拟器验证**，需真机复测（与调试签名不能覆盖安装）。
-3. **GitHub**：仓库 <https://github.com/jiazong-hub/childhood-save>、Release `v0.1.15`、`catalog.json`/`launcher.json` 已上线；`.github/workflows` 因缺 workflow scope 未推送。
-4. **公开素材审计**：公开仓库暂排除了 `docs/screenshots/` 与 `games-src/snowcraft-remaster/`（含用户提供 SVG）——详见 [ASSET_POLICY.md](ASSET_POLICY.md)。
-5. **启动器自更新**：只有 v0.1.15 一个 Release，真实升级下载要等下一版 versionCode>16 实测。
-6. **M4 / 北京浮生记**：尚未开始。
-7. **J2ME**：只有外部基线，未集成；单 APK 方案未定。
+| 文档 | 内容 | 状态 |
+|---|---|---|
+| [RELEASE-NOTES-0.1.18.md](RELEASE-NOTES-0.1.18.md) | 正式变更、附件、最终 SHA-256 | **当前发布说明** |
+| [VERIFICATION-GITHUB-0.1.18.md](VERIFICATION-GITHUB-0.1.18.md) | GitHub/Gitee 上线、匿名下载、签名与哈希验收 | **当前发布验收** |
+| [VERIFICATION-0.1.18-SOURCES.md](VERIFICATION-0.1.18-SOURCES.md) | 发布前验证：双数据源/回退、分享、SnowCraft、我的游戏 UI | 归档证据（当时为候选） |
+| [VERIFICATION-0.1.18.md](VERIFICATION-0.1.18.md) | 发布前验证：更新提醒、双语、更新日志、手势尝试 | 归档证据（部分内容已被后续修复覆盖） |
+| [ANALYSIS-0.1.18-SNOWCRAFT-DRAG.md](ANALYSIS-0.1.18-SNOWCRAFT-DRAG.md) | SnowCraft 拖动修复的复现、根因与输入层边界 | 归档证据（仅 SnowCraft） |
 
-## 构建/产物位置
+## 历史档案
 
-- 源码：`D:\童年存档\childhood-save`（构建用 `S:\childhood-save` 映射）
-- 正式发布 APK（GitHub Release v0.1.15）：`dist/childhood-save-0.1.15.apk`，8,701,916 字节，SHA-256 `6d8d8072…a56f8faf`
-- 最新本地候选 `0.1.18 / 19`（0.1.18 尚未发布，不另立 0.1.19）：`dist/childhood-save-0.1.18-release-signed.apk`（8,867,988 字节，`54f21848…c9af7565`）、`dist/childhood-save-0.1.18-debug.apk`（10,282,301 字节，`fd929c58…365235ad`），未发布 Release
-- Gitee 国内镜像：<https://gitee.com/jiazong-hub/childhood-save-mirror>（公开，`master`；根 README、catalog.json、launcher.json、files/ 三个核心文件）
-- 本地测试包：`dist/childhood-save-0.1.15-test-debug.apk`（= `dist/childhood-save-launcher-preview-debug.apk`，debug 签名）
-- 未签名 release：`dist/childhood-save-0.1.15-test-release-unsigned.apk`（检查用）
-- 签名验证包（非发布附件）：`dist/childhood-save-0.1.15-test-release-signed.apk`
-- 已作废的 0.1.16/0.1.17 六个 APK：`dist/void/`（只留历史，勿分发）
-- 新版 SnowCraft 资料包：`D:\童年存档\local\snowcraft-1.0.1.csgame`（= `dist/snowcraft-1.0.1.csgame`，SWF 同原版）
-- 原版 SnowCraft 包：`D:\童年存档\local\snowcraft.csgame`（本地，不入库）
-- QA 备份：`D:\童年存档\qa-0.1.11\`…`qa-0.1.17\`（不入库；0.1.16/17 为作废记录）；发行密钥：`D:\童年存档\release-signing\`（不入库）
-- GitHub 发布 URL：`https://github.com/jiazong-hub/childhood-save`；raw 元数据在 `main` 根的 `catalog.json` / `launcher.json`
+以下均**不代表当前状态**，仅用于追溯。
 
-## 维护规则
+| 文档/目录 | 内容 |
+|---|---|
+| [archive/README.md](archive/README.md) | 归档说明；0.1.18 发布前替换掉的长文档入口 |
+| [archive/DEVELOPMENT_STATUS-through-0.1.18.md](archive/DEVELOPMENT_STATUS-through-0.1.18.md) | 0.1.11–0.1.18 测试阶段混合盘点快照 |
+| [archive/HANDOFF_DEEPSEEK-through-0.1.18.md](archive/HANDOFF_DEEPSEEK-through-0.1.18.md) | 发布前逐日交接 |
+| [archive/RELEASE-through-0.1.18.md](archive/RELEASE-through-0.1.18.md) | 旧发布记录与历史实验步骤 |
+| [archive/INSTALL-through-0.1.18.md](archive/INSTALL-through-0.1.18.md) | 0.1.0 调试包时期安装说明 |
+| [RELEASE-NOTES-0.1.15.md](RELEASE-NOTES-0.1.15.md) | 0.1.15 发布说明（旧正式版） |
+| [VERIFICATION-GITHUB-0.1.15.md](VERIFICATION-GITHUB-0.1.15.md) | 0.1.15 发布验收 |
+| [VERIFICATION-0.1.15.md](VERIFICATION-0.1.15.md) | 0.1.15 测试与验收记录 |
+| [VERIFICATION-0.1.14.md](VERIFICATION-0.1.14.md)、[VERIFICATION-0.1.13.md](VERIFICATION-0.1.13.md)、[VERIFICATION-0.1.11.md](VERIFICATION-0.1.11.md) | 更早测试记录 |
+| [VERIFICATION-0.1.16.md](VERIFICATION-0.1.16.md)、[VERIFICATION-0.1.17.md](VERIFICATION-0.1.17.md) | 已作废的封面实验，只作历史 |
+| [AUDIT-0.1.12.md](AUDIT-0.1.12.md) | 全量复审记录 |
+| [HANDOFF_CODEX.md](HANDOFF_CODEX.md) | 旧交接与旧打包线索（旧盘符路径不再有效） |
+| [SnowCraft.md](SnowCraft.md) | SnowCraft 初版交付记录 |
+| [SnowCraftRemaster.md](SnowCraftRemaster.md) | 已暂停的矢量重制路线记录 |
+| [M1.md](M1.md)、[M2.md](M2.md)、[M3.md](M3.md) | 早期里程碑记录；M3/J2ME 未集成 |
 
-- 新增功能/修复后，先更新本轮验证记录，再更新 `DEVELOPMENT_STATUS.md` 和 `HANDOFF_DEEPSEEK.md`。
-- 旧交接中的 E 盘路径和重制版信息以 `HANDOFF_DEEPSEEK.md` 为准。
-- 构建/签名/清单步骤以 `RELEASE.md` 为准。
+本地证据目录（不随公开仓库提交）：`docs/screenshots/`、`build/qa/`、`dist/`。
+
+## 当前仍缺的文档/事项
+
+- 没有单独的 `CHANGELOG.md`：用户可见日志由 `app/src/main/assets/launcher-changelog.json`（内嵌快照）与 `launcher.json`（线上）维护，版本时刻写入 `RELEASE-NOTES-X.Y.Z.md`。
+- 没有推送 `.github/workflows`，无远端 CI。
+- TalkBack 实播、真机手势 `CANCEL` 路径和第三方应用实际接收分享仍未验证；详见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。
+- M4/下一款游戏、J2ME 等新方向尚未开始；在没有用户确认前不预先扩范围。
+
+## 文档维护规则
+
+1. 当前规则改动先更新 [WORKING_RULES.md](WORKING_RULES.md)；当前状态更新 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。
+2. 正式发布前后才集中更新 [README.md](../README.md)、[RELEASE.md](RELEASE.md) 与本索引；不因为单个小改反复重写。
+3. 历史验证与实际结果不改写；如后来被取代，在原文顶部加“历史记录”说明并保留原始内容。
+4. 新文档先写清状态（当前规范 / 当前发布档案 / 历史证据）再放进本索引。
+5. 同一事实以这里指定的单一出处为准，别处使用链接而不复制会过期的数字。
