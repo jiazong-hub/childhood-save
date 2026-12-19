@@ -76,6 +76,7 @@ dist/                           本地构建与发布副本（不入库）
 3. [HANDOFF_DEEPSEEK.md](docs/HANDOFF_DEEPSEEK.md) — 简洁交接与代码地图。
 4. [RELEASE.md](docs/RELEASE.md) — 正式发布手册与检查清单。
 5. [INDEX.md](docs/INDEX.md) — 全部文档与历史档案的索引。
+6. [RUNTIME-STRATEGY.md](docs/RUNTIME-STRATEGY.md) — 运行环境依赖策略：小环境可内置，大环境随游戏包或独立下载（已确认方向，尚未实施）。
 
 本版资料：
 

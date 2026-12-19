@@ -24,6 +24,7 @@
 | [README.md](../README.md) | 当前版本、功能、构建、目录结构、文档导航 | **当前** |
 | [INSTALL.md](INSTALL.md) | 启动器 APK 与 `.csgame` 的安装/升级说明 | 当前 |
 | [CSGAME-v1.md](CSGAME-v1.md) | `.csgame` 数据包规范 | 当前技术规范 |
+| [RUNTIME-STRATEGY.md](RUNTIME-STRATEGY.md) | 环境依赖策略：内置 / 随游戏数据包 / 独立环境包 | 已确认方向（尚未实施） |
 | [ASSET_POLICY.md](ASSET_POLICY.md) | 素材、版权与公开范围 | 当前规则 |
 | [THIRD_PARTY.md](../THIRD_PARTY.md) | Ruffle 与其它第三方组件 | 当前 |
 | [LICENSE](../LICENSE) | GNU GPL v3.0 | 当前 |
