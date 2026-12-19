@@ -24,6 +24,11 @@
         "bytes": 796342,
         "sha256": "a4b3be226db7d84b80fb4d7045bf9d2be7af178247cb7e8bdda69dd0c59dec37",
         "minLauncherVersionCode": 1
+      },
+      "coverAsset": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.15/cover.png",
+        "bytes": 411762,
+        "sha256": "a18391e130958adc0f2ca65ec2bec38af44ecd954fff0c01524f2977561b2917"
       }
     }
   ]
