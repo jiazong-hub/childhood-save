@@ -25,5 +25,6 @@
 |---|---:|---|
 | childhood-save-0.1.15.apk | 8,701,916 | `6d8d807296e9fb24a94d8f59262517a4054acb4f470261d62fddaf16a56f8faf` |
 | snowcraft-1.0.1.csgame | 796,342 | `a4b3be226db7d84b80fb4d7045bf9d2be7af178247cb7e8bdda69dd0c59dec37` |
+| cover.png（在线目录封面） | 411,762 | `a18391e130958adc0f2ca65ec2bec38af44ecd954fff0c01524f2977561b2917` |
 
 游戏内容版权归原作者所有；源码仓库与启动器 APK 不包含游戏数据包。

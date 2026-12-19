@@ -20,7 +20,7 @@ Android 经典游戏收藏馆与管理启动器。启动器本身不预装游戏
 
 - 四个一级页面：游戏库 / 我的游戏 / 收藏 / 设置；5 套主题；搜索与平台筛选、列表位置保留。
 - `.csgame` v1：ZIP 路径/条目/体积校验 → staging 解压 → 原子切换；SAF 本地导入；同版本重装、拒绝降级、损坏包保留旧版、卸载保留 `saves/<gameId>`。
-- 在线目录（手动/首次刷新、离线缓存、包下载、SHA-256 校验与更新）与启动器更新清单（GitHub Releases、APK 大小/SHA-256/标识/版本/签名核对后交系统安装）。0.1.15 正式包已接入 GitHub `catalog.json` 与 `launcher.json`。
+- 在线目录（手动/首次刷新、离线缓存、封面、简介/看点、包下载、SHA-256 校验与更新）与启动器更新清单（GitHub Releases、APK 大小/SHA-256/标识/版本/签名核对后交系统安装）。0.1.15 正式包已接入 GitHub `catalog.json` 与 `launcher.json`；目录的 SnowCraft 条目含 `coverAsset`、`intro`、`highlights` 与 `download`，未安装时也可显示封面。
 - `flash-ruffle`：Ruffle 自托管、WebViewAssetLoader 本地 HTTPS 源、原版 SWF 等比完整舞台、Flash 存档写入 `saves/<gameId>/storage.json`。
 - `web-js`：每个游戏 ID 使用隔离的本地 HTTPS 源，支持 localStorage；早期 `file://` 存储不自动迁移。
 - 暂停菜单：横竖屏统一为竖排「继续游戏 → 重新开始 → 退出游戏」，居中限宽 360 dp，2 倍字体下已验证三个动作。

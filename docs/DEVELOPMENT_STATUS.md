@@ -19,6 +19,10 @@
 - 公开仓库未纳入 `docs/screenshots/`、`games-src/snowcraft-remaster/`、`dist/`、`build/`、签名文件；
   `.github/workflows` 因 gh OAuth 缺 workflow scope 未推送。**未上传**签名密钥/口令/原版 1.0.0 包。
 - 待做：正式签名版真机复测；下一版本真实启动器升级下载实测；素材审计后再决定是否公开历史截图/重制目录。
+- **封面补图（2026-12-19）**：初始 catalog 漏了 `coverAsset`，未安装条目只显示占位 `S`；已从 1.0.1 数据包提取
+  `cover.png`（411,762 字节，`a18391e1…6b2917`）作为 v0.1.15 Release 第三附件上传，并重新生成 catalog
+  （commit `7dee1e5`，raw 2072 字节）补上 `coverAsset`。模拟器实测：未安装列表/详情显示封面 → 飞行模式重启仍从缓存显示 →
+  下载安装 1.0.1 后使用包内封面。不改 APK/版本号。详见 VERIFICATION-GITHUB-0.1.15.md §5。
 
 ### 0.1.15-test 为当前采用基线（2026-12-19 回退确认）
 

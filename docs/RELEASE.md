@@ -15,6 +15,8 @@
 - 仓库根 `catalog.json`（SnowCraft 1.0.1 在线条目，无 coverAsset）与 `launcher.json`（v0.1.15 更新清单）由 tools 生成后提交；
   提交 `d9e7544`（初始源码，120 文件）+ `45d809e`（两个 JSON）。
 - 实测记录：[VERIFICATION-GITHUB-0.1.15.md](VERIFICATION-GITHUB-0.1.15.md)。待做：正式签名版真机复测、下一版实际启动器更新下载。
+- 补图：`v0.1.15` 另有第三附件 `cover.png`（411,762 字节，`a18391e1…6b2917`），catalog 的 SnowCraft 条目带 `coverAsset`
+  （commit `7dee1e5`；raw catalog 2072 字节）。未安装时的目录/详情封面来自该附件并经缓存；安装后使用数据包封面。不改 APK。
 - 公开仓库未纳入 `docs/screenshots/`、`games-src/snowcraft-remaster/`、`dist/`、`build/`、签名文件；
   `.github/workflows` 因 gh OAuth 无 workflow scope 未推送。**签名密钥/口令/原版 1.0.0 包绝不上传。**
 

@@ -17,8 +17,9 @@ Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.15>
   `CATALOG_URL=https://raw.githubusercontent.com/jiazong-hub/childhood-save/main/catalog.json`、
   `LAUNCHER_UPDATE_URL=https://raw.githubusercontent.com/jiazong-hub/childhood-save/main/launcher.json`。
 - 26 项单测通过；`:app:assembleRelease`、`:app:lintRelease` 通过（0 errors / 10 warnings）。
-- 发布附件只有两个：`childhood-save-0.1.15.apk`（本地副本 `dist/childhood-save-0.1.15.apk`）与
-  `snowcraft-1.0.1.csgame`（796,342 字节，SHA-256 `a4b3be226db7d84b80fb4d7045bf9d2be7af178247cb7e8bdda69dd0c59dec37`）。
+- 初始发布附件两个：`childhood-save-0.1.15.apk`（本地副本 `dist/childhood-save-0.1.15.apk`）与
+  `snowcraft-1.0.1.csgame`（796,342 字节，SHA-256 `a4b3be226db7d84b80fb4d7045bf9d2be7af178247cb7e8bdda69dd0c59dec37`）；
+  之后为在线目录补图新增第三个附件 `cover.png`（见 §5）。
   没有上传签名密钥、口令、证书私钥、原版游戏素材、`dist/` 里的其他文件、截图或重制目录。
 
 ## 2. GitHub 内容
@@ -37,8 +38,8 @@ Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.15>
     `bytes=8701916`、`sha256=6d8d…8faf`。
 - `catalog.json`（由 `tools/prepare-catalog.py` 生成）：`schema=1`，一条 `snowcraft`（1.0.1 / versionCode 10001）
   `download.url=.../releases/download/v0.1.15/snowcraft-1.0.1.csgame`、`bytes=796342`、`sha256=a4b3…c37`；
-  未上传单独封面，未写 `coverAsset`（数据包内已有封面）。
-- GitHub Release `v0.1.15`：两个资产的大小与 GitHub 报告的 `sha256` 摘要一致（见上）。
+  初始漏了 `coverAsset`（这是未安装时显示占位 `S` 的原因），2026-12-19 已补上（见 §5）。
+- GitHub Release `v0.1.15`：各资产的大小与 GitHub 报告的 `sha256` 摘要一致（见上）。
 
 ## 3. 实测（模拟器：Pixel_6 AVD，Android 15 / API 35）
 
@@ -71,3 +72,29 @@ Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.15>
 - 模拟器网络对 GitHub 较慢，目录/检查更新有首次超时后重试成功的记录；是网络环境所致，应用显示了正确错误与重试。
 - 公开仓库时未包含 `docs/screenshots/` 与 `games-src/snowcraft-remaster/`；相关文档链接在本仓库内不可用。
 - TalkBack 按项目决定不测试；GitHub Actions workflow 尚未推送（需额外 `workflow` scope）。
+
+## 5. 在线目录封面补图（2026-12-19）
+
+**问题**：未安装 SnowCraft 时，游戏库和详情页只显示占位 `S`。原因是发布时 `catalog.json` 没有 `coverAsset`；
+按产品分工，在线目录应带封面+介绍+下载信息，安装后的数据包则带自己的 manifest 与 `cover.png` 供离线显示。
+
+- 从已公开的 `snowcraft-1.0.1.csgame` 内提取 `cover.png`（与包内/原图逐字节相同）：
+  **411,762 字节，SHA-256 `a18391e130958adc0f2ca65ec2bec38af44ecd954fff0c01524f2977561b2917`**；
+  作为 `v0.1.15` 的第三个 Release 附件 `cover.png` 上传（未改动原有两个附件）。
+- 用 `tools/prepare-catalog.py … --cover-url https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.15/cover.png`
+  重新生成 `catalog.json`，SnowCraft 条目新增 `coverAsset {url, bytes=411762, sha256=a183…2917}`；
+  提交 `7dee1e5`「Add SnowCraft catalog coverAsset for v0.1.15」推送 main。当前 raw catalog 为 2072 字节。
+- 这一步不改 APK、不改 versionName/versionCode；0.1.15 早已支持在线目录 `coverAsset`，远程刷新目录即可生效。
+
+**模拟器实测（0.1.15 正式签名 APK，测试用宿主代理后已清除）**：
+
+1. `pm clear` 后启动，在线目录自动同步成功：未安装的 SnowCraft 列表行显示真实封面（占位 `S` 消失），
+   按钮为「下载」；见 `v20-02-uninstalled-cover.png`。
+2. 进入未安装详情页：封面同样显示，统计项「未安装 / 下载大小 777.7 KB」，下方简介/看点正常；
+   见 `v20-03-uninstalled-detail-cover.png`。
+3. 开启飞行模式后重启应用（在线目录 + 目录封面都来自本机缓存）：未安装条目仍显示封面与「下载」；
+   见 `v20-04-offline-cached-cover.png`。
+4. 关闭飞行模式后点「下载」：从 GitHub Release 下载/校验/安装 1.0.1 成功，游戏库变为「已安装 · 离线可玩」，
+   详情显示「已安装版本 1.0.1」且封面沿用包内 `cover.png`；见 `v20-05…`、`v20-06…`。
+5. 收尾清掉测试代理并重启：游戏库仍正常（SnowCraft 1.0.1 已安装，封面缓存与安装状态保持）；
+   `v20-07-final-offline-state.png`。截图存本地 `docs/screenshots/0.1.15/`（公开仓库排除截图）。
