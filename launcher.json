@@ -1,0 +1,12 @@
+{
+  "launcher": {
+    "versionCode": 16,
+    "versionName": "0.1.15",
+    "releaseUrl": "https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.15",
+    "download": {
+      "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.15/childhood-save-0.1.15.apk",
+      "bytes": 8701916,
+      "sha256": "6d8d807296e9fb24a94d8f59262517a4054acb4f470261d62fddaf16a56f8faf"
+    }
+  }
+}
