@@ -95,7 +95,7 @@ class ChangelogTest {
         val entries = Changelog.parseRoot(file.readText(Charsets.UTF_8))
         assertTrue(entries.size >= 2)
         assertEquals(entries.map { it.versionCode }.sortedDescending(), entries.map { it.versionCode })
-        assertEquals(21, entries.first().versionCode)
+        assertEquals(22, entries.first().versionCode)
         assertTrue(entries.all { it.lines(AppLanguage.EN).isNotEmpty() && it.lines(AppLanguage.ZH).isNotEmpty() })
     }
 

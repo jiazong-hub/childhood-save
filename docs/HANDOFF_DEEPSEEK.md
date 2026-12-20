@@ -1,9 +1,9 @@
 # 开发交接
 
 最后更新：2026-12-20
-当前正式版：**0.1.20 / versionCode 21**
+当前正式版：**0.1.21 / versionCode 22**
 
-**0.1.20 / versionCode 21、北京浮生记1.0.1 / code10001、SnowCraft1.0.4 / code10004 已于2026-12-20发布**。启动器不再内置任何具体游戏资料；本轮同时是职责边界调整、两数据包资料修订与第三方说明校正，详见[RELEASE-NOTES-0.1.20.md](RELEASE-NOTES-0.1.20.md)、[COMPONENT_BOUNDARIES.md](COMPONENT_BOUNDARIES.md)、[VERIFICATION-GITHUB-0.1.20.md](VERIFICATION-GITHUB-0.1.20.md)。下面本地候选/展示修订/0.1.19等段落均为历史过程。
+**0.1.21 / versionCode 22与《黄金矿工》1.0.0 / code10000已于2026-12-20双平台发布**。本轮启动器新增通用触屏手势引擎，数据包声明键位、矿洞区域与HUD探针；详见[RELEASE-NOTES-0.1.21.md](RELEASE-NOTES-0.1.21.md)、[GOLD-MINER.md](GOLD-MINER.md)、[VERIFICATION-GITHUB-0.1.21.md](VERIFICATION-GITHUB-0.1.21.md)。下面更早候选/展示修订/0.1.20等段落为历史过程。
 
 这是一份面向后续接手者的简洁入口。旧的逐日交接和测试过程已归档到 [archive/HANDOFF_DEEPSEEK-through-0.1.18.md](archive/HANDOFF_DEEPSEEK-through-0.1.18.md)。
 
@@ -22,9 +22,10 @@
 ## 基线与产物
 
 - 仓库：`D:\童年存档\childhood-save`；构建路径：`S:\childhood-save`（AGP 不接受中文路径，环境加载与映射见 [README](../README.md)）。
-- 正式 APK：`dist/childhood-save-0.1.20.apk`，8,867,099字节，SHA-256 `773e2380f0a7853eb894e2fecf4b9e9a817ecab883434eb1ef18a39fadadebc0`；非debuggable，发行证书v2。
-- GitHub Tag/Release：`v0.1.20`；旧`v0.1.19`/`v0.1.18`/`v0.1.15`标签、Release与附件保留。Gitee镜像`master`只保留当前核心文件。
-- 本地非发布构建：`local/childhood-save-0.1.20-debug.apk`；其它历史测试包留在`dist/`、`local/`或`dist/void/`，**不得分发**。
+- 正式 APK：`dist/childhood-save-0.1.21.apk`，8,871,124字节，SHA-256 `0715c01839ca26c85edc4e1c74254b9bd827f24a60064c5b9f767923dfd900a9`；非debuggable，发行证书v2。内置通用`touch-gestures.js`和`launcher-changelog.json`。
+- GitHub Tag/Release：`v0.1.21`；旧`v0.1.20`/`v0.1.19`/`v0.1.18`/`v0.1.15`标签、Release与附件保留。Gitee镜像`master`同步当前核心文件与清单。
+- 本地非发布构建与历史测试包留在`local/`等忽略目录，**不得分发**。
+- 《黄金矿工》当前正式1.0.0/code10000，`dist/gold-miner-1.0.0.csgame`，350,884字节、SHA-256 `2abf93f131b509c269d9e2bf6c112eba13ee0c877d0fe302474e46f60c7ed07c`、3项（未改原件SWF、原生550×400封面、manifest）。源码`games-src/gold-miner/`被忽略仅本地保留；触屏规则在`manifest.touch`，启动器不含游戏键位/坐标/颜色。封面附件`dist/gold-miner-cover.png`，130,340字节，SHA-256 `816f000e9ea06b1032790e8ab35cf2fd1734904d9fec0f33b7a7939e10e7cba9`。
 - 《北京浮生记》当前正式1.0.1/code10001，`dist/beijing-fushengji-1.0.1.csgame`，**5,831,811字节、SHA-256 `126fcf6c027ea977c9c3e1d4d01f013d2221efbd2ca91544412f36e4e1b8f2df`、91项**；相对1.0.0仅manifest变化，补全六类英文资料、升版并加1.0.1双语日志。源码`games-src/beijing-fushengji/`，移植说明见[BEIJING-FUSHENGJI-PORT.md](BEIJING-FUSHENGJI-PORT.md)。封面仍是用户原版PC截图772×680，SHA-256 `a3dc…6c67`。
 - 《SnowCraft》当前正式1.0.4/code10004，`dist/snowcraft-1.0.4.csgame`，**795,711字节、SHA-256 `38185e437bd48b19109712185d5c4575d2cb8142863eb4c8c9c5d84cd262b509`、3项**；相对1.0.3仅manifest变化，把原启动器硬编码的手势/暂停/Ruffle长按提示迁入`controls`及英文翻译；SWF、封面和玩法未变。
 - 启动器`app/src/main/assets/catalog.json`已删除，内置目录为空；`Catalog.load`从在线缓存与已安装manifest合并。空目录首启已有中英文提示，不允许再恢复内置游戏资料。

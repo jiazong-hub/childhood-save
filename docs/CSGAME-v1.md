@@ -24,6 +24,7 @@
 | `highlights` | 可选。字符串数组，详情页的短看点，最多显示 6 条（每条建议 20 字以内）。旧包/旧目录没有该字段时不显示看点。 |
 | `locales` | 可选（0.1.18 起）。语言标签到本地化覆盖对象的映射；当前启动器读取 `en`。可用键：`title`、`subtitle`、`description`、`intro`、`controls`、`highlights`（数组）。缺失的字段逐项回退到上面的基础字段，因此旧包和只翻译部分字段的包都能正常显示。基础字段仍保留中文。 |
 | `changelog` | 可选（0.1.18 起）。该数据包自己的版本历史，新版本在前。每项 `{ "versionCode": 正整数, "version": "版本名", "changes": { "zh": ["..."], "en": ["..."] } }`；每个版本建议 1–3 条短句。只归属于本 `gameId`，不写启动器版本，也不跨数据包共用。 |
+| `touch` | 可选，仅0.1.21／code22起识别。`schemaVersion:1`。数据包声明`tapKey`、`swipeKeys`（只用`up`／`left`／`right`，不设`down`）、原版逻辑坐标下的`playfield:{x,y,width,height}`及`sceneProbe:{x,y,rgb:[r,g,b],tolerance}`。键限`ArrowUp`／`ArrowDown`／`ArrowLeft`／`ArrowRight`；区域和探针必须在原版舞台内，颜色通道0–255、容差0–255。启动器只提供通用识别、采样与派发并校验该对象，不含具体游戏数值；配置无效时禁用手势而保留原生点击。旧启动器忽略该字段；若通过远程目录分发，条目必须声明`minLauncherVersionCode` ≥22。详见[黄金矿工开发记录](GOLD-MINER.md)。 |
 | `cover` | 可选。包内相对路径，例如 `cover.png`，省略时使用占位图。 |
 | `hasSave` | 可选展示声明，默认 `false`。只在确认游戏确实支持持久化时填 `true`。 |
 | `capabilities` | 可选兼容字段。文档样例用于展示字段格式，当前宿主不据此启用能力。 |

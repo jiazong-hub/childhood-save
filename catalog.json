@@ -194,6 +194,75 @@
           "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/beijing-fushengji-cover.png"
         }
       }
+    },
+    {
+      "id": "gold-miner",
+      "title": "Gold Miner",
+      "subtitle": "黄金矿工 · 钩爪淘金",
+      "platform": "Flash",
+      "year": 2003,
+      "version": "1.0.0",
+      "versionCode": 10000,
+      "description": "Dan Glover创作、GameRival于2003年发行的经典Flash挖矿游戏：摆动钩爪，在限时内抓取金块、钻石与福袋，达成每关目标。童年存档仅做Android触屏适配。",
+      "author": "Dan Glover / GameRival",
+      "controls": "轻点矿洞区域释放一次钩爪。已夹住物品回拉时，向上短滑使用炸药；出钩初期尚未夹住物品时，向左或向右短滑可空钩收回。点击屏幕上的Exit Level退出本关，商店与结算界面按原版按钮直接点击。",
+      "hasSave": false,
+      "intro": "《黄金矿工》是Dan Glover创作、GameRival于2003年发行的经典Flash游戏。你操作一台左右摆动的钩爪，把金块、钻石和惊喜福袋抓到地面。每一关都有时间限制和目标金额；抓到的物品越重，回收越慢。达到目标后可以进入商店，用赚到的钱购买炸药、强力饮料和幸运道具，帮助下一关更顺利地完成目标。",
+      "highlights": [
+        "经典原版画面与声音：摆动钩爪，抓取金块、钻石与惊喜福袋",
+        "轻点矿洞下钩；回拉时向上短滑使用炸药，出钩初期向左右短滑可空钩收回",
+        "手机横屏等比显示原版舞台，Exit Level等原版界面按钮仍可直接触摸点击"
+      ],
+      "locales": {
+        "en": {
+          "title": "Gold Miner",
+          "subtitle": "Gold Miner · Claw mining",
+          "description": "A classic Flash mining game created by Dan Glover and published by GameRival in 2003. Swing the claw to grab gold, diamonds and surprise grab bags within each level's time limit. Android touch adaptation by Childhood Save.",
+          "intro": "Gold Miner is a classic Flash game created by Dan Glover and published by GameRival in 2003. You control a claw that swings back and forth and haul gold, diamonds and surprise grab bags to the surface. Each level has a time limit and a money goal; heavier objects take longer to reel in. Reach the goal to visit the shop and spend your earnings on dynamite, strength drinks and lucky items for the next level.",
+          "controls": "Tap the mine area to drop the claw once. While an object is attached and being hauled up, swipe up to use dynamite. Shortly after release, before the claw catches anything, swipe left or right to retract the empty claw. Tap Exit Level on screen to leave the level; use the original store and result buttons with normal taps.",
+          "highlights": [
+            "Classic original artwork and sound: swing the claw for gold, diamonds and surprise grab bags",
+            "Tap the mine to drop the claw; swipe up while hauling to use dynamite, or swipe left or right shortly after release to retract an empty claw",
+            "The original stage scales to fit landscape phones while Exit Level and other original buttons remain directly tappable"
+          ]
+        },
+        "zh-CN": {
+          "title": "Gold Miner"
+        }
+      },
+      "changelog": [
+        {
+          "versionCode": 10000,
+          "version": "1.0.0",
+          "changes": {
+            "zh": [
+              "经典2003 Flash版《黄金矿工》上线：摆动钩爪抓取金块、钻石与福袋，限时达成每关目标。",
+              "支持手机横屏触控：轻点下钩，回拉时上滑使用炸药，出钩瞬间左右滑可空钩收回。"
+            ],
+            "en": [
+              "Gold Miner, the classic 2003 Flash game, is here: swing the claw for gold, diamonds and grab bags, and reach each level's target before time runs out.",
+              "Landscape touch controls: tap to drop the claw, swipe up while hauling to use dynamite, and swipe left or right right after release to retract an empty claw."
+            ]
+          }
+        }
+      ],
+      "download": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.21/gold-miner-1.0.0.csgame",
+        "bytes": 350884,
+        "sha256": "2abf93f131b509c269d9e2bf6c112eba13ee0c877d0fe302474e46f60c7ed07c",
+        "minLauncherVersionCode": 22,
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/gold-miner-1.0.0.csgame"
+        }
+      },
+      "coverAsset": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.21/gold-miner-cover.png",
+        "bytes": 130340,
+        "sha256": "816f000e9ea06b1032790e8ab35cf2fd1734904d9fec0f33b7a7939e10e7cba9",
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/gold-miner-cover.png"
+        }
+      }
     }
   ]
 }

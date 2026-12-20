@@ -1,17 +1,29 @@
 {
   "launcher": {
-    "versionCode": 21,
-    "versionName": "0.1.20",
-    "releaseUrl": "https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.20",
+    "versionCode": 22,
+    "versionName": "0.1.21",
+    "releaseUrl": "https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.21",
     "download": {
-      "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.20/childhood-save-0.1.20.apk",
-      "bytes": 8867099,
-      "sha256": "773e2380f0a7853eb894e2fecf4b9e9a817ecab883434eb1ef18a39fadadebc0",
+      "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.21/childhood-save-0.1.21.apk",
+      "bytes": 8871124,
+      "sha256": "0715c01839ca26c85edc4e1c74254b9bd827f24a60064c5b9f767923dfd900a9",
       "mirrors": {
-        "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/childhood-save-0.1.20.apk"
+        "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/childhood-save-0.1.21.apk"
       }
     },
     "changelog": [
+      {
+        "versionCode": 22,
+        "version": "0.1.21",
+        "changes": {
+          "zh": [
+            "新增通用触屏手势支持：根据数据包提供的键位与区域，将轻点和方向短滑转换为原版方向键；操作方式见游戏说明。"
+          ],
+          "en": [
+            "Added generic touch gestures for Flash games: taps and short swipes map to original arrow keys according to each data package, with controls explained in the game."
+          ]
+        }
+      },
       {
         "versionCode": 21,
         "version": "0.1.20",

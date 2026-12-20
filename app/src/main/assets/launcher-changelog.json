@@ -2,6 +2,18 @@
   "schema": 1,
   "changelog": [
     {
+      "versionCode": 22,
+      "version": "0.1.21",
+      "changes": {
+        "zh": [
+          "新增通用触屏手势支持：根据数据包提供的键位与区域，将轻点和方向短滑转换为原版方向键；操作方式见游戏说明。"
+        ],
+        "en": [
+          "Added generic touch gestures for Flash games: taps and short swipes map to original arrow keys according to each data package, with controls explained in the game."
+        ]
+      }
+    },
+    {
       "versionCode": 21,
       "version": "0.1.20",
       "changes": {

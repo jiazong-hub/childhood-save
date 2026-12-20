@@ -10,6 +10,8 @@
 | SnowCraft 原版 SWF | `local/snowcraft.swf` | 原版 Flash 游戏，版权归 Nicholson NY |
 | SnowCraft Flash 数据包 | `local/snowcraft.csgame` | 含原版 SWF |
 | SnowCraft 原版音效 | `local/orig-sounds/`、`local/snowcraft-remaster-audio/` | 13 段 MP3 |
+| 黄金矿工2003经典Flash原件 | `原始游戏数据/gold-miner-2003.swf`（本机工作区） | 用户提供的唯一开发基准；SHA-256 `7671ca6d…c0bc1`；版权归原作者，对外分发须经确认 |
+| 黄金矿工本地源、测试包与正式发布附件 | `games-src/gold-miner/`、`local/gold-miner-0.1.0-test*.csgame`、`local/childhood-save-0.1.21-test*-debug.apk`、`dist/gold-miner-1.0.0.csgame`、`dist/gold-miner-cover.png` | 原样包含上述SWF；路径均被忽略。测试包只作历史；dist正式附件随v0.1.21发布，但不入源码库、不进APK |
 | SnowCraft 原版 Credits 帧 | `games-src/snowcraft-remaster/game/credits/376.png`–`420.png` | 原版 `titles` 画面 |
 | Bounce Tales JAR | `local/bounce-tales.jar` | 原版 J2ME 游戏 |
 | J2ME-Loader APK | `local/j2me-loader.apk` | 第三方 Apache-2.0 应用 |
@@ -51,6 +53,7 @@
 [ ] 正式 APK 不含嵌入游戏包，仓库历史资源已独立核对
 [ ] local/ 是否被 .gitignore 排除
 [ ] 原版 SWF/JAR 是否未入库
+[ ] 黄金矿工的本源目录是否仍被忽略，QA改字节副本是否仅留在 qa-gold-miner/ 且未进入数据包
 [ ] 用户提供的 SVG 是否有再分发许可
 [ ] THIRD_PARTY.md / Ruffle LICENSE 是否保留
 [ ] 启动器未内置任何具体游戏目录、翻译、封面或专属说明

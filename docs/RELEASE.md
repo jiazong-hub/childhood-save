@@ -1,7 +1,7 @@
 # 正式发布手册
 
 最后更新：2026-12-20
-当前正式版本：**0.1.19 / versionCode 20**（数据包北京浮生记1.0.0 / code10000，2026-12-20双平台发布）。发布说明见 [RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md)，本地构建验收见 [VERIFICATION-0.1.19-LOCAL.md](VERIFICATION-0.1.19-LOCAL.md)，双平台验收见 [VERIFICATION-GITHUB-0.1.19.md](VERIFICATION-GITHUB-0.1.19.md)。
+当前正式版本：**0.1.21 / versionCode 22**（新增数据包《黄金矿工》1.0.0 / code10000，2026-12-20双平台发布）。发布说明见 [RELEASE-NOTES-0.1.21.md](RELEASE-NOTES-0.1.21.md)，双平台验收见 [VERIFICATION-GITHUB-0.1.21.md](VERIFICATION-GITHUB-0.1.21.md)。0.1.20、0.1.19及更早资料保留为发布档案。
 
 本手册只在用户明确要求「推送/发布正式版本」后执行。修改文件、构建和本地测试可以按已确认方案进行，但**任何 GitHub / Gitee 远端写入都必须先有当次授权**。规则见 [WORKING_RULES.md](WORKING_RULES.md)。
 

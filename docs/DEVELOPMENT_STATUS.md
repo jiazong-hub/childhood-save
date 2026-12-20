@@ -1,9 +1,9 @@
 # 开发状态
 
 最后更新：2026-12-20
-当前正式版本：**0.1.20 / versionCode 21**
+当前正式版本：**0.1.21 / versionCode 22**
 
-> **0.1.20 / versionCode 21、北京浮生记1.0.1 / code10001、SnowCraft1.0.4 / code10004 已于2026-12-20双平台发布。** 启动器不再内置游戏资料；详见[RELEASE-NOTES-0.1.20.md](RELEASE-NOTES-0.1.20.md)、[COMPONENT_BOUNDARIES.md](COMPONENT_BOUNDARIES.md)及[VERIFICATION-GITHUB-0.1.20.md](VERIFICATION-GITHUB-0.1.20.md)。下面各轮“本地候选/未发布”文字是历史收口过程。
+> **0.1.21 / versionCode 22与《黄金矿工》1.0.0 / code10000已于2026-12-20双平台发布。** 启动器新增通用触屏手势能力，数据包声明键位、矿洞区域和界面探针，目录设置最低启动器版本22。详见[RELEASE-NOTES-0.1.21.md](RELEASE-NOTES-0.1.21.md)、[GOLD-MINER.md](GOLD-MINER.md)及[VERIFICATION-GITHUB-0.1.21.md](VERIFICATION-GITHUB-0.1.21.md)。下面更早轮次“本地候选/未发布”文字是历史过程。
 
 本页是当前状态的单一入口。规则见 [WORKING_RULES.md](WORKING_RULES.md)，发布步骤见 [RELEASE.md](RELEASE.md)，历史阶段记录不再放在本页。
 
@@ -11,17 +11,17 @@
 
 | 项目 | 状态 |
 |---|---|
-| 正式版本 | `0.1.20`，versionCode 21，2026-12-20发布；数据包北京浮生记1.0.1 / code10001、SnowCraft1.0.4 / code10004 |
-| 正式 APK | `dist/childhood-save-0.1.20.apk`，8,867,099 字节 |
-| SHA-256 | `773e2380f0a7853eb894e2fecf4b9e9a817ecab883434eb1ef18a39fadadebc0` |
+| 正式版本 | `0.1.21`，versionCode 22，2026-12-20发布；新增数据包黄金矿工1.0.0 / code10000，继续提供北京浮生记1.0.1 / code10001、SnowCraft1.0.4 / code10004 |
+| 正式 APK | `dist/childhood-save-0.1.21.apk`，8,871,124 字节 |
+| SHA-256 | `0715c01839ca26c85edc4e1c74254b9bd827f24a60064c5b9f767923dfd900a9` |
 | 签名 | 发行证书，v2；证书指纹 `673409a9…ed286` |
-| 发布位置 | GitHub Release `v0.1.20`（Latest）；Gitee镜像`master`同步；旧v0.1.19/v0.1.18/v0.1.15保留 |
-| 当前附件 | APK`childhood-save-0.1.20.apk`、`beijing-fushengji-1.0.1.csgame`、`snowcraft-1.0.4.csgame`、`cover.png`、`beijing-fushengji-cover.png` |
-| 组件边界 | 启动器零内置游戏资料；数据包为唯一事实源，在线目录生成物独立更新；见`COMPONENT_BOUNDARIES.md` |
-| 自动化检查 | 15类59项JVM通过（含真实双语与组件门禁）；debug/release构建通过；lint 0 errors/10 warnings；规则38/38、端到端、完整40天通过 |
-| 发布验收 | 签名/哈希、两平台清单逐字节一致、匿名下载哈希、真实中英文资料、空态与更新结果见`VERIFICATION-GITHUB-0.1.20.md` |
+| 发布位置 | GitHub Release `v0.1.21`（Latest）；Gitee镜像`master`同步；旧v0.1.20/v0.1.19/v0.1.18/v0.1.15保留 |
+| 当前附件 | `childhood-save-0.1.21.apk`、`gold-miner-1.0.0.csgame`、`gold-miner-cover.png`；旧游戏数据包继续由v0.1.20 Release提供 |
+| 组件边界 | 启动器零内置游戏资料；`touch-gestures.js`只含通用手势/坐标/采样/派发引擎；游戏键位、区域、颜色与探针由数据包`manifest.touch`提供；目录只发布清单与附件 |
+| 自动化检查 | JVM 59项通过；手势/配置Node 11项、Chromium真实触摸21项通过；clean debug/release构建与lintRelease通过，0 errors/10 warnings |
+| 发布验收 | 签名/哈希、正式0.1.20→0.1.21覆盖升级与数据保留、Android真实触摸、两平台匿名下载和线上目录结果见`VERIFICATION-GITHUB-0.1.21.md` |
 
-当前正式说明见 [RELEASE-NOTES-0.1.20.md](RELEASE-NOTES-0.1.20.md)；双平台验收见 [VERIFICATION-GITHUB-0.1.20.md](VERIFICATION-GITHUB-0.1.20.md)。0.1.19及以前资料保留为发布档案。
+当前正式说明见 [RELEASE-NOTES-0.1.21.md](RELEASE-NOTES-0.1.21.md)；双平台验收见 [VERIFICATION-GITHUB-0.1.21.md](VERIFICATION-GITHUB-0.1.21.md)。0.1.20及以前资料保留为发布档案。
 
 ## 已完成并验证
 

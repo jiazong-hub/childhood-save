@@ -1,7 +1,7 @@
 # 文档索引
 
 最后更新：2026-12-20
-当前正式版：**0.1.20 / versionCode 21**
+当前正式版：**0.1.21 / versionCode 22**；新增《黄金矿工》1.0.0 / code10000
 
 
 本页负责说明“哪份文档现在有效、哪份只是历史证据”。如果旧文档中的状态与本页或下面的当前文档冲突，以当前文档为准。
@@ -30,8 +30,11 @@
 | [COMPONENT_BOUNDARIES.md](COMPONENT_BOUNDARIES.md) | 启动器、在线目录、数据包唯一职责、最小发布单元、离线空态、许可与兼容验证 | **0.1.20 起当前架构规则** |
 | [RUNTIME-STRATEGY.md](RUNTIME-STRATEGY.md) | 环境依赖策略：内置 / 随游戏数据包 / 独立环境包 | 已确认方向（尚未实施） |
 | [BEIJING-FUSHENGJI-PORT.md](BEIJING-FUSHENGJI-PORT.md) | 北京浮生记：`web-js`竖屏移植、布局与资料馆、素材与验证 | 正式发布；当前数据1.0.1（资料修订） |
-| [RELEASE-NOTES-0.1.20.md](RELEASE-NOTES-0.1.20.md) | 启动器0.1.20、北京1.0.1、SnowCraft1.0.4的正式说明、职责调整与附件哈希 | **当前正式发布说明** |
-| [VERIFICATION-GITHUB-0.1.20.md](VERIFICATION-GITHUB-0.1.20.md) | 0.1.20双平台发布、真实双语、空目录首启、缓存刷新与下载验收 | **当前正式发布验收** |
+| [GOLD-MINER.md](GOLD-MINER.md) | 黄金矿工经典Flash版：原件锁定、无虚拟按键的触摸桥、声明式区域/场景判定、真实浏览器与Android模拟器验证 | **正式发布**；1.0.0/code10000，需启动器0.1.21/code22 |
+| [RELEASE-NOTES-0.1.21.md](RELEASE-NOTES-0.1.21.md) | 启动器0.1.21、黄金矿工1.0.0的正式说明、职责边界、附件哈希与验证摘要 | **当前正式发布说明** |
+| [VERIFICATION-GITHUB-0.1.21.md](VERIFICATION-GITHUB-0.1.21.md) | 0.1.21双平台清单一致、匿名下载哈希、覆盖升级、真实触屏与线上更新验收 | **当前正式发布验收** |
+| [RELEASE-NOTES-0.1.20.md](RELEASE-NOTES-0.1.20.md) | 启动器0.1.20、北京1.0.1、SnowCraft1.0.4的正式说明、职责调整与附件哈希 | 历史正式发布说明 |
+| [VERIFICATION-GITHUB-0.1.20.md](VERIFICATION-GITHUB-0.1.20.md) | 0.1.20双平台发布、真实双语、空目录首启、缓存刷新与下载验收 | 历史正式发布验收 |
 | [RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md) | 启动器0.1.19与北京浮生记1.0.0发布说明 | 历史发布档案 |
 | [VERIFICATION-GITHUB-0.1.19.md](VERIFICATION-GITHUB-0.1.19.md) | 0.1.19双平台发布验收 | 历史发布档案 |
 | [ASSET_POLICY.md](ASSET_POLICY.md) | 素材、版权与公开范围 | 当前规则 |

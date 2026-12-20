@@ -96,7 +96,13 @@ class GameActivity : Activity() {
             gameUrl = Uri.Builder().scheme("https").authority(host)
                 .appendPath("ruffle").appendPath("host.html")
                 .appendQueryParameter("swf", swfPath)
-                .build().toString()
+                .apply {
+                    // The package owns the declarative layout/keys; the generic host validates and executes it.
+                    val touchConfig = manifest?.optJSONObject("touch")?.toString()
+                    if (!touchConfig.isNullOrBlank() && touchConfig.length <= 4096) {
+                        appendQueryParameter("touchConfig", touchConfig)
+                    }
+                }.build().toString()
         } else {
             loader.addPathHandler("/", GameFileHandler(gameDir))
             val url = Uri.Builder().scheme("https").authority(host)

@@ -4,17 +4,23 @@ Android 经典游戏收藏馆与管理启动器。启动器本身不预装游戏
 
 ## 当前正式版本
 
-**0.1.20**（versionCode 21，2026-12-20 正式发布，正式发行密钥签名）。
+**0.1.21**（versionCode 22，2026-12-20 正式发布，正式发行密钥签名）。
 
-- GitHub Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.20>
+- GitHub Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.21>
 - Gitee 国内镜像：<https://gitee.com/jiazong-hub/childhood-save-mirror>
-- 正式 APK：`dist/childhood-save-0.1.20.apk`，8,867,099 字节，SHA-256 `773e2380f0a7853eb894e2fecf4b9e9a817ecab883434eb1ef18a39fadadebc0`
-- 数据修订：`beijing-fushengji-1.0.1.csgame`，5,831,811 字节，SHA-256 `126fcf6c027ea977c9c3e1d4d01f013d2221efbd2ca91544412f36e4e1b8f2df`；`snowcraft-1.0.4.csgame`，795,711字节，SHA-256 `38185e437bd48b19109712185d5c4575d2cb8142863eb4c8c9c5d84cd262b509`
-- 旧正式版 v0.1.19、v0.1.18、v0.1.15及其资产保留
+- 正式 APK：`dist/childhood-save-0.1.21.apk`，8,871,124 字节，SHA-256 `0715c01839ca26c85edc4e1c74254b9bd827f24a60064c5b9f767923dfd900a9`
+- 新游戏：`gold-miner-1.0.0.csgame`，350,884字节，SHA-256 `2abf93f131b509c269d9e2bf6c112eba13ee0c877d0fe302474e46f60c7ed07c`；封面`gold-miner-cover.png`，130,340字节，SHA-256 `816f000e9ea06b1032790e8ab35cf2fd1734904d9fec0f33b7a7939e10e7cba9`
+- 继续提供：`beijing-fushengji-1.0.1.csgame`、`snowcraft-1.0.4.csgame`及SnowCraft目录封面；旧正式版v0.1.20、v0.1.19、v0.1.18、v0.1.15及资产保留
 - 签名证书：`673409a9…ed286`，APK Signature Scheme v2，非debuggable
-- 发布说明与校验：[RELEASE-NOTES-0.1.20.md](docs/RELEASE-NOTES-0.1.20.md)；双平台验证：[VERIFICATION-GITHUB-0.1.20.md](docs/VERIFICATION-GITHUB-0.1.20.md)
+- 发布说明与校验：[RELEASE-NOTES-0.1.21.md](docs/RELEASE-NOTES-0.1.21.md)；双平台验证：[VERIFICATION-GITHUB-0.1.21.md](docs/VERIFICATION-GITHUB-0.1.21.md)
 
-## 0.1.20 发布内容与职责调整
+## 0.1.21 发布内容
+
+- **Flash触屏手势**：启动器新增通用手势桥，可按各数据包声明的键位、可触摸区域与界面特征，把轻点和方向短滑转换为原版方向键；启动器仍不含具体游戏资料或黄金矿工专用坐标、颜色。
+- **《黄金矿工》1.0.0上线**：2003经典Flash版，保留完整原件。轻点矿洞下钩、回拉时上滑使用炸药、出钩瞬间左右滑空钩收回；标题、操作说明、全屏菜单和商城按钮保留原版点击。需要启动器code22及以上。
+- **完整原版封面与验证**：封面采用完整550×400原版标题画面，不补边；数据包含完整中英文资料和两条精简更新日志。签名0.1.20覆盖升级0.1.21成功并保留已安装游戏；JVM59项、手势Node11项、Chromium真实触摸21项通过，详见发布说明。
+
+## 0.1.20 发布内容与职责调整（历史）
 
 - **启动器不再内置具体游戏资料**：APK中没有任何游戏目录、介绍、翻译、封面或游戏专属操作提示。游戏事实以数据包manifest为唯一来源；可下载游戏由独立更新的在线目录提供；组件职责和最小发布单元见[COMPONENT_BOUNDARIES.md](docs/COMPONENT_BOUNDARIES.md)。
 - **离线空状态**：全新安装尚无缓存时游戏库为空，中英文界面均提示联网“刷新目录”或到“我的游戏”本地导入；成功刷新后可离线使用缓存。已安装游戏直接读包内manifest。
