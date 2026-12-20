@@ -45,8 +45,8 @@
 
 | 文档 | 内容 | 状态 |
 |---|---|---|
-| [RELEASE-NOTES-0.1.18.md](RELEASE-NOTES-0.1.18.md) | 正式变更、附件、最终 SHA-256 | **当前发布说明** |
-| [VERIFICATION-GITHUB-0.1.18.md](VERIFICATION-GITHUB-0.1.18.md) | GitHub/Gitee 上线、匿名下载、签名与哈希验收 | **当前发布验收** |
+| [RELEASE-NOTES-0.1.18.md](RELEASE-NOTES-0.1.18.md) | 正式变更、附件、最终 SHA-256 | 历史发布说明 |
+| [VERIFICATION-GITHUB-0.1.18.md](VERIFICATION-GITHUB-0.1.18.md) | GitHub/Gitee 上线、匿名下载、签名与哈希验收 | 历史发布验收 |
 | [VERIFICATION-0.1.18-SOURCES.md](VERIFICATION-0.1.18-SOURCES.md) | 发布前验证：双数据源/回退、分享、SnowCraft、我的游戏 UI | 归档证据（当时为候选） |
 | [VERIFICATION-0.1.18.md](VERIFICATION-0.1.18.md) | 发布前验证：更新提醒、双语、更新日志、手势尝试 | 归档证据（部分内容已被后续修复覆盖） |
 | [ANALYSIS-0.1.18-SNOWCRAFT-DRAG.md](ANALYSIS-0.1.18-SNOWCRAFT-DRAG.md) | SnowCraft 拖动修复的复现、根因与输入层边界 | 归档证据（仅 SnowCraft） |

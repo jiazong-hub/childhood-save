@@ -40,7 +40,7 @@
 1. **线上目录刷新**：在Library点`Refresh catalog`后实际返回三个目录条目；`Gold Miner`显示真实标题、`Gold Miner · Claw mining · Flash · 2003`副标题与`Installed · Playable offline`。证据`qa-gold-miner/publish-online-library-installed.png`、`publish-refresh.xml`。
 2. **在线下载与安装**：为排除QA本地旧副本干扰，在模拟器卸载此前导入的黄金矿工；Library显示`Not installed`与`Download`。数据源为默认`Auto (Gitee first)`，点击Download后应用自动从镜像获取附件并安装，界面转为`Installed · Playable offline`，无需本地文件。证据`publish-library-notinstalled.xml`、`publish-online-download.xml`、`publish-online-library-installed.png`。
 3. **真实新封面成品**：从线上重新安装后打开详情，实际显示完整550×400原版横图，几乎铺满内容宽度，无上下黑边和大片两侧底色；版本`1.0.0`，安装占用`423.3 KB`（新封面比旧补边草稿大，解压占用相应增加），下方完整英文介绍。证据`qa-gold-miner/publish-detail-new-cover.png`与`publish-detail-new-cover.xml`。此图是发布后正式流程的真实截图，不是本地设计模拟图。
-4. **运行**：从在线安装后的详情点`Play`，实际进入`GameActivity`并显示完整原版标题/操作图/版权行。证据`qa-gold-miner/publish-online-download-play.png`。正式签名包的真实触屏回归已在同一APK哈希的发布前验收完成；线上包内容变更仅是封面资源更新后的同版本发布候选，所验附件哈希与本表一致。
+4. **运行**：从在线安装后的详情点`Play`，实际进入`GameActivity`并显示完整原版标题/操作图/版权行。证据`qa-gold-miner/publish-online-download-play.png`。该线上重装包对应的正式附件哈希已由两平台匿名下载核对；同一APK哈希的真实触屏回归在发布前已完成，本次在线重装后只复验到原版标题页，没有重复整套触摸用例。新封面正式包的详情成品见上一项。
 5. **更新检查**：Settings → `Check for updates`实际弹出`Version 0.1.21 is up to date.`。证据`qa-gold-miner/publish-update-check.png`、`publish-update.xml`。
 
 ## 5. 验收边界

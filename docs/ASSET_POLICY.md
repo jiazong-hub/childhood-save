@@ -16,10 +16,12 @@
 | Bounce Tales JAR | `local/bounce-tales.jar` | 原版 J2ME 游戏 |
 | J2ME-Loader APK | `local/j2me-loader.apk` | 第三方 Apache-2.0 应用 |
 
-### 北京浮生记本地候选（未获公开发布确认）
+### 北京浮生记历史本地候选记录（已正式发布，以下为发布前留档）
+
+> 当前状态：北京浮生记已正式发布，最新数据为1.0.1（随启动器0.1.20）；本小段保留发布前素材风险与staging记录，不是当前“未发布”状态。源码与正式附件分布见[BEIJING-FUSHENGJI-PORT.md](BEIJING-FUSHENGJI-PORT.md)。
 
 - 参考源码/素材快照：工作区 `.toolchain/refs/beijing-fushengji`（作者 chrisguo 的 v1.2.2 PC 源码，含 `license.txt` GPLv2 文本、`res/`、`sound/`、帮助等），不在公开仓库中。
-- 生成的 staging、候选包及图片/音频副本只放工作区 `local/beijing-fushengji-*`（已忽略），**不得提交、上传或发布**，直到原游戏代码衍生与图片/音频/文字/改格式的再分发授权确认。
+- 历史发布前记录的候选/staging及图片/音频副本放在工作区 `local/beijing-fushengji-*`（已忽略）；正式发布的数据包与目录见根`catalog.json`。
 - 原版 16 个被逻辑引用的 WAV 逐字节进入候选；其余原版未引用 WAV 与旧稿只进候选内只读资料馆，不接入游戏事件。旧玩家 `score.txt` 与损坏榜不随包分发。
 
 ## 2. APK 构建输入

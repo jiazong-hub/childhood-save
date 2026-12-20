@@ -97,14 +97,15 @@ dist/                           本地构建与发布副本（不入库）
 5. [RELEASE.md](docs/RELEASE.md) — 正式发布手册与检查清单。
 6. [INDEX.md](docs/INDEX.md) — 全部文档与历史档案的索引。
 7. [RUNTIME-STRATEGY.md](docs/RUNTIME-STRATEGY.md) — 运行环境依赖策略：小环境可内置，大环境随游戏包或独立下载（已确认方向，尚未实施）。
-8. [BEIJING-FUSHENGJI-PORT.md](docs/BEIJING-FUSHENGJI-PORT.md) — 第二款游戏的本地候选实现、验证与待决授权（本地开发记录）。
+8. [BEIJING-FUSHENGJI-PORT.md](docs/BEIJING-FUSHENGJI-PORT.md) — 第二款游戏的正式移植实现、验证与历史开发记录。
+9. [GOLD-MINER.md](docs/GOLD-MINER.md) — 第三款游戏的经典Flash版原件、通用触屏桥、声明式区域/场景适配与验证。
 
 本版资料：
 
-- [RELEASE-NOTES-0.1.18.md](docs/RELEASE-NOTES-0.1.18.md)：正式附件、SHA-256 与版本说明。
-- [RETROSPECTIVE-0.1.18.md](docs/RETROSPECTIVE-0.1.18.md)：从 0.1.15 到 0.1.18 的开发复盘。
-- [VERIFICATION-GITHUB-0.1.18.md](docs/VERIFICATION-GITHUB-0.1.18.md)：GitHub Release、Gitee 镜像、签名与匿名下载验收。
-- [VERIFICATION-0.1.18-SOURCES.md](docs/VERIFICATION-0.1.18-SOURCES.md)、[VERIFICATION-0.1.18.md](docs/VERIFICATION-0.1.18.md)、[ANALYSIS-0.1.18-SNOWCRAFT-DRAG.md](docs/ANALYSIS-0.1.18-SNOWCRAFT-DRAG.md)：本版发布前验证档案。
+- [RELEASE-NOTES-0.1.21.md](docs/RELEASE-NOTES-0.1.21.md)：启动器0.1.21与黄金矿工1.0.0的正式附件、SHA-256与版本说明。
+- [VERIFICATION-GITHUB-0.1.21.md](docs/VERIFICATION-GITHUB-0.1.21.md)：GitHub/Gitee清单一致、匿名下载、覆盖升级、线上目录与更新检查验收。
+- [GOLD-MINER.md](docs/GOLD-MINER.md)：原件锁定、通用手势引擎、声明式数据包配置、真实触屏及验收边界。
+- [RETROSPECTIVE-0.1.18.md](docs/RETROSPECTIVE-0.1.18.md)：从0.1.15到0.1.18的开发复盘（历史）。
 
 其他规范与历史记录统一从 [INDEX.md](docs/INDEX.md) 进入。
 
