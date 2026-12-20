@@ -27,9 +27,10 @@
 | [INSTALL.md](INSTALL.md) | 启动器 APK 与 `.csgame` 的安装/升级说明 | 当前 |
 | [CSGAME-v1.md](CSGAME-v1.md) | `.csgame` 数据包规范 | 当前技术规范 |
 | [RUNTIME-STRATEGY.md](RUNTIME-STRATEGY.md) | 环境依赖策略：内置 / 随游戏数据包 / 独立环境包 | 已确认方向（尚未实施） |
-| [BEIJING-FUSHENGJI-PORT.md](BEIJING-FUSHENGJI-PORT.md) | 第二款游戏：北京浮生记的 `web-js` 竖屏重写、固定八行/居中/行高与留白微调、用户原版PC截图封面、精简开屏/资料馆文案、可放大资料馆、启动器库归属修复、素材/授权、验证与限制 | **当前本地候选（未发布，12-20 展示修订待验收）** |
-| [RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md) | 启动器0.1.19与北京浮生记1.0.0发布说明、功能清单、最终附件字节数与SHA-256 | **本地正式构建，待发布** |
-| [VERIFICATION-0.1.19-LOCAL.md](VERIFICATION-0.1.19-LOCAL.md) | 0.1.19/1.0.0最终本地构建：签名、Lint、JVM、规则、资料馆、完整40天、Android正式升级验证及未验证项 | **本地验收，远端未发布** |
+| [BEIJING-FUSHENGJI-PORT.md](BEIJING-FUSHENGJI-PORT.md) | 北京浮生记：`web-js` 竖屏移植、固定八行/居中/行高与留白、用户原版PC截图封面、精简开屏/资料馆、放大浏览、目录归属、素材与验证 | **正式发布1.0.0（2026-12-20）** |
+| [RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md) | 启动器0.1.19与北京浮生记1.0.0发布说明、功能清单、最终附件字节数与SHA-256 | **当前正式发布说明** |
+| [VERIFICATION-0.1.19-LOCAL.md](VERIFICATION-0.1.19-LOCAL.md) | 0.1.19/1.0.0本地正式构建：签名、Lint、JVM、规则、资料馆、完整40天、Android正式升级验证 | 发布前本地验收归档 |
+| [VERIFICATION-GITHUB-0.1.19.md](VERIFICATION-GITHUB-0.1.19.md) | GitHub/Gitee正式推送、Latest Release、匿名下载哈希、真实线上更新检查与在线下载安装验收 | **当前正式发布验收** |
 | [ASSET_POLICY.md](ASSET_POLICY.md) | 素材、版权与公开范围 | 当前规则 |
 | [THIRD_PARTY.md](../THIRD_PARTY.md) | Ruffle 与其它第三方组件 | 当前 |
 | [LICENSE](../LICENSE) | GNU GPL v3.0 | 当前 |
@@ -73,7 +74,7 @@
 - 没有单独的 `CHANGELOG.md`：用户可见日志由 `app/src/main/assets/launcher-changelog.json`（内嵌快照）与 `launcher.json`（线上）维护，版本时刻写入 `RELEASE-NOTES-X.Y.Z.md`。
 - 没有推送 `.github/workflows`，无远端 CI。
 - TalkBack 实播、真机手势 `CANCEL` 路径和第三方应用实际接收分享仍未验证；详见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。
-- 北京浮生记已完成本地候选（见上表），未发布、授权待确认；J2ME 等其他方向未开始，不在没有用户确认前扩范围。
+- 北京浮生记1.0.0已随启动器0.1.19正式发布（见上表）；授权风险仍只在内部文档记录。J2ME等其他方向未开始，不在没有用户确认前扩范围。
 
 ## 文档维护规则
 
