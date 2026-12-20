@@ -354,56 +354,51 @@ class MainActivity : Activity() {
     // ---------------- 安装 / 启动 / 卸载 ----------------
 
     internal fun install(game: GameInfo) {
-        if (!game.builtin && game.download == null) {
+        if (game.download == null) {
             pickFile()
             return
         }
         if (installing) return toast(tr("已有游戏正在安装"))
         installing = true
-        val downloading = game.download != null
         val cancelled = AtomicBoolean(false)
-        val phase = AtomicReference(if (downloading) InstallPhase.DOWNLOAD else InstallPhase.INSTALL)
-        val progress: TaskProgressDialog? = if (downloading) showTaskProgress(
+        val phase = AtomicReference(InstallPhase.DOWNLOAD)
+        val progress: TaskProgressDialog? = showTaskProgress(
             title = trf("下载 {0}", game.title),
             message = tr("正在连接下载源…"),
             indeterminate = true,
             cancelLabel = tr("取消"),
             onCancel = { cancelled.set(true) }
-        ) else null
+        )
         Thread {
             val result = runCatching {
-                if (downloading) {
-                    installer.installDownload(
-                        game = game,
-                        progress = { value ->
-                            runOnUiThread {
-                                if (!isDestroyed && phase.get() == InstallPhase.DOWNLOAD) {
-                                    progress?.update(trf("正在下载 {0}%", value), value)
-                                }
+                installer.installDownload(
+                    game = game,
+                    progress = { value ->
+                        runOnUiThread {
+                            if (!isDestroyed && phase.get() == InstallPhase.DOWNLOAD) {
+                                progress?.update(trf("正在下载 {0}%", value), value)
                             }
-                        },
-                        onPhase = { next ->
-                            val previous = phase.getAndSet(next)
-                            if (previous != next) {
-                                android.util.Log.i("ChildhoodInstall", "game=${game.id} phase=$next")
+                        }
+                    },
+                    onPhase = { next ->
+                        val previous = phase.getAndSet(next)
+                        if (previous != next) {
+                            android.util.Log.i("ChildhoodInstall", "game=${game.id} phase=$next")
+                        }
+                        if (next != InstallPhase.DOWNLOAD && previous != next) runOnUiThread {
+                            if (!isDestroyed) {
+                                // 进入校验/安装后不可取消，避免切换目录中途留下半成品。
+                                progress?.disableCancel()
+                                progress?.update(
+                                    if (next == InstallPhase.VERIFY) tr("正在校验安装包…") else tr("正在安装…"),
+                                    null,
+                                    announce = true
+                                )
                             }
-                            if (next != InstallPhase.DOWNLOAD && previous != next) runOnUiThread {
-                                if (!isDestroyed) {
-                                    // 进入校验/安装后不可取消，避免切换目录中途留下半成品。
-                                    progress?.disableCancel()
-                                    progress?.update(
-                                        if (next == InstallPhase.VERIFY) tr("正在校验安装包…") else tr("正在安装…"),
-                                        null,
-                                        announce = true
-                                    )
-                                }
-                            }
-                        },
-                        isCancelled = { cancelled.get() }
-                    )
-                } else {
-                    installer.installBuiltin(game)
-                }
+                        }
+                    },
+                    isCancelled = { cancelled.get() }
+                )
             }
             runOnUiThread {
                 installing = false

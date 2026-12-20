@@ -2,6 +2,26 @@
   "schema": 1,
   "changelog": [
     {
+      "versionCode": 20,
+      "version": "0.1.19",
+      "changes": {
+        "zh": [
+          "游戏库只展示目录中已上架的条目；手动导入但尚未上架的本地包只保留在「我的游戏」。",
+          "移除早期自研示例游戏及相关入口，让游戏库保持干净。",
+          "重写「关于」页的初心文案：把专注、好奇与简单的快乐，再次带回今天。",
+          "修复封面被过度降采样导致模糊的问题，游戏详情的大封面保留更高分辨率。",
+          "新增《北京浮生记》1.0.0：郭祥昊原作的经典文字生存游戏，支持 Android 竖屏触控；资料馆可点击旧稿卡片放大欣赏原图与试听原声。"
+        ],
+        "en": [
+          "The library now lists only published catalog entries; manually imported, unlisted local packages appear only in My games.",
+          "Removed the early in-house demo game and its related entry points for a cleaner library.",
+          "Rewrote the About message around the project's purpose: bringing back the focus, curiosity and simple joy of childhood play.",
+          "Fixed cover downsampling that made large covers blurry; detail covers now retain higher resolution.",
+          "Added Beijing Fushengji 1.0.0, Guo Xianghao's classic text-based survival game, with Android portrait touch controls and a zoomable archive of original artwork and audio."
+        ]
+      }
+    },
+    {
       "versionCode": 19,
       "version": "0.1.18",
       "changes": {

@@ -1,7 +1,9 @@
 # 正式发布手册
 
-最后更新：2026-12-19
-当前正式版本：**0.1.18 / versionCode 19**
+最后更新：2026-12-20
+线上当前正式版本：**0.1.18 / versionCode 19**
+
+本地待发布正式构建：**0.1.19 / versionCode 20**（数据包北京浮生记1.0.0 / code10000），尚未推送／上传。最终本地验收见 [VERIFICATION-0.1.19-LOCAL.md](VERIFICATION-0.1.19-LOCAL.md)。
 
 本手册只在用户明确要求「推送/发布正式版本」后执行。修改文件、构建和本地测试可以按已确认方案进行，但**任何 GitHub / Gitee 远端写入都必须先有当次授权**。规则见 [WORKING_RULES.md](WORKING_RULES.md)。
 
@@ -46,6 +48,7 @@ Set-Location S:\childhood-save
 说明：
 
 - 不加载发行签名环境时，release 只产出未签名检查包，不能作为正式附件。
+- **本地debug验收包也必须传入上面的目录／更新URL五项 `-P` 参数**（版本号也可带同一组）。漏传时 `BuildConfig` URL为空，`OnlineCatalog.configured=false`，首页会隐藏“刷新目录／检查更新”，网络目录也不可用；这是构建配置缺失，不是目录归属修复回归。验收首页时必须实际看到“刷新目录”。
 - 签名环境文件在仓库外，仅本机存在；不要把内容写进仓库、日志或截图。
 - 下面的版本号/地址是 0.1.18 基线的示例；下次发布按用户确认的版本和实际清单地址替换，不能机械照抄。
 - 构建后把 `app/build/outputs/apk/release/app-release.apk` 复制为 `dist/childhood-save-X.Y.Z.apk` 作为正式原件；debug 包另放本地，不发布。

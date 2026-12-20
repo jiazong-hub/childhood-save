@@ -9,7 +9,9 @@ import java.util.concurrent.Executors
 
 internal object GameCovers {
     private const val MAX_CACHE_BYTES = 24L * 1024 * 1024
-    private const val MAX_DECODED_SIDE = 768
+    // 保留接近原始分辨率的封面，详情页需要比列表缩略图大得多。
+    // 旧阈值768会让772×680的截图被inSampleSize=2直接降到386×340，再放大就发糊。
+    internal const val MAX_DECODED_SIDE = 1600
     private val worker = Executors.newSingleThreadExecutor()
     private val retryAfter = mutableMapOf<String, Long>()
 
@@ -72,16 +74,21 @@ internal object GameCovers {
         }
     }
 
+    /** BitmapFactory 的 inSampleSize 按2倍递减；单独成函数便于验证阈值边界。 */
+    internal fun sampleSizeFor(side: Int): Int {
+        var sample = 1
+        while (side / sample > MAX_DECODED_SIDE) sample *= 2
+        return sample
+    }
+
     private fun decode(file: File?): Bitmap? {
         if (file?.isFile != true) return null
         val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(file.absolutePath, options)
         val side = maxOf(options.outWidth, options.outHeight)
         if (options.outWidth <= 0 || options.outHeight <= 0 || side > 8192) return null
-        var sample = 1
-        while (side / sample > MAX_DECODED_SIDE) sample *= 2
         options.inJustDecodeBounds = false
-        options.inSampleSize = sample
+        options.inSampleSize = sampleSizeFor(side)
         return BitmapFactory.decodeFile(file.absolutePath, options)
     }
 }

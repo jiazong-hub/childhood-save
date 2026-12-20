@@ -1,7 +1,6 @@
 package com.childhoodsave.app
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
 import org.junit.Test
 
@@ -11,7 +10,6 @@ class CatalogTest {
           "id": "snowcraft",
           "title": "SnowCraft",
           "versionCode": 10000,
-          "builtin": true,
           "download": {
             "url": "https://github.com/example/games/releases/download/v1/example.csgame",
             "bytes": 100,
@@ -22,9 +20,8 @@ class CatalogTest {
     """.trimIndent()
 
     @Test
-    fun onlineEntryUsesValidatedDownloadAndCannotBecomeBuiltin() {
+    fun onlineEntryUsesValidatedDownload() {
         val game = Catalog.parse(directory(entry), online = true).single()
-        assertFalse(game.builtin)
         assertEquals(10000, game.download?.versionCode)
         assertEquals(2, game.download?.minLauncherVersionCode)
     }
@@ -65,7 +62,6 @@ class CatalogTest {
               "id": "snowcraft",
               "title": "SnowCraft",
               "versionCode": 10000,
-              "builtin": true,
               "download": {
                 "url": "https://github.com/example/games/releases/download/v1/example.csgame",
                 "bytes": 100,
@@ -95,6 +91,31 @@ class CatalogTest {
         assertThrows(IllegalArgumentException::class.java) {
             Catalog.parse(directory(withMirror), online = true)
         }
+    }
+
+    @Test
+    fun unlistedLocalImportStaysInMyGamesButNotInLibrary() {
+        val listed = Catalog.parse(directory(entry)).single().copy(platform = "PC")
+        val localOnly = listed.copy(
+            id = "local-only-test-game",
+            title = "本地导入",
+            platform = "Local",
+            download = null,
+            catalogListed = false,
+        )
+        val merged = listOf(listed, localOnly)
+        // 统一列表仍供“我的游戏”按已安装状态使用。
+        assertEquals(setOf("snowcraft", "local-only-test-game"), merged.map { it.id }.toSet())
+        // 游戏库只看得到目录成员，平台筛选的来源也不应带上未知本地包。
+        assertEquals(listOf("snowcraft"), Catalog.libraryGames(merged).map { it.id })
+        assertEquals(listOf("PC"), Catalog.libraryGames(merged).map { it.platform }.distinct())
+    }
+
+    @Test
+    fun installedGameThatIsAlsoListedStillAppearsInLibrary() {
+        val installedListed = Catalog.parse(directory(entry)).single()
+        assertEquals(true, installedListed.catalogListed)
+        assertEquals(listOf("snowcraft"), Catalog.libraryGames(listOf(installedListed)).map { it.id })
     }
 
     private fun directory(entries: String) = """{"schema":1,"games":[$entries]}"""

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "gameId": "beijing-fushengji",
+  "version": "1.0.0",
+  "versionCode": 10000,
+  "title": {
+    "zh-CN": "北京浮生记"
+  },
+  "runtime": {
+    "id": "web-js",
+    "entry": "game/index.html"
+  },
+  "display": {
+    "orientation": "portrait",
+    "aspectRatio": "any"
+  },
+  "cover": "cover.png",
+  "hasSave": false,
+  "author": "郭祥昊",
+  "platform": "PC",
+  "year": 2001,
+  "subtitle": "小二黑进北京 · 40天",
+  "description": "又名《小二黑进北京》的早期文字生存游戏：倒卖货物、还债谋生，在北京度过四十天。郭祥昊原作，童年存档移植。",
+  "intro": "《北京浮生记》又名《小二黑进北京》，是郭祥昊创作的一款早期文字生存游戏。你带着两千元来到北京，欠村长五千五百元，在四十天里奔走于各个地铁站之间，靠买卖货物还债、谋生；价格波动、街头意外与黑色幽默，都在简单的文字和数字里展开。",
+  "highlights": [
+    "原版四十天、八种货物与全部随机事件",
+    "原版玩法、数值、文案与原声映射",
+    "七段数码状态、固定八行交易台、地铁/地面双地图"
+  ],
+  "controls": "顶部一行显示状态；黑市与出租屋同时常驻。先点商品行选中，再点中间箭头输入数量。下方十站地图点其他站过一天，右下角菜单进入设置、说明与资料馆。",
+  "changelog": [
+    {
+      "versionCode": 10000,
+      "version": "1.0.0",
+      "changes": {
+        "zh": [
+          "首个正式版本：原版四十天、八种货物完整玩法；经典灰交易台、双地图与原声资料馆。"
+        ],
+        "en": [
+          "First stable release: the original 40-day, eight-goods trading game, with classic gray trading desks, two maps, and the original audio archive."
+        ]
+      }
+    }
+  ]
+}

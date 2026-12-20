@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""将 Demo 打入调试资源目录，其他游戏包输出到工作区的 local 目录。"""
+"""将指定游戏源码打包为独立 .csgame，输出到工作区的 local 目录，不写入应用资源。"""
 import sys
 import zipfile
 from pathlib import Path
@@ -7,12 +7,14 @@ from pathlib import Path
 
 def main() -> None:
     root = Path(__file__).resolve().parents[1]
-    game_id = sys.argv[1] if len(sys.argv) > 1 else "demo"
+    if len(sys.argv) != 2:
+        sys.exit("usage: pack-game.py <game-id>")
+    game_id = sys.argv[1]
     src = root / "games-src" / game_id
     if not src.is_dir():
         sys.exit(f"missing source dir: {src}")
 
-    output_dir = root / "app" / "src" / "debug" / "assets" if game_id == "demo" else root.parent / "local"
+    output_dir = root.parent / "local"
     out = output_dir / f"{game_id}.csgame"
     out.parent.mkdir(parents=True, exist_ok=True)
 

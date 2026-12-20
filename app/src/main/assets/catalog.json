@@ -88,76 +88,42 @@
       ]
     },
     {
-      "id": "demo",
-      "title": "示例游戏",
-      "subtitle": "自研测试包",
-      "platform": "Demo",
-      "year": 2026,
-      "version": "1.0.3",
-      "versionCode": 10003,
-      "description": "童年存档自带的自研测试游戏，用来验证安装、启动、暂停菜单与离线运行。",
-      "author": "童年的你",
-      "intro": "示例游戏是童年存档自带的小型测试游戏，用来陪伴启动器的每一次更新。屏幕上的圆点会不停移动，点中它就能得一分，每得一分它就再快一点。它没有存档，按返回键可以唤出启动器的暂停菜单。",
+      "id": "beijing-fushengji",
+      "title": "北京浮生记",
+      "subtitle": "小二黑进北京 · 40天",
+      "platform": "PC",
+      "year": 2001,
+      "version": "1.0.0",
+      "versionCode": 10000,
+      "description": "又名《小二黑进北京》的早期文字生存游戏：倒卖货物、还债谋生，在北京度过四十天。郭祥昊原作，童年存档移植。",
+      "author": "郭祥昊",
+      "controls": "顶部一行显示状态；黑市与出租屋同时常驻。先点商品行选中，再点中间箭头输入数量。下方十站地图点其他站过一天，右下角菜单进入设置、说明与资料馆。",
+      "hasSave": false,
+      "intro": "《北京浮生记》又名《小二黑进北京》，是郭祥昊创作的一款早期文字生存游戏。你带着两千元来到北京，欠村长五千五百元，在四十天里奔走于各个地铁站之间，靠买卖货物还债、谋生；价格波动、街头意外与黑色幽默，都在简单的文字和数字里展开。",
       "highlights": [
-        "点中移动的圆点得分，越快越难",
-        "自研测试包，不含任何原版素材",
-        "可验证安装、启动、暂停与退出"
+        "原版四十天、八种货物与全部随机事件",
+        "原版玩法、数值、文案与原声映射",
+        "七段数码状态、固定八行交易台、地铁/地面双地图"
       ],
       "locales": {
-        "en": {
-          "subtitle": "In-house test package",
-          "description": "A small test game built into Childhood Save for checking installation, launching, the pause menu and offline play.",
-          "intro": "The demo game is a tiny test game bundled with Childhood Save, here to accompany every launcher update. Dots keep moving across the screen: tap one to score a point, and each point makes the next dot a little faster. It has no saves; press Back to bring up the launcher's pause menu.",
-          "highlights": [
-            "Tap the moving dots to score; they get faster as you go",
-            "In-house test package with no original game assets",
-            "Try installation, launch, pause and exit"
-          ],
-          "title": "Demo Game"
-        },
         "zh-CN": {
-          "title": "示例游戏"
+          "title": "北京浮生记"
         }
       },
       "changelog": [
         {
-          "versionCode": 10003,
-          "version": "1.0.3",
+          "versionCode": 10000,
+          "version": "1.0.0",
           "changes": {
             "zh": [
-              "新增版本更新日志。"
+              "首个正式版本：原版四十天、八种货物完整玩法；经典灰交易台、双地图与原声资料馆。"
             ],
             "en": [
-              "Added release notes."
-            ]
-          }
-        },
-        {
-          "versionCode": 10002,
-          "version": "1.0.2",
-          "changes": {
-            "zh": [
-              "新增英文资料，支持英文界面显示。"
-            ],
-            "en": [
-              "Added English metadata for the English launcher."
-            ]
-          }
-        },
-        {
-          "versionCode": 10001,
-          "version": "1.0.1",
-          "changes": {
-            "zh": [
-              "自研示例游戏的初版。"
-            ],
-            "en": [
-              "Initial in-house demo game."
+              "First stable release: the original 40-day, eight-goods trading game, with classic gray trading desks, two maps, and the original audio archive."
             ]
           }
         }
-      ],
-      "builtin": true
+      ]
     }
   ]
 }

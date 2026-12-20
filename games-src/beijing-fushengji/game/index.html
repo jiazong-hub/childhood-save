@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light">
+  <title>北京浮生记</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app classic-app" hidden>
+    <header class="hud" aria-label="状态">
+      <div class="stat"><span class="label">现金</span><span id="stat-cash" class="lcd green" role="img" aria-label="现金"></span></div>
+      <div class="stat"><span class="label">存款</span><span id="stat-bank" class="lcd green" role="img" aria-label="存款"></span></div>
+      <div class="stat"><span class="label">欠债</span><span id="stat-debt" class="lcd red" role="img" aria-label="欠债"></span></div>
+      <div class="stat"><span class="label">健康</span><span id="stat-health" class="lcd green small" role="img" aria-label="健康"></span></div>
+      <div class="stat"><span class="label">名声</span><span id="stat-fame" class="lcd green small" role="img" aria-label="名声"></span></div>
+    </header>
+
+    <main class="trade" aria-label="市场与仓库">
+      <section class="ledger" aria-label="黑市">
+        <div class="ledger-title">黑　市</div>
+        <div class="list-frame">
+          <div class="list-head market-cols" aria-hidden="true"><span>商品</span><span>黑市价格</span></div>
+          <div id="market-list" class="rows" role="listbox" aria-label="黑市商品"></div>
+        </div>
+      </section>
+
+      <div class="deal-actions" aria-label="买卖操作">
+        <button id="buy-btn" class="trade-step" type="button" aria-label="买进黑市里选中的商品" disabled>
+          <span class="trade-verb">买　进</span><span class="arrow-btn" aria-hidden="true">==&gt;</span>
+        </button>
+        <button id="sell-btn" class="trade-step" type="button" aria-label="卖出出租屋里选中的商品" disabled>
+          <span class="trade-verb">卖　出</span><span class="arrow-btn" aria-hidden="true">&lt;==</span>
+        </button>
+      </div>
+
+      <section class="ledger" aria-label="您的出租屋">
+        <div class="ledger-title">您的出租屋<span id="room-ratio" class="capacity">0/100</span></div>
+        <div class="list-frame">
+          <div class="list-head room-cols" aria-hidden="true"><span>商品</span><span>买进价格</span><span>数量</span></div>
+          <div id="room-list" class="rows" role="listbox" aria-label="出租屋库存"></div>
+        </div>
+      </section>
+    </main>
+
+    <section class="map-box" aria-labelledby="map-title">
+      <div class="map-title" id="map-title">北京市地铁示意图</div>
+      <div class="map-grid" role="group" aria-label="十个地点">
+        <button id="city-toggle" class="flat-control mode map-toggle" type="button">我要逛京城</button>
+        <button class="station loc-3" type="button" data-location="3">西直门</button>
+        <button class="station loc-7" type="button" data-location="7">积水潭</button>
+        <button class="station loc-5" type="button" data-location="5">东直门</button>
+        <button class="station loc-10" type="button" data-location="10">苹果园</button>
+        <button class="station loc-9" type="button" data-location="9">公主坟</button>
+        <button class="station loc-6" type="button" data-location="6">复兴门</button>
+        <span class="rail-line" aria-hidden="true"></span>
+        <button class="station loc-1" type="button" data-location="1">建国门</button>
+        <button id="boss-btn" class="flat-control boss boss-key" type="button">老板来了</button>
+        <button class="station loc-8" type="button" data-location="8">长椿街</button>
+        <button class="station loc-4" type="button" data-location="4">崇文门</button>
+        <button class="station loc-2" type="button" data-location="2">北京站</button>
+      </div>
+    </section>
+
+    <nav class="services" aria-label="重要场所">
+      <button class="service two-char" type="button" data-service="bank" aria-label="银行">
+        <span class="service-icon" aria-hidden="true"><img class="icon-normal" src="assets/images/hand4.png" width="32" height="32" alt=""><img class="icon-active" src="assets/images/hand5.png" width="32" height="32" alt=""></span><span>银行</span>
+      </button>
+      <button class="service two-char" type="button" data-service="hospital" aria-label="医院">
+        <span class="service-icon" aria-hidden="true"><img class="icon-normal" src="assets/images/hand2.png" width="32" height="32" alt=""><img class="icon-active" src="assets/images/hand3.png" width="32" height="32" alt=""></span><span>医院</span>
+      </button>
+      <button class="service two-char" type="button" data-service="postoffice" aria-label="邮局">
+        <span class="service-icon" aria-hidden="true"><img class="icon-normal" src="assets/images/hand6.png" width="32" height="32" alt=""><img class="icon-active" src="assets/images/hand7.png" width="32" height="32" alt=""></span><span>邮局</span>
+      </button>
+      <button class="service" type="button" data-service="agency" aria-label="租房中介">
+        <span class="service-icon" aria-hidden="true"><img class="icon-normal" src="assets/images/house1.png" width="32" height="32" alt=""><img class="icon-active" src="assets/images/hand1.png" width="32" height="32" alt=""></span><span>租房中介</span>
+      </button>
+      <button class="service two-char" type="button" data-service="wangba" aria-label="网吧">
+        <span class="service-icon" aria-hidden="true"><img class="icon-normal" src="assets/images/hand8.png" width="32" height="32" alt=""><img class="icon-active" src="assets/images/hand9.png" width="32" height="32" alt=""></span><span>网吧</span>
+      </button>
+    </nav>
+
+    <footer class="footer">
+      <span id="day-count" class="day-count">0/40天</span>
+      <button id="ticker-toggle" class="ticker" type="button" aria-label="暂停或继续滚动简讯" aria-pressed="false">
+        <span class="news-headline"><span id="ticker-headline" class="news-text"></span></span>
+        <span id="ticker-time" class="news-time"></span>
+      </button>
+      <button id="menu-btn" class="menu-btn" type="button" aria-label="菜单与设置">≡</button>
+      <div id="ticks" class="ticks" role="progressbar" aria-label="已过天数" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0"></div>
+    </footer>
+  </div>
+
+  <section id="splash" class="splash" aria-labelledby="splash-title">
+    <div class="splash-window">
+      <div class="splash-titlebar"><span id="splash-title">北京浮生记</span><span class="splash-ver">v1.2.2</span></div>
+      <div class="splash-inner">
+        <img class="splash-logo" src="assets/images/logo.png" width="173" height="66" alt="北京浮生记 浮生若梦 人生如戏">
+        <p class="splash-caption">“北京浮生记”的故事</p>
+        <div class="splash-story">
+          <p>您扮演一位从外地到北京谋生的青年。一开始，您只有2000元钱，并且还欠村长（一个流氓头子）5500元 债务。这些债务每天的利息高达10%.如果不及时还清，村长会叫在北京的老乡们来扁您，您可能牺牲在北京街头。</p>
+          <p>您决定在北京各地铁口黑市倒卖各种物品来发财致富，不仅还掉债务，而且要荣登北京富人排行榜.</p>
+          <p>您将体念在北京卖盗版VCD和走私汽车的刺激以及我们这个时代才有的搞笑事件。</p>
+          <p>您只能在北京呆40天，每次奔走一个黑市算一天。一开始，您租的房子只能放100个东西。 您会在北京遭遇到各种事件，您需要与流氓、小偷、凶手、贪官、骗子等斗智斗勇，还需要在北京恶劣的自然环境下设法生存下来。</p>
+        </div>
+        <p id="splash-status" class="splash-status" aria-live="polite"></p>
+        <button id="enter-game" class="win-btn splash-enter" type="button" disabled>开始游戏 &gt;&gt;</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="modal-layer" class="modal-layer" hidden>
+    <div id="modal-dialog" class="dialog" role="dialog" aria-modal="true" tabindex="-1"></div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">需要启用 JavaScript 才能运行《北京浮生记》。</div></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

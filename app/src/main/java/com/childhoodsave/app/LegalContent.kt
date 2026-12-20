@@ -22,11 +22,12 @@ object LegalContent {
     val ABOUT_INTENT: String
         get() = t(
             "那些曾陪你度过许多个下午的经典游戏，值得在今天的屏幕上重新运行。" +
-                "童年存档不预装、不捆绑游戏；你选好想留下的那一款，剩下的交给它——安静地安装、启动、收好。" +
-                "不设账号，不插入广告，不改动游戏原本的规则与模样。",
+                "我们想留住的，不只是游戏本身，还有当年坐在屏幕前的那份专注、好奇与简单的快乐。" +
+                "时光一直向前走，愿这些熟悉的画面和声音，仍能在某个闲暇的下午，把小时候还给你。",
             "Those classic games that once filled so many afternoons deserve to run again on today's screens. " +
-                "Childhood Save does not preinstall or bundle games: choose the one you want to keep, and leave the rest to it — " +
-                "install quietly, launch, and keep it safe. No account, no ads, and no changes to how a game originally looks or plays."
+                "What we hope to keep is more than the games themselves: it is the focus, the curiosity and the simple joy of " +
+                "sitting in front of the screen all those years ago. Time keeps moving on — may these familiar sights and sounds " +
+                "still bring your childhood back to you on some quiet afternoon."
         )
 
     val PRIVACY_INTRO: String
@@ -141,14 +142,14 @@ object LegalContent {
             InfoSection(
                 t("一、本应用的版权与许可", "1. Copyright and licence for this app"),
                 t(
-                    "除第三方组件及另有说明的内容外，童年存档的界面设计、程序代码、文字、图标与自研示例游戏由开发者" +
+                    "除第三方组件及另有说明的内容外，童年存档的界面设计、程序代码、文字与图标由开发者" +
                         "「童年的你」创作，Copyright © 2026 童年的你。\n" +
-                        "本应用源代码及由开发者自行创作的示例游戏、数据包规范文档，以 GNU General Public License version 3" +
+                        "本应用源代码及数据包规范文档，以 GNU General Public License version 3" +
                         "（GPL-3.0）许可证发布；许可证全文见随应用附带的《GNU General Public License v3.0》文本与项目仓库中的 LICENSE 文件。" +
                         "在遵守该许可证的前提下，你可以使用、修改和分发。",
-                    "Except for third-party components and content noted otherwise, the interface design, program code, text, icons and " +
-                        "self-made sample games of Childhood Save were created by the developer 童年的你, Copyright © 2026 童年的你.\n" +
-                        "The source code of this app, the developer-made sample games and the data-package specification documents are " +
+                    "Except for third-party components and content noted otherwise, the interface design, program code, text and icons " +
+                        "of Childhood Save were created by the developer 童年的你, Copyright © 2026 童年的你.\n" +
+                        "The source code of this app and the data-package specification documents are " +
                         "released under the GNU General Public License version 3 (GPL-3.0); the full licence text is provided with the app " +
                         "and in the LICENSE file of the project repository. You may use, modify and distribute them subject to that licence."
                 )

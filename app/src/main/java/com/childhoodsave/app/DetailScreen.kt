@@ -106,7 +106,7 @@ internal fun MainActivity.showDetail(game: GameInfo) {
 
     val actions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
     actions.addView(
-        actionButton(gameActionLabel(installed, game.download != null, game.builtin)) {
+        actionButton(gameActionLabel(installed, game.download != null)) {
             if (installer.isInstalled(game.id)) launchGame(game.id) else install(game)
         },
         LinearLayout.LayoutParams(0, WRAP, 1f)

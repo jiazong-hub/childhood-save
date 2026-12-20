@@ -1,19 +1,22 @@
 # 文档索引
 
-最后更新：2026-12-19
-当前正式版：**0.1.18 / versionCode 19**
+最后更新：2026-12-20
+线上当前正式版：**0.1.18 / versionCode 19**
 
-本页负责说明“哪份文档现在有效、哪份只是历史证据”。如果旧文档中的状态与本页或下面四份当前文档冲突，以当前文档为准。
+待发布本地正式构建：**启动器0.1.19 / code20、北京浮生记1.0.0 / code10000**，见 [RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md)（尚未上传）。
+
+本页负责说明“哪份文档现在有效、哪份只是历史证据”。如果旧文档中的状态与本页或下面的当前文档冲突，以当前文档为准。
 
 ## 开始工作先读
 
 | 顺序 | 文档 | 用途 |
 |---:|---|---|
-| 1 | [WORKING_RULES.md](WORKING_RULES.md) | **强制规则**：方案确认、远端授权、批次与版本、验证、凭据、文档纪律 |
-| 2 | [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) | 当前基线、已完成、已知限制、下一步 |
-| 3 | [HANDOFF_DEEPSEEK.md](HANDOFF_DEEPSEEK.md) | 代码地图、交接路径与本机信息 |
-| 4 | [RELEASE.md](RELEASE.md) | 正式发布手册、检查清单、双平台步骤 |
-| 5 | [RETROSPECTIVE-0.1.18.md](RETROSPECTIVE-0.1.18.md) | 0.1.15→0.1.18 开发过程、有效经验和教训 |
+| 1 | [WORKING_RULES.md](WORKING_RULES.md) | **强制规则**：方案确认、远端发布边界、批次与版本、全项目玩家可见文案、验证、凭据、文档纪律 |
+| 2 | [PLAYER_FACING_COPY.md](PLAYER_FACING_COPY.md) | **全项目文案规范**：所有游戏与启动器只做客观原作署名与移植说明，授权／发布风险仅留内部文档 |
+| 3 | [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) | 当前基线、已完成、已知限制、下一步 |
+| 4 | [HANDOFF_DEEPSEEK.md](HANDOFF_DEEPSEEK.md) | 代码地图、交接路径与本机信息 |
+| 5 | [RELEASE.md](RELEASE.md) | 正式发布手册、检查清单、双平台步骤 |
+| 6 | [RETROSPECTIVE-0.1.18.md](RETROSPECTIVE-0.1.18.md) | 0.1.15→0.1.18 开发过程、有效经验和教训 |
 
 产品总览与本地构建入口在 [README.md](../README.md)。
 
@@ -25,6 +28,9 @@
 | [INSTALL.md](INSTALL.md) | 启动器 APK 与 `.csgame` 的安装/升级说明 | 当前 |
 | [CSGAME-v1.md](CSGAME-v1.md) | `.csgame` 数据包规范 | 当前技术规范 |
 | [RUNTIME-STRATEGY.md](RUNTIME-STRATEGY.md) | 环境依赖策略：内置 / 随游戏数据包 / 独立环境包 | 已确认方向（尚未实施） |
+| [BEIJING-FUSHENGJI-PORT.md](BEIJING-FUSHENGJI-PORT.md) | 第二款游戏：北京浮生记的 `web-js` 竖屏重写、固定八行/居中/行高与留白微调、用户原版PC截图封面、精简开屏/资料馆文案、可放大资料馆、启动器库归属修复、素材/授权、验证与限制 | **当前本地候选（未发布，12-20 展示修订待验收）** |
+| [RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md) | 启动器0.1.19与北京浮生记1.0.0发布说明、功能清单、最终附件字节数与SHA-256 | **本地正式构建，待发布** |
+| [VERIFICATION-0.1.19-LOCAL.md](VERIFICATION-0.1.19-LOCAL.md) | 0.1.19/1.0.0最终本地构建：签名、Lint、JVM、规则、资料馆、完整40天、Android正式升级验证及未验证项 | **本地验收，远端未发布** |
 | [ASSET_POLICY.md](ASSET_POLICY.md) | 素材、版权与公开范围 | 当前规则 |
 | [THIRD_PARTY.md](../THIRD_PARTY.md) | Ruffle 与其它第三方组件 | 当前 |
 | [LICENSE](../LICENSE) | GNU GPL v3.0 | 当前 |
@@ -68,7 +74,7 @@
 - 没有单独的 `CHANGELOG.md`：用户可见日志由 `app/src/main/assets/launcher-changelog.json`（内嵌快照）与 `launcher.json`（线上）维护，版本时刻写入 `RELEASE-NOTES-X.Y.Z.md`。
 - 没有推送 `.github/workflows`，无远端 CI。
 - TalkBack 实播、真机手势 `CANCEL` 路径和第三方应用实际接收分享仍未验证；详见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。
-- M4/下一款游戏、J2ME 等新方向尚未开始；在没有用户确认前不预先扩范围。
+- 北京浮生记已完成本地候选（见上表），未发布、授权待确认；J2ME 等其他方向未开始，不在没有用户确认前扩范围。
 
 ## 文档维护规则
 

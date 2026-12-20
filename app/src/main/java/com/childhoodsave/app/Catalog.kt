@@ -11,7 +11,6 @@ data class GameInfo(
     val year: Int,
     val version: String,
     val versionCode: Int,
-    val builtin: Boolean,
     val description: String,
     val sizeLabel: String,
     val author: String = "",
@@ -25,7 +24,12 @@ data class GameInfo(
     /** 详情页的短看点；最多展示 6 条。 */
     val highlights: List<String> = emptyList(),
     /** 该数据包自己的版本历史（来自包内 manifest；目录中的副本仅供下载前展示）。 */
-    val changelog: List<ChangelogEntry> = emptyList()
+    val changelog: List<ChangelogEntry> = emptyList(),
+    /**
+     * 是否属于正式目录（内置或缓存/刷新的在线目录）。
+     * 本机手动导入但尚未上架的包也会进入统一列表供“我的游戏”使用，但不得出现在游戏库。
+     */
+    val catalogListed: Boolean = true
 )
 
 object Catalog {
@@ -59,7 +63,6 @@ object Catalog {
                 year = item.optInt("year"),
                 version = item.optString("version", "1.0.0"),
                 versionCode = versionCode,
-                builtin = !online && item.optBoolean("builtin"),
                 description = localizedString(item, "description", language),
                 sizeLabel = download?.let { formatSize(it.bytes) }.orEmpty(),
                 author = item.optString("author"),
@@ -87,10 +90,9 @@ object Catalog {
         language: AppLanguage = LanguageManager.current
     ): List<GameInfo> {
         val text = ctx.assets.open("catalog.json").bufferedReader().use { it.readText() }
-        val games = parse(text, language = language).filter { !it.builtin || BuildConfig.DEBUG }
-            .associateByTo(linkedMapOf()) { it.id }
+        val games = parse(text, language = language).associateByTo(linkedMapOf()) { it.id }
         for (game in OnlineCatalog.cached(ctx, language)) {
-            if (games[game.id]?.builtin != true) games[game.id] = game
+            games[game.id] = game
         }
 
         for (id in installer.installedIds().sorted()) {
@@ -104,7 +106,7 @@ object Catalog {
                 year = manifest.optInt("year", 0),
                 version = manifest.optString("version", "1.0.0"),
                 versionCode = manifest.optInt("versionCode", 0),
-                builtin = listing?.builtin == true,
+                catalogListed = listing != null,
                 description = localizedString(manifest, "description", language),
                 sizeLabel = "",
                 author = manifest.optString("author", ""),
@@ -124,6 +126,9 @@ object Catalog {
         }
         return games.values.toList()
     }
+
+    /** 游戏库只展示目录成员；本机额外安装的未知包由“我的游戏”独立承担。 */
+    fun libraryGames(games: List<GameInfo>): List<GameInfo> = games.filter { it.catalogListed }
 
     private fun languageKey(language: AppLanguage): String =
         if (language == AppLanguage.EN) "en" else "zh"

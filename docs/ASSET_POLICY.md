@@ -1,7 +1,7 @@
 # 素材与再分发边界
 
-更新：2026-12-12
-用途：避免把原版游戏素材/第三方组件误公开分发。
+更新：2026-12-20
+用途：避免把原版游戏素材/第三方组件误公开分发。**本文件及同类授权／再分发记录仅留在本地开发侧，供项目内部把关；不得把这些状态措辞复制到玩家可见的启动器、游戏简介、关于或数据包文案。面向玩家的署名与文字遵守 [PLAYER_FACING_COPY.md](PLAYER_FACING_COPY.md)。**
 
 ## 1. 本地原版素材（不应直接公开）
 
@@ -14,10 +14,16 @@
 | Bounce Tales JAR | `local/bounce-tales.jar` | 原版 J2ME 游戏 |
 | J2ME-Loader APK | `local/j2me-loader.apk` | 第三方 Apache-2.0 应用 |
 
+### 北京浮生记本地候选（未获公开发布确认）
+
+- 参考源码/素材快照：工作区 `.toolchain/refs/beijing-fushengji`（作者 chrisguo 的 v1.2.2 PC 源码，含 `license.txt` GPLv2 文本、`res/`、`sound/`、帮助等），不在公开仓库中。
+- 生成的 staging、候选包及图片/音频副本只放工作区 `local/beijing-fushengji-*`（已忽略），**不得提交、上传或发布**，直到原游戏代码衍生与图片/音频/文字/改格式的再分发授权确认。
+- 原版 16 个被逻辑引用的 WAV 逐字节进入候选；其余原版未引用 WAV 与旧稿只进候选内只读资料馆，不接入游戏事件。旧玩家 `score.txt` 与损坏榜不随包分发。
+
 ## 2. APK 构建输入
 
 - 旧版重制包已从 Android 资源目录移至工作区 `local/snowcraft-remaster-previous-embedded.csgame`，仅供本地留档。
-- 自研 Demo 位于 `app/src/debug/assets/`。正式版的游戏库只展示目录资料和用户导入的包。
+- 自研 Demo 已作为早期开发产物移除（源码、调试数据包、内置目录条目及安装分支均不再存在）。构建不内嵌任何游戏数据包，游戏只来自目录下载或用户本地导入。
 - 正式构建会拒绝非调试资源目录内的 `.csgame` 和 `.swf`。验证 APK 时还应查看 ZIP 条目。
 - 开源前仍需审查仓库内历史截图、引用图与其他游戏资源的分发权。APK 通过素材检查只覆盖 APK 构建输入。
 

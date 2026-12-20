@@ -56,11 +56,6 @@ class GameInstaller(private val ctx: Context) {
 
     fun gameDir(id: String): File = File(gamesDir, id)
 
-    fun installBuiltin(game: GameInfo): InstallResult {
-        stagingDir.mkdirs()
-        return ctx.assets.open("${game.id}.csgame").use { installStream(it, game.id) }
-    }
-
     /**
      * 从系统文件选择器的 URI 导入。读取阶段有进度、可取消，并限制包体积；
      * 读取完成后进入 VERIFY / INSTALL，语义与在线下载一致。

@@ -56,10 +56,12 @@ internal fun MainActivity.libraryView(): View {
 
     val results = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     add(col, results)
+    // 本地导入的未上架包只属于“我的游戏”，不能因为已安装就混进目录游戏库。
+    val libraryCatalog = Catalog.libraryGames(catalog)
     fun renderResults() {
         results.removeAllViews()
         val query = libraryQuery.trim()
-        val matches = catalog.filter { game ->
+        val matches = libraryCatalog.filter { game ->
             (libraryPlatform.isEmpty() || game.platform == libraryPlatform) &&
                 listOf(game.title, game.subtitle, game.author).any { it.contains(query, ignoreCase = true) }
         }
@@ -70,7 +72,7 @@ internal fun MainActivity.libraryView(): View {
         }
     }
 
-    val platforms = listOf("") + catalog.map { it.platform }.filter { it.isNotBlank() }.distinct()
+    val platforms = listOf("") + libraryCatalog.map { it.platform }.filter { it.isNotBlank() }.distinct()
     if (libraryPlatform !in platforms) libraryPlatform = ""
     fun renderFilters() {
         filters.removeAllViews()
@@ -112,7 +114,7 @@ internal fun MainActivity.libraryView(): View {
 
 internal fun MainActivity.gameRow(game: GameInfo): View {
     val installed = installer.isInstalled(game.id)
-    val actionLabel = gameActionLabel(installed, game.download != null, game.builtin)
+    val actionLabel = gameActionLabel(installed, game.download != null)
     fun onAction() {
         if (installer.isInstalled(game.id)) launchGame(game.id) else install(game)
     }

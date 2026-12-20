@@ -99,7 +99,6 @@ internal object EnText {
         "安装失败" to "Installation failed",
         "安装失败：无法切换到游戏目录" to "Installation failed: cannot switch to the game directory",
         "安装失败：无法备份现有版本" to "Installation failed: cannot back up the existing version",
-        "安装示例" to "Install demo",
         "导入与离线游玩" to "Importing & offline play",
         "导入失败" to "Import failed",
         "导入数据包" to "Import data package",

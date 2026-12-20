@@ -1,10 +1,9 @@
 package com.childhoodsave.app
 
 /** 按实际点击动作返回按钮文案，避免「获取」掩盖下载与本地导入的区别。 */
-fun gameActionLabel(installed: Boolean, hasDownload: Boolean, builtin: Boolean = false): String = when {
+fun gameActionLabel(installed: Boolean, hasDownload: Boolean): String = when {
     installed -> tr("开始游戏")
     hasDownload -> tr("下载")
-    builtin -> tr("安装示例")
     else -> tr("本地导入")
 }
 

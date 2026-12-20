@@ -10,10 +10,9 @@ class VersionInfoTest {
     @Test
     fun actionLabelsFollowTheRealTapAction() {
         assertEquals("开始游戏", gameActionLabel(installed = true, hasDownload = true))
-        assertEquals("开始游戏", gameActionLabel(installed = true, hasDownload = false, builtin = true))
+        assertEquals("开始游戏", gameActionLabel(installed = true, hasDownload = false))
         assertEquals("下载", gameActionLabel(installed = false, hasDownload = true))
         assertEquals("本地导入", gameActionLabel(installed = false, hasDownload = false))
-        assertEquals("安装示例", gameActionLabel(installed = false, hasDownload = false, builtin = true))
     }
 
     @Test

@@ -40,4 +40,4 @@ APK 校验值见 [RELEASE-NOTES-0.1.18.md](RELEASE-NOTES-0.1.18.md)。
 
 - 普通用户只装正式 APK 即可，不需要构建。
 - 开发者构建命令与环境见 [README](../README.md)；正式签名与发布见 [RELEASE.md](RELEASE.md)。
-- Debug 包只用于本地调试，可能包含自研 Demo；不要分发给普通用户，也不要把调试签名与正式签名混装。
+- Debug 包只用于本地调试，不再包含自研 Demo 或任何游戏数据包；不要分发给普通用户，也不要把调试签名与正式签名混装。

@@ -2,7 +2,7 @@
 
 ## 童年存档本身
 
-- 童年存档的源代码、界面与自研示例游戏以 **GNU General Public License v3.0 (GPL-3.0)** 发布，版权 © 2026 童年的你。
+- 童年存档的源代码与界面以 **GNU General Public License v3.0 (GPL-3.0)** 发布，版权 © 2026 童年的你。
 - 完整许可文本：仓库根目录 `LICENSE`；应用内 `版权与开源许可` 页面也可查看。
 - 本许可不适用于游戏数据包中属于原作者的第三方游戏素材。
 
@@ -33,4 +33,10 @@
 
 - SnowCraft © Nicholson NY / iconnicholson。
 - 原版 SWF 不进入本仓库，也不随 APK 发布；仅由使用者在本地导入自己的数据包。
-- 仓库内只包含启动器代码、自研示例包和第三方运行时。
+- 仓库内只包含启动器代码和第三方运行时。
+
+## 北京浮生记原版内容（本地候选，未发布）
+
+- 参考来源：[chrisguo/beijing_fushengji](https://github.com/chrisguo/beijing_fushengji)，作者郭祥昊／Guoly；本地快照提交 `c57351d`。
+- 原仓库 `license.txt` 为 GNU GPL v2 文本，源码另有历史 `All rights reserved` 头与若干第三方界面辅助类的各自声明；原图、音、文字无逐项授权清单。
+- 本地候选只作技术验证，公开分发/上架前须确认许可兼容与全部素材权利。候选包内原样附带 `game/licenses/LICENSE-GPL-2.0.txt` 与 `PORT-NOTICE.md`；不得把该候选误称为原作者官方 Android 版。
