@@ -26,7 +26,7 @@ data class GameInfo(
     /** 该数据包自己的版本历史（来自包内 manifest；目录中的副本仅供下载前展示）。 */
     val changelog: List<ChangelogEntry> = emptyList(),
     /**
-     * 是否属于正式目录（内置或缓存/刷新的在线目录）。
+     * 是否属于已成功缓存的在线目录。
      * 本机手动导入但尚未上架的包也会进入统一列表供“我的游戏”使用，但不得出现在游戏库。
      */
     val catalogListed: Boolean = true
@@ -89,8 +89,9 @@ object Catalog {
         installer: GameInstaller,
         language: AppLanguage = LanguageManager.current
     ): List<GameInfo> {
-        val text = ctx.assets.open("catalog.json").bufferedReader().use { it.readText() }
-        val games = parse(text, language = language).associateByTo(linkedMapOf()) { it.id }
+        // 启动器不内置任何具体游戏资料。在线目录只来自上次成功刷新的本地缓存；
+        // 已安装游戏再由各自数据包内的 manifest 提供事实资料。
+        val games = linkedMapOf<String, GameInfo>()
         for (game in OnlineCatalog.cached(ctx, language)) {
             games[game.id] = game
         }

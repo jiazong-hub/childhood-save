@@ -7,11 +7,11 @@
       "subtitle": "打雪仗 · 3v3",
       "platform": "Flash",
       "year": 1999,
-      "version": "1.0.3",
-      "versionCode": 10003,
+      "version": "1.0.4",
+      "versionCode": 10004,
       "description": "Nicholson NY 1998/1999 年的经典雪球对战：3v3，拖拽蓄力、松手投掷。",
       "author": "Nicholson NY",
-      "controls": "按住红队角色可拖动并蓄力，松手投掷雪球；击倒本关所有绿队角色即可过关。",
+      "controls": "按住红队角色可拖动并蓄力，松手投掷雪球；击倒本关所有绿队角色即可过关。 屏幕右侧边缘留给游戏拖动；按返回键，或从屏幕左侧边缘向内滑动，打开暂停菜单。长按空白处不会弹出 Ruffle 菜单。",
       "hasSave": false,
       "intro": "SnowCraft（《打雪仗》）是 Nicholson NY 在 1998/1999 年创作的 Flash 雪球对战小游戏。舞台是一片手绘质感的雪地：红队与绿队各三名队员，隔着雪地互相投掷雪球。",
       "highlights": [
@@ -25,7 +25,7 @@
           "subtitle": "Snowball fight · 3v3",
           "description": "Nicholson NY's classic 1998/1999 snowball battle: 3v3. Hold to charge, release to throw.",
           "intro": "SnowCraft (Snowball Fight) is a Flash snowball-battle game created by Nicholson NY in 1998/1999. The stage is a hand-drawn snowy field where two teams of three — red and green — throw snowballs at each other across the snow.",
-          "controls": "Press and hold a red-team player to aim and charge; release to throw a snowball. Knock out all green-team players to clear the stage.",
+          "controls": "Press and hold a red-team player to aim and charge; release to throw a snowball. Knock out all green-team players to clear the stage. The right screen edge is reserved for game drags. Press Back or swipe in from the left edge to open the pause menu. Long-pressing a blank area no longer opens the Ruffle menu.",
           "highlights": [
             "Drag and release to start playing: hold a red-team player to charge, release to throw",
             "3v3 snowball battle: knock out all green-team players to clear the stage",
@@ -37,6 +37,18 @@
         }
       },
       "changelog": [
+        {
+          "versionCode": 10004,
+          "version": "1.0.4",
+          "changes": {
+            "zh": [
+              "操作说明补充屏幕手势、返回键暂停菜单与 Ruffle 长按菜单关闭提示。"
+            ],
+            "en": [
+              "Expanded the controls notes for the reserved right screen edge, Back or left-edge swipe for the pause menu, and disabled Ruffle long-press menus."
+            ]
+          }
+        },
         {
           "versionCode": 10003,
           "version": "1.0.3",
@@ -87,16 +99,16 @@
         }
       ],
       "download": {
-        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.18/snowcraft-1.0.3.csgame",
-        "bytes": 797004,
-        "sha256": "8129b8d7201b4cd2a6322af7ff173d85210bc6ea7b9b4b7e7c42d5520423b9bb",
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.20/snowcraft-1.0.4.csgame",
+        "bytes": 795711,
+        "sha256": "38185e437bd48b19109712185d5c4575d2cb8142863eb4c8c9c5d84cd262b509",
         "minLauncherVersionCode": 1,
         "mirrors": {
-          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/snowcraft-1.0.3.csgame"
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/snowcraft-1.0.4.csgame"
         }
       },
       "coverAsset": {
-        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.18/cover.png",
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.20/cover.png",
         "bytes": 411762,
         "sha256": "a18391e130958adc0f2ca65ec2bec38af44ecd954fff0c01524f2977561b2917",
         "mirrors": {
@@ -110,8 +122,8 @@
       "subtitle": "小二黑进北京 · 40天",
       "platform": "PC",
       "year": 2001,
-      "version": "1.0.0",
-      "versionCode": 10000,
+      "version": "1.0.1",
+      "versionCode": 10001,
       "description": "又名《小二黑进北京》的早期文字生存游戏：倒卖货物、还债谋生，在北京度过四十天。郭祥昊原作，童年存档移植。",
       "author": "郭祥昊",
       "controls": "顶部一行显示状态；黑市与出租屋同时常驻。先点商品行选中，再点中间箭头输入数量。下方十站地图点其他站过一天，右下角菜单进入设置、说明与资料馆。",
@@ -123,11 +135,35 @@
         "七段数码状态、固定八行交易台、地铁/地面双地图"
       ],
       "locales": {
+        "en": {
+          "title": "Beijing Fushengji",
+          "subtitle": "Xiao Erhei in Beijing · 40 Days",
+          "description": "An early text-based survival game also known as Xiao Erhei in Beijing: trade goods and repay your debts to make a living over forty days in Beijing. Original game by Guo Xianghao; Android port by Childhood Save.",
+          "intro": "Beijing Fushengji, also known as Xiao Erhei in Beijing, is an early text-based survival game created by Guo Xianghao. You arrive in Beijing with 2,000 yuan and owe the village chief 5,500 yuan. Over forty days, you travel between subway stations, buying and selling goods to make a living and repay what you owe. Shifting prices, mishaps in the streets and dark humor unfold through simple words and numbers.",
+          "controls": "The top row shows your status; the black market and your rented room are always visible. Select a goods row, then tap the arrows in the middle to enter a quantity. Tap another station on the ten-station map below to spend a day. Use the menu in the lower right for settings, help and the archive.",
+          "highlights": [
+            "The original 40 days, eight goods and all random events",
+            "Original gameplay, values, writing and audio",
+            "Seven-segment digital status display, fixed eight-row trading floor, subway and street maps"
+          ]
+        },
         "zh-CN": {
           "title": "北京浮生记"
         }
       },
       "changelog": [
+        {
+          "versionCode": 10001,
+          "version": "1.0.1",
+          "changes": {
+            "zh": [
+              "补齐英文标题、副标题、游戏介绍、看点与操作说明，英文界面下不再回退显示中文资料。"
+            ],
+            "en": [
+              "Added complete English title, subtitle, description, highlights and controls, so the English interface no longer falls back to Chinese metadata."
+            ]
+          }
+        },
         {
           "versionCode": 10000,
           "version": "1.0.0",
@@ -142,16 +178,16 @@
         }
       ],
       "download": {
-        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.19/beijing-fushengji-1.0.0.csgame",
-        "bytes": 5831008,
-        "sha256": "7ee6ba58ebee0eee341f76f1df356572902e00c82551a244b7c1be79073db203",
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.20/beijing-fushengji-1.0.1.csgame",
+        "bytes": 5831811,
+        "sha256": "126fcf6c027ea977c9c3e1d4d01f013d2221efbd2ca91544412f36e4e1b8f2df",
         "minLauncherVersionCode": 20,
         "mirrors": {
-          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/beijing-fushengji-1.0.0.csgame"
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/beijing-fushengji-1.0.1.csgame"
         }
       },
       "coverAsset": {
-        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.19/beijing-fushengji-cover.png",
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.20/beijing-fushengji-cover.png",
         "bytes": 88888,
         "sha256": "a3dc1ec5f8652425d60418821456f3f045b34404644256c3d1a3d92e5f16c67c",
         "mirrors": {

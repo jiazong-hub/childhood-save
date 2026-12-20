@@ -25,7 +25,7 @@ REF = WORKSPACE / ".toolchain" / "refs" / "beijing-fushengji"
 SRC = ROOT / "games-src" / "beijing-fushengji"
 LOCAL = WORKSPACE / "local"
 STAGE = LOCAL / "beijing-fushengji-stage"
-OUT = LOCAL / "beijing-fushengji-1.0.0.csgame"
+OUT = LOCAL / "beijing-fushengji-1.0.1.csgame"
 
 RUNTIME_AUDIO = {
     "airport.wav", "breath.wav", "buy.wav", "death.wav", "dog.wav", "el.wav",
@@ -183,10 +183,10 @@ def main() -> None:
         if not path.is_file():
             raise FileNotFoundError(f"missing original reference: {path}")
     manifest = json.loads((SRC / "manifest.json").read_text(encoding="utf-8"))
-    if manifest["gameId"] != "beijing-fushengji" or OUT.name != "beijing-fushengji-1.0.0.csgame":
+    if manifest["gameId"] != "beijing-fushengji" or OUT.name != "beijing-fushengji-1.0.1.csgame":
         raise RuntimeError("candidate identity mismatch")
-    if manifest.get("version") != "1.0.0" or manifest.get("versionCode") != 10000:
-        raise RuntimeError("release version mismatch: expected 1.0.0 / 10000")
+    if manifest.get("version") != "1.0.1" or manifest.get("versionCode") != 10001:
+        raise RuntimeError("release version mismatch: expected 1.0.1 / 10001")
 
     LOCAL.mkdir(parents=True, exist_ok=True)
     safe_reset_stage()

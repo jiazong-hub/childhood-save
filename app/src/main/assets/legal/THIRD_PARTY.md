@@ -1,36 +1,39 @@
 # 第三方组件与许可
 
+本页只列随应用分发的通用软件组件。具体游戏的介绍、原版署名、素材与版本历史由各游戏数据包提供。
+
 ## 童年存档本身
 
 - 童年存档的源代码与界面以 **GNU General Public License v3.0 (GPL-3.0)** 发布，版权 © 2026 童年的你。
-- 完整许可文本：仓库根目录 `LICENSE`；应用内 `版权与开源许可` 页面也可查看。
+- 完整许可文本见应用内的 GNU GPL v3.0 页及项目仓库根目录 `LICENSE`。
 - 本许可不适用于游戏数据包中属于原作者的第三方游戏素材。
-
 
 ## Ruffle（Flash 运行时）
 
 - 版本：`0.9.0-nightly.2026.12.12`（`@ruffle-rs/ruffle` selfhosted 包）
 - 许可：MIT 或 Apache-2.0（双许可）
-- 位置：`app/src/main/assets/ruffle/`
-  - `ruffle.js`
-  - `ruffle_web_bg.ASQHSTSI.wasm`（SIMD 版本）
-  - `LICENSE_MIT`、`LICENSE_APACHE`
-- 官网：https://ruffle.rs
+- 随包位置：`assets/ruffle/`
+- 用途：Flash（SWF）游戏的兼容运行时。并非所有游戏的运行都使用Ruffle。
 
-## AndroidX WebKit
+## AndroidX
 
-- 版本：`1.12.1`
-- 许可：Apache License 2.0
-- 用途：`WebViewAssetLoader`，把 APK 内资产和游戏目录映射到本地 https 源。
+随包运行时组件，均为 Apache License 2.0：
 
-## FFDec / JPEXS Free Flash Decompiler
+- AndroidX WebKit `1.12.1`：`WebViewAssetLoader`，把应用内资产与游戏目录映射到本地 HTTPS 源。
+- AndroidX Core `1.1.0`、Annotation `1.8.1`、Annotation Experimental `1.4.1`、Collection `1.0.0`。
+- AndroidX Lifecycle Runtime `2.0.0`、Lifecycle Common `2.0.0`、Arch Core Common `2.0.0`、VersionedParcelable `1.1.0`。
 
-- 版本：`26.6.0`（仅作为本地分析工具使用，不随 APK 分发）
-- 许可：GPLv3
-- 用途：提取/检查 SWF、导出帧、去除测试用 Protect 标签。
+以上是 WebKit 在运行时带入的传递依赖；它们与本项目源码的 GPL-3.0 许可分别适用。
 
-## SnowCraft 原版内容
+## Kotlin 与 JetBrains
 
-- SnowCraft © Nicholson NY / iconnicholson。
-- 原版 SWF 不进入本仓库，也不随 APK 发布；仅由使用者在本地导入自己的数据包。
-- 仓库内只包含启动器代码和第三方运行时。
+- Kotlin Standard Library `2.2.10`：Apache License 2.0。
+- JetBrains Annotations `13.0`：Apache License 2.0（作为 Kotlin 标准库的传递依赖随包）。
+
+## 许可证全文
+
+- Apache License 2.0：应用内“Apache License 2.0”页，以及 `assets/legal/APACHE-2.0.txt`。
+- Ruffle 的 MIT 许可：应用内“Ruffle MIT License”页，以及 `assets/legal/RUFFLE-MIT.txt`。
+- GNU GPL v3.0：应用内“GNU General Public License v3.0”页，以及 `assets/legal/GPL-3.0.txt`。
+
+具体游戏中的原作者名称、游戏素材与作品权利见各自数据包及详情页署名，不列入本软件组件清单。

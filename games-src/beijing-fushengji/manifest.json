@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "gameId": "beijing-fushengji",
-  "version": "1.0.0",
-  "versionCode": 10000,
+  "version": "1.0.1",
+  "versionCode": 10001,
   "title": {
     "zh-CN": "北京浮生记"
   },
@@ -30,6 +30,18 @@
   "controls": "顶部一行显示状态；黑市与出租屋同时常驻。先点商品行选中，再点中间箭头输入数量。下方十站地图点其他站过一天，右下角菜单进入设置、说明与资料馆。",
   "changelog": [
     {
+      "versionCode": 10001,
+      "version": "1.0.1",
+      "changes": {
+        "zh": [
+          "补齐英文标题、副标题、游戏介绍、看点与操作说明，英文界面下不再回退显示中文资料。"
+        ],
+        "en": [
+          "Added complete English title, subtitle, description, highlights and controls, so the English interface no longer falls back to Chinese metadata."
+        ]
+      }
+    },
+    {
       "versionCode": 10000,
       "version": "1.0.0",
       "changes": {
@@ -41,5 +53,19 @@
         ]
       }
     }
-  ]
+  ],
+  "locales": {
+    "en": {
+      "title": "Beijing Fushengji",
+      "subtitle": "Xiao Erhei in Beijing · 40 Days",
+      "description": "An early text-based survival game also known as Xiao Erhei in Beijing: trade goods and repay your debts to make a living over forty days in Beijing. Original game by Guo Xianghao; Android port by Childhood Save.",
+      "intro": "Beijing Fushengji, also known as Xiao Erhei in Beijing, is an early text-based survival game created by Guo Xianghao. You arrive in Beijing with 2,000 yuan and owe the village chief 5,500 yuan. Over forty days, you travel between subway stations, buying and selling goods to make a living and repay what you owe. Shifting prices, mishaps in the streets and dark humor unfold through simple words and numbers.",
+      "controls": "The top row shows your status; the black market and your rented room are always visible. Select a goods row, then tap the arrows in the middle to enter a quantity. Tap another station on the ten-station map below to spend a day. Use the menu in the lower right for settings, help and the archive.",
+      "highlights": [
+        "The original 40 days, eight goods and all random events",
+        "Original gameplay, values, writing and audio",
+        "Seven-segment digital status display, fixed eight-row trading floor, subway and street maps"
+      ]
+    }
+  }
 }

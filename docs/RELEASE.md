@@ -16,13 +16,14 @@
 ## 2. 发布前检查
 
 1. 批次范围已收口，用户已确认正式版本号（`versionName`）与 `versionCode`。
-2. 代码与文档冻结；按 [WORKING_RULES.md](WORKING_RULES.md) 的更新日志规范，只挑主要改进记录中英文更新日志，通常每版1–3条，不写逐项小修和内部细节。涉及新游戏或玩家资料变更，必须完成 [NEW_GAME_CHECKLIST.md](NEW_GAME_CHECKLIST.md)：真实manifest及根／内置目录的英文六类字段、逐条中英文更新日志、原版事实、限制与存档声明均齐全。
+2. 代码与文档冻结；按 [WORKING_RULES.md](WORKING_RULES.md) 的更新日志规范，只挑主要改进记录中英文更新日志，通常每版1–3条，不写逐项小修和内部细节。涉及新游戏或玩家资料变更，必须完成 [NEW_GAME_CHECKLIST.md](NEW_GAME_CHECKLIST.md)：真实manifest和根在线目录的英文六类字段、逐条中英文更新日志、原版事实、限制与存档声明均齐全。
 3. 更新 `app/src/main/assets/launcher-changelog.json` 的版本条；条目必须为新版在前、版本码与 `launcher.json` 一致。
 4. 更新根 `launcher.json`：`versionCode`、`versionName`、`releaseUrl`、下载 URL（`vX.Y.Z/childhood-save-X.Y.Z.apk`）。大小与 SHA-256 在构建后回填。
 5. 若本次资产挂在新 Release：根 `catalog.json` 中对应 `download.url` / `coverAsset.url` 改到新 Tag 的附件地址；`mirrors.gitee` 由 `tools/prepare-mirror.py` 保持文件名一致。
 6. 写发布说明 `docs/RELEASE-NOTES-X.Y.Z.md`，含更新内容、附件、最终字节数与 SHA-256。
 7. 同用户确认过的此轮改动只发布范围之内内容；不带入未确认改动。
 8. 第三方账目核对：实际release运行时依赖／内嵌运行时版本与根`THIRD_PARTY.md`、APK内`assets/legal/THIRD_PARTY.md`、`LegalContent.kt`及许可原文一致；有新增或升级必须在本次同步，无变化也要记录核对结果。原版内容与第三方软件分开，详情原文、公告与仓库说明的状态一致且无陈旧候选描述。
+9. 按[COMPONENT_BOUNDARIES.md](COMPONENT_BOUNDARIES.md)定最小发布单元：仅游戏内容／资料修正发新数据包并重生成在线目录，不升启动器；仅目录条目修正不改包；只有启动器通用代码、APK内资产、内置运行时或随包许可改变才发新APK。启动器不得重新内置具体游戏目录或专属说明。
 
 ## 3. 构建
 
@@ -121,7 +122,7 @@ Gitee 只有文件镜像，没有 Release 页面。镜像仓库：`https://gitee
 
 ## 8. 发布档案
 
-- 当前 0.1.19：[RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md)、[VERIFICATION-GITHUB-0.1.19.md](VERIFICATION-GITHUB-0.1.19.md)；上一正式0.1.18：[RELEASE-NOTES-0.1.18.md](RELEASE-NOTES-0.1.18.md)、[VERIFICATION-GITHUB-0.1.18.md](VERIFICATION-GITHUB-0.1.18.md)
+- 当前 0.1.20：[RELEASE-NOTES-0.1.20.md](RELEASE-NOTES-0.1.20.md)、[VERIFICATION-GITHUB-0.1.20.md](VERIFICATION-GITHUB-0.1.20.md)；上一正式0.1.19：[RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md)、[VERIFICATION-GITHUB-0.1.19.md](VERIFICATION-GITHUB-0.1.19.md)
 - 旧版档案：[RELEASE-NOTES-0.1.15.md](RELEASE-NOTES-0.1.15.md)、[VERIFICATION-GITHUB-0.1.15.md](VERIFICATION-GITHUB-0.1.15.md)
 - 第一轮完整过程与教训：[RELEASE-through-0.1.18.md](archive/RELEASE-through-0.1.18.md)（归档）；开发复盘见 [RETROSPECTIVE-0.1.18.md](RETROSPECTIVE-0.1.18.md)
 
@@ -130,8 +131,9 @@ Gitee 只有文件镜像，没有 Release 页面。镜像仓库：`https://gitee
 ```text
 [ ] 用户已明确授权本次正式发布，版本号/versionCode 已确认
 [ ] 本批次范围收口，未夹带未确认改动
+[ ] 已按组件边界选择最小发布单元；数据修正没有连带升启动器或写启动器日志
 [ ] 版本名、更新日志、launcher/catalog URL 已更新
-[ ] 新增游戏门禁：manifest／根目录／内置目录的中英文六类资料与更新日志齐全，真实英文页已验收
+[ ] 新增游戏门禁：真实manifest／根在线目录的中英文六类资料与更新日志齐全，真实英文页已验收；启动器仍无具体游戏资料
 [ ] 第三方软件清单、版本、许可与本次实际分发一致；原版内容与内部风险记录已更新
 [ ] clean + tests + debug + signed release + lint 全部通过
 [ ] aapt2 版本正确且非 debuggable；apksigner v2 证书正确

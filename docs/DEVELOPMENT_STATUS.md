@@ -1,9 +1,9 @@
 # 开发状态
 
 最后更新：2026-12-20
-当前正式版本：**0.1.19 / versionCode 20**
+当前正式版本：**0.1.20 / versionCode 21**
 
-> **0.1.19 / versionCode 20 与北京浮生记1.0.0 / versionCode 10000 已于2026-12-20通过GitHub与Gitee双平台正式发布。** 最终附件、哈希与验证见 [RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md) 与 [VERIFICATION-GITHUB-0.1.19.md](VERIFICATION-GITHUB-0.1.19.md)。下面各轮“本地候选/未发布”段落保留为收口过程记录。
+> **0.1.20 / versionCode 21、北京浮生记1.0.1 / code10001、SnowCraft1.0.4 / code10004 已于2026-12-20双平台发布。** 启动器不再内置游戏资料；详见[RELEASE-NOTES-0.1.20.md](RELEASE-NOTES-0.1.20.md)、[COMPONENT_BOUNDARIES.md](COMPONENT_BOUNDARIES.md)及[VERIFICATION-GITHUB-0.1.20.md](VERIFICATION-GITHUB-0.1.20.md)。下面各轮“本地候选/未发布”文字是历史收口过程。
 
 本页是当前状态的单一入口。规则见 [WORKING_RULES.md](WORKING_RULES.md)，发布步骤见 [RELEASE.md](RELEASE.md)，历史阶段记录不再放在本页。
 
@@ -11,16 +11,17 @@
 
 | 项目 | 状态 |
 |---|---|
-| 正式版本 | `0.1.19`，versionCode 20，2026-12-20 发布；新数据包北京浮生记1.0.0 / code10000 |
-| 正式 APK | `dist/childhood-save-0.1.19.apk`，8,868,484 字节 |
-| SHA-256 | `cc6492d3b940a9c1b5e3c7ceb8b4d379d6ac13c33d237ad81936b2acb9091e21` |
+| 正式版本 | `0.1.20`，versionCode 21，2026-12-20发布；数据包北京浮生记1.0.1 / code10001、SnowCraft1.0.4 / code10004 |
+| 正式 APK | `dist/childhood-save-0.1.20.apk`，8,867,099 字节 |
+| SHA-256 | `773e2380f0a7853eb894e2fecf4b9e9a817ecab883434eb1ef18a39fadadebc0` |
 | 签名 | 发行证书，v2；证书指纹 `673409a9…ed286` |
-| 发布位置 | GitHub Release `v0.1.19`（Latest）；Gitee 镜像 `master` 同步；旧v0.1.18/v0.1.15保留 |
-| 当前附件 | APK`childhood-save-0.1.19.apk`、`beijing-fushengji-1.0.0.csgame`、`beijing-fushengji-cover.png`；SnowCraft1.0.3/旧封面仍引用v0.1.18附件 |
-| 自动化检查 | 14类55项 JVM 单测通过；debug/release 构建通过；lint 0 errors / 10 warnings；规则38/38、端到端、完整40天通过 |
-| 发布验收 | 签名/哈希、两平台清单逐字节一致、匿名下载哈希、安装后真实检查更新结果见 `VERIFICATION-GITHUB-0.1.19.md` |
+| 发布位置 | GitHub Release `v0.1.20`（Latest）；Gitee镜像`master`同步；旧v0.1.19/v0.1.18/v0.1.15保留 |
+| 当前附件 | APK`childhood-save-0.1.20.apk`、`beijing-fushengji-1.0.1.csgame`、`snowcraft-1.0.4.csgame`、`cover.png`、`beijing-fushengji-cover.png` |
+| 组件边界 | 启动器零内置游戏资料；数据包为唯一事实源，在线目录生成物独立更新；见`COMPONENT_BOUNDARIES.md` |
+| 自动化检查 | 15类59项JVM通过（含真实双语与组件门禁）；debug/release构建通过；lint 0 errors/10 warnings；规则38/38、端到端、完整40天通过 |
+| 发布验收 | 签名/哈希、两平台清单逐字节一致、匿名下载哈希、真实中英文资料、空态与更新结果见`VERIFICATION-GITHUB-0.1.20.md` |
 
-当前正式说明见 [RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md)；双平台验收见 [VERIFICATION-GITHUB-0.1.19.md](VERIFICATION-GITHUB-0.1.19.md)。0.1.18资料保留为发布档案。
+当前正式说明见 [RELEASE-NOTES-0.1.20.md](RELEASE-NOTES-0.1.20.md)；双平台验收见 [VERIFICATION-GITHUB-0.1.20.md](VERIFICATION-GITHUB-0.1.20.md)。0.1.19及以前资料保留为发布档案。
 
 ## 已完成并验证
 

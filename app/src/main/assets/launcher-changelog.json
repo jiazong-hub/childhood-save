@@ -2,6 +2,22 @@
   "schema": 1,
   "changelog": [
     {
+      "versionCode": 21,
+      "version": "0.1.20",
+      "changes": {
+        "zh": [
+          "启动器不再内置具体游戏资料：游戏介绍、翻译和版本信息由各自数据包维护，可下载游戏由在线目录独立更新。",
+          "首次使用且没有目录缓存时，游戏库会提示先刷新目录或从“我的游戏”本地导入；联网刷新成功后即可离线浏览缓存。",
+          "第三方组件说明按实际随包分发的组件补充完整，游戏操作提示统一来自各自数据包。"
+        ],
+        "en": [
+          "The launcher no longer bundles game-specific details: each data package owns its descriptions, translations and version history, while the online catalog can be updated independently.",
+          "On a first run with no cached catalog, the library now explains how to refresh it or import an existing package from My games; after a successful refresh, the catalog works offline.",
+          "Updated third-party notices to cover the components actually shipped, and moved game-specific control notes into the game's own package."
+        ]
+      }
+    },
+    {
       "versionCode": 20,
       "version": "0.1.19",
       "changes": {

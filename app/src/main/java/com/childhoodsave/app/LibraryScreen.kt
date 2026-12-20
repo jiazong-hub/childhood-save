@@ -65,7 +65,20 @@ internal fun MainActivity.libraryView(): View {
             (libraryPlatform.isEmpty() || game.platform == libraryPlatform) &&
                 listOf(game.title, game.subtitle, game.author).any { it.contains(query, ignoreCase = true) }
         }
-        if (matches.isEmpty()) add(results, emptyBlock(tr("没有匹配的游戏"), tr("试试其他关键词或平台")), 20f, 0f)
+        if (matches.isEmpty()) {
+            if (libraryCatalog.isEmpty()) {
+                add(
+                    results,
+                    emptyBlock(
+                        tr("还没有游戏目录"),
+                        tr("联网后点“刷新目录”；已有数据包可在“我的游戏”本地导入。")
+                    ),
+                    20f, 0f
+                )
+            } else {
+                add(results, emptyBlock(tr("没有匹配的游戏"), tr("试试其他关键词或平台")), 20f, 0f)
+            }
+        }
         for (game in matches) {
             add(results, gameRow(game), 4f, 0f)
             addDivider(results)

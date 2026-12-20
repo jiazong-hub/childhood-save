@@ -1,7 +1,7 @@
 # 文档索引
 
 最后更新：2026-12-20
-当前正式版：**0.1.19 / versionCode 20**
+当前正式版：**0.1.20 / versionCode 21**
 
 
 本页负责说明“哪份文档现在有效、哪份只是历史证据”。如果旧文档中的状态与本页或下面的当前文档冲突，以当前文档为准。
@@ -27,16 +27,18 @@
 | [INSTALL.md](INSTALL.md) | 启动器 APK 与 `.csgame` 的安装/升级说明 | 当前 |
 | [CSGAME-v1.md](CSGAME-v1.md) | `.csgame` 数据包规范 | 当前技术规范 |
 | [NEW_GAME_CHECKLIST.md](NEW_GAME_CHECKLIST.md) | 新增游戏强制门禁：原版资料、完整双语、第三方账目、目录同步、真实成品验证与交付清单 | **当前强制规则** |
+| [COMPONENT_BOUNDARIES.md](COMPONENT_BOUNDARIES.md) | 启动器、在线目录、数据包唯一职责、最小发布单元、离线空态、许可与兼容验证 | **0.1.20 起当前架构规则** |
 | [RUNTIME-STRATEGY.md](RUNTIME-STRATEGY.md) | 环境依赖策略：内置 / 随游戏数据包 / 独立环境包 | 已确认方向（尚未实施） |
-| [BEIJING-FUSHENGJI-PORT.md](BEIJING-FUSHENGJI-PORT.md) | 北京浮生记：`web-js` 竖屏移植、固定八行/居中/行高与留白、用户原版PC截图封面、精简开屏/资料馆、放大浏览、目录归属、素材与验证 | **正式发布1.0.0（2026-12-20）** |
-| [RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md) | 启动器0.1.19与北京浮生记1.0.0发布说明、功能清单、最终附件字节数与SHA-256 | **当前正式发布说明** |
-| [VERIFICATION-0.1.19-LOCAL.md](VERIFICATION-0.1.19-LOCAL.md) | 0.1.19/1.0.0本地正式构建：签名、Lint、JVM、规则、资料馆、完整40天、Android正式升级验证 | 发布前本地验收归档 |
-| [VERIFICATION-GITHUB-0.1.19.md](VERIFICATION-GITHUB-0.1.19.md) | GitHub/Gitee正式推送、Latest Release、匿名下载哈希、真实线上更新检查与在线下载安装验收 | **当前正式发布验收** |
+| [BEIJING-FUSHENGJI-PORT.md](BEIJING-FUSHENGJI-PORT.md) | 北京浮生记：`web-js`竖屏移植、布局与资料馆、素材与验证 | 正式发布；当前数据1.0.1（资料修订） |
+| [RELEASE-NOTES-0.1.20.md](RELEASE-NOTES-0.1.20.md) | 启动器0.1.20、北京1.0.1、SnowCraft1.0.4的正式说明、职责调整与附件哈希 | **当前正式发布说明** |
+| [VERIFICATION-GITHUB-0.1.20.md](VERIFICATION-GITHUB-0.1.20.md) | 0.1.20双平台发布、真实双语、空目录首启、缓存刷新与下载验收 | **当前正式发布验收** |
+| [RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md) | 启动器0.1.19与北京浮生记1.0.0发布说明 | 历史发布档案 |
+| [VERIFICATION-GITHUB-0.1.19.md](VERIFICATION-GITHUB-0.1.19.md) | 0.1.19双平台发布验收 | 历史发布档案 |
 | [ASSET_POLICY.md](ASSET_POLICY.md) | 素材、版权与公开范围 | 当前规则 |
 | [THIRD_PARTY.md](../THIRD_PARTY.md) | Ruffle 与其它第三方组件 | 当前 |
 | [LICENSE](../LICENSE) | GNU GPL v3.0 | 当前 |
 
-## 0.1.18 当前发布档案
+## 旧发布档案
 
 | 文档 | 内容 | 状态 |
 |---|---|---|

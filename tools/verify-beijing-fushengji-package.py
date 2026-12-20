@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE = ROOT.parent
 REF = WORKSPACE / ".toolchain" / "refs" / "beijing-fushengji"
-PACKAGE = WORKSPACE / "local" / "beijing-fushengji-1.0.0.csgame"
+PACKAGE = WORKSPACE / "local" / "beijing-fushengji-1.0.1.csgame"
 REPORT = WORKSPACE / "local" / "beijing-fushengji-build-report.json"
 
 
@@ -41,8 +41,8 @@ def main() -> None:
         expect = {
             "schemaVersion": 1,
             "gameId": "beijing-fushengji",
-            "version": "1.0.0",
-            "versionCode": 10000,
+            "version": "1.0.1",
+            "versionCode": 10001,
             "cover": "cover.png",
             "hasSave": False,
         }
@@ -59,8 +59,18 @@ def main() -> None:
             if manifest.get(key) != value:
                 errors.append(f"manifest keyword metadata {key}: {manifest.get(key)!r} != {value!r}")
         game_changelog = manifest.get("changelog")
-        if not isinstance(game_changelog, list) or not game_changelog or game_changelog[0].get("version") != "1.0.0" or game_changelog[0].get("versionCode") != 10000:
-            errors.append("manifest changelog must lead with 1.0.0 / 10000")
+        if not isinstance(game_changelog, list) or not game_changelog or game_changelog[0].get("version") != "1.0.1" or game_changelog[0].get("versionCode") != 10001:
+            errors.append("manifest changelog must lead with 1.0.1 / 10001")
+        english = (manifest.get("locales") or {}).get("en") or {}
+        for key in ("title", "subtitle", "description", "intro", "controls"):
+            if not isinstance(english.get(key), str) or not english[key].strip():
+                errors.append(f"manifest English locale missing {key}")
+        en_highlights = english.get("highlights")
+        if not isinstance(en_highlights, list) or len(en_highlights) < 3 or any(not isinstance(x, str) or not x.strip() for x in en_highlights):
+            errors.append("manifest English locale highlights must be non-empty")
+        newest = game_changelog[0] if isinstance(game_changelog, list) and game_changelog else {}
+        if not all(isinstance(newest.get("changes", {}).get(lang), list) and newest["changes"][lang] for lang in ("zh", "en")):
+            errors.append("newest manifest changelog must contain zh and en")
         keyword_line = f"{manifest.get('subtitle', '')} · {manifest.get('platform', '')} · {manifest.get('year', '')}"
         if not re.fullmatch(r"[^·，,/()（）]+(?: · [^·，,/()（）]+){3}", keyword_line):
             errors.append(f"keyword line does not follow four-part spaced-interpunct format: {keyword_line!r}")

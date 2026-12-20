@@ -1,31 +1,33 @@
 # 开发交接
 
 最后更新：2026-12-20
-当前正式版：**0.1.19 / versionCode 20**
+当前正式版：**0.1.20 / versionCode 21**
 
-**0.1.19与北京浮生记1.0.0已于2026-12-20正式发布**：启动器`0.1.19 / versionCode 20`（`dist/childhood-save-0.1.19.apk`，8,868,484字节，发行证书v2）、北京浮生记`1.0.0 / code10000`（`dist/beijing-fushengji-1.0.0.csgame`，5,831,008字节）；详见[RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md)与[VERIFICATION-GITHUB-0.1.19.md](VERIFICATION-GITHUB-0.1.19.md)。下面本地候选/展示修订段为历史过程。
+**0.1.20 / versionCode 21、北京浮生记1.0.1 / code10001、SnowCraft1.0.4 / code10004 已于2026-12-20发布**。启动器不再内置任何具体游戏资料；本轮同时是职责边界调整、两数据包资料修订与第三方说明校正，详见[RELEASE-NOTES-0.1.20.md](RELEASE-NOTES-0.1.20.md)、[COMPONENT_BOUNDARIES.md](COMPONENT_BOUNDARIES.md)、[VERIFICATION-GITHUB-0.1.20.md](VERIFICATION-GITHUB-0.1.20.md)。下面本地候选/展示修订/0.1.19等段落均为历史过程。
 
 这是一份面向后续接手者的简洁入口。旧的逐日交接和测试过程已归档到 [archive/HANDOFF_DEEPSEEK-through-0.1.18.md](archive/HANDOFF_DEEPSEEK-through-0.1.18.md)。
 
 ## 开始前先读
 
 1. [WORKING_RULES.md](WORKING_RULES.md) — 强制规则，优先级最高。
-2. [NEW_GAME_CHECKLIST.md](NEW_GAME_CHECKLIST.md) — **新增游戏／资料变更／运行时与依赖升级的强制门禁**：原版证据、完整双语、第三方账目、真实成品验收。
-3. [PLAYER_FACING_COPY.md](PLAYER_FACING_COPY.md) — **全项目强制文案规范**：所有游戏和启动器面向玩家只写客观原作署名、移植分工与游戏内容；授权／发布风险只在内部开发文档。
-4. [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) — 当前基线、已验证范围、已知限制。
-5. [RELEASE.md](RELEASE.md) — 正式发布步骤与确认清单。
-6. [RETROSPECTIVE-0.1.18.md](RETROSPECTIVE-0.1.18.md) — 本轮开发复盘与已定的教训。
+2. [COMPONENT_BOUNDARIES.md](COMPONENT_BOUNDARIES.md) — **0.1.20起启动器不内置游戏资料**；数据包唯一来源、目录生成物、按最小发布单元修复与兼容规则。
+3. [NEW_GAME_CHECKLIST.md](NEW_GAME_CHECKLIST.md) — **新增游戏／资料变更／运行时与依赖升级的强制门禁**：原版证据、完整双语、第三方账目、真实成品验收。
+4. [PLAYER_FACING_COPY.md](PLAYER_FACING_COPY.md) — **全项目强制文案规范**：所有游戏和启动器面向玩家只写客观原作署名、移植分工与游戏内容；授权／发布风险只在内部开发文档。
+5. [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) — 当前基线、已验证范围、已知限制。
+6. [RELEASE.md](RELEASE.md) — 正式发布步骤与确认清单。
+7. [RETROSPECTIVE-0.1.18.md](RETROSPECTIVE-0.1.18.md) — 早期开发复盘与已定的教训。
 
 **默认只做本地工作。没有用户明确要求，不推送 GitHub/Gitee，不建 Tag/Release，不上传清单或文件。需要改东西前先给方案并等待确认。**
 
 ## 基线与产物
 
 - 仓库：`D:\童年存档\childhood-save`；构建路径：`S:\childhood-save`（AGP 不接受中文路径，环境加载与映射见 [README](../README.md)）。
-- 正式 APK：`dist/childhood-save-0.1.18.apk`，8,867,984 字节，SHA-256 `96d9f3ebe3ec6d309bb741e52e7f6c0b7e5668813d394e544e1d754855984327`。
-- 正式提交：`d46ba0c`；发布验证记录提交：`237d170`；GitHub Tag/Release：`v0.1.18`；旧 `v0.1.15` Tag/Release 与资产保留。
-- Gitee 镜像：`https://gitee.com/jiazong-hub/childhood-save-mirror`，`master` 提交 `469830b`；只有 README、两份清单、`files/` 三个文件。
-- 本地非发布构建：`dist/childhood-save-0.1.18-debug.apk`；其它历史测试包留在 `dist/` 或 `dist/void/`，**不得分发**。
-- 第二款游戏《北京浮生记》已正式发布1.0.0/code10000，并在GitHub与Gitee上线。本地包 `local/beijing-fushengji-1.0.0.csgame`、发布附件 `dist/beijing-fushengji-1.0.0.csgame`（**5,831,008 字节、SHA-256 `7ee6ba58ebee0eee341f76f1df356572902e00c82551a244b7c1be79073db203`、91项**）。源码 `games-src/beijing-fushengji/`，说明见 [BEIJING-FUSHENGJI-PORT.md](BEIJING-FUSHENGJI-PORT.md)。包封面为**用户提供的原版PC v1.2.2实际界面截图（772×680，原样不改）**，SHA-256 `a3dc1ec5f8652425d60418821456f3f045b34404644256c3d1a3d92e5f16c67c`，原`res/cover.bmp`蓝灰稿只在资料馆。包内不含`licenses/`、授权状态陈述；开屏只留故事/v1.2.2，不写移植口号；关于只保留客观原作者/来源；资料馆导语与说明改怀旧介绍。旧三页签包、`pre-fixed-shell`及之前备份均留local不交付。
+- 正式 APK：`dist/childhood-save-0.1.20.apk`，8,867,099字节，SHA-256 `773e2380f0a7853eb894e2fecf4b9e9a817ecab883434eb1ef18a39fadadebc0`；非debuggable，发行证书v2。
+- GitHub Tag/Release：`v0.1.20`；旧`v0.1.19`/`v0.1.18`/`v0.1.15`标签、Release与附件保留。Gitee镜像`master`只保留当前核心文件。
+- 本地非发布构建：`local/childhood-save-0.1.20-debug.apk`；其它历史测试包留在`dist/`、`local/`或`dist/void/`，**不得分发**。
+- 《北京浮生记》当前正式1.0.1/code10001，`dist/beijing-fushengji-1.0.1.csgame`，**5,831,811字节、SHA-256 `126fcf6c027ea977c9c3e1d4d01f013d2221efbd2ca91544412f36e4e1b8f2df`、91项**；相对1.0.0仅manifest变化，补全六类英文资料、升版并加1.0.1双语日志。源码`games-src/beijing-fushengji/`，移植说明见[BEIJING-FUSHENGJI-PORT.md](BEIJING-FUSHENGJI-PORT.md)。封面仍是用户原版PC截图772×680，SHA-256 `a3dc…6c67`。
+- 《SnowCraft》当前正式1.0.4/code10004，`dist/snowcraft-1.0.4.csgame`，**795,711字节、SHA-256 `38185e437bd48b19109712185d5c4575d2cb8142863eb4c8c9c5d84cd262b509`、3项**；相对1.0.3仅manifest变化，把原启动器硬编码的手势/暂停/Ruffle长按提示迁入`controls`及英文翻译；SWF、封面和玩法未变。
+- 启动器`app/src/main/assets/catalog.json`已删除，内置目录为空；`Catalog.load`从在线缓存与已安装manifest合并。空目录首启已有中英文提示，不允许再恢复内置游戏资料。
 - 2026-12-20展示修订：`make-redesign-cover.py`的移植截图封面已作废，勿再用；封面源为`games-src/beijing-fushengji/cover.png`（用户原图副本），`prepare`复制到包根，校验器要求SHA等于`a3dc…`且不得退回蓝稿。资料馆卡片已改为原生`<button class="archive-card">`，整卡点开`.archive-viewer`；支持按钮/方向键上一张下一张、Esc/关闭按钮/遮罩关闭，背景`dialog.inert`+焦点陷阱，关闭恢复原卡片焦点及滚动；测试`browser-redesign5-archive.mjs`。卡片按钮必须保持flex-column顶部对齐（仅display:block会在同行等高时把短内容卡片垂直居中导致图片上缘下移），顶距实测统一9px。行高上限52px，新增`--gap-map-top/--gap-lower`随lvh增长，390/360×800实测行高50/46px、下方间距约9–12px；360×640仍36px。
 - 获用户确认修复启动器游戏库：手动导入但未上传目录的包只应出现在“我的游戏”。改动 `Catalog.kt`（`GameInfo.catalogListed`、`Catalog.libraryGames`）和 `LibraryScreen.kt`（用目录成员）；已装且目录有同id仍正常显示。`MyGamesScreen`/详情仍用统一列表。JVM新增2项目录归属测试。验收构建必须按 RELEASE.md传全五个线上目录/更新URL参数；漏传会令 `OnlineCatalog.configured=false`，首页隐藏“刷新目录”且冷启动不刷新目录（首版debug包犯过，已修正）。模拟器实修版已验证导入后游戏库无北京、我的游戏有、刷新目录存在、冷启动更新时间戳，可正常启动。
 - 2026-12-20正式化清理（本地未发布）：自研示例游戏已彻底移除，内置目录只有SnowCraft；`games-src/demo/`、`app/src/debug/assets/demo.csgame`、`GameInfo.builtin`与`installBuiltin`链/“安装示例”翻译及测试旧夹具均已删除；`tools/pack-game.py`必须显式传`<game-id>`并输出`local/`。不要再恢复demo条目或把游戏包写入debug assets。关于页`LegalContent.ABOUT_INTENT`保留标题和首句，后续改为童年快乐/初心的中英文新稿，隐私说明不挪进关于初心。该阶段debug验收包已被后续构建覆盖（勿据旧哈希使用，最新包与哈希见下条）。真实模拟器：游戏库仅SnowCraft与All/Flash、Refresh catalog可见、我的游戏保留北京，设置→关于中英文新稿已实拍。JVM53项通过。

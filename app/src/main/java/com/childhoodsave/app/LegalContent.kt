@@ -174,15 +174,17 @@ object LegalContent {
             InfoSection(
                 t("三、第三方开源组件", "3. Third-party open-source components"),
                 t(
-                    "本应用包含以下第三方开源组件，其版权归各自贡献者所有，并依据各自的许可证使用：\n" +
+                    "本应用包含以下第三方开源软件，其版权归各自贡献者所有，并依据各自的许可证使用：\n" +
                         "· Ruffle — Flash 运行时，MIT License 或 Apache License 2.0（双许可）；\n" +
-                        "· AndroidX WebKit — Apache License 2.0。\n" +
-                        "相关许可证全文可在本页查看。",
-                    "This app includes the following third-party open-source components, owned by their respective contributors and used " +
+                        "· AndroidX WebKit、Core、Annotation、Collection、Lifecycle 等运行时组件 — Apache License 2.0；\n" +
+                        "· Kotlin Standard Library、JetBrains Annotations — Apache License 2.0。\n" +
+                        "具体版本及完整清单见“第三方组件说明”；相关许可证全文可在本页查看。游戏原版素材和署名不在本软件清单中。",
+                    "This app includes the following third-party open-source software, owned by their respective contributors and used " +
                         "under their respective licences:\n" +
                         "· Ruffle — Flash runtime, MIT License or Apache License 2.0 (dual-licensed);\n" +
-                        "· AndroidX WebKit — Apache License 2.0.\n" +
-                        "The full licence texts can be viewed from this page."
+                        "· AndroidX runtime components including WebKit, Core, Annotation, Collection and Lifecycle — Apache License 2.0;\n" +
+                        "· Kotlin Standard Library and JetBrains Annotations — Apache License 2.0.\n" +
+                        "See Third-party components for exact versions and the full inventory; licence texts are available from this page. Original game content and credits are not part of this software list."
                 )
             ),
             InfoSection(

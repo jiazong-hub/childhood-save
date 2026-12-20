@@ -8,7 +8,6 @@ package com.childhoodsave.app
 internal object EnText {
     val map: Map<String, String> = mapOf(
         "更新日志" to "Changelog",
-        "《打雪仗》的启动器手势说明：屏幕右侧边缘留给游戏拖动；按返回键，或从屏幕左侧边缘向内滑动，打开暂停菜单。长按空白处不再弹出 Ruffle 菜单。" to "SnowCraft launcher gesture note: The right screen edge is reserved for game drags. Press Back or swipe in from the left edge to open the pause menu. Long-pressing a blank area no longer opens the Ruffle menu.",
         "\n已安装的游戏不会受影响。" to "\nInstalled games will not be affected.",
         "\n已安装的版本会保留，可以继续游玩。" to "\nThe installed version is kept and can still be played.",
         "\n恢复失败的游戏：{0}" to "\nGames that could not be restored: {0}",
@@ -211,6 +210,7 @@ internal object EnText {
         "正在连接目录源…" to "Connecting to catalog source…",
         "此数据包没有在线更新来源。\n当前版本 {0} 可继续离线使用。" to "This data package has no online update source.\nVersion {0} remains available offline.",
         "没有匹配的游戏" to "No matching games",
+        "还没有游戏目录" to "No game catalog yet",
         "没有可备份的 Flash 存档" to "No Flash saves to back up",
         "清理" to "Clear",
         "清理封面" to "Clear covers",
@@ -263,6 +263,7 @@ internal object EnText {
         "设置" to "Settings",
         "设置，有可用更新" to "Settings, update available",
         "试试其他关键词或平台" to "Try another keyword or platform",
+        "联网后点“刷新目录”；已有数据包可在“我的游戏”本地导入。" to "Connect to the internet and tap “Refresh catalog”, or import an existing data package from “My games”.",
         "语言" to "Language",
         "请从 GitHub 发布页获取 APK。" to "Get the APK from the GitHub release page.",
         "请先更新启动器" to "Please update the launcher first",

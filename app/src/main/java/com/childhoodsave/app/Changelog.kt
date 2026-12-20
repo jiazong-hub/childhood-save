@@ -83,7 +83,7 @@ object Changelog {
         }
 
     /**
-     * 已安装来源（内置启动器快照 / 数据包 manifest）优先；目录或在线更新清单可以补上尚未安装的新版本。
+ * 已安装来源（数据包 manifest）优先；目录或在线更新清单可以补上尚未安装的新版本。
      * 同一 versionCode 不重复，按新版本在前排序。
      */
     fun merge(primary: List<ChangelogEntry>, extras: List<ChangelogEntry>): List<ChangelogEntry> {

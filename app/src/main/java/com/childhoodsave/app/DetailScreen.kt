@@ -143,7 +143,7 @@ internal fun MainActivity.showDetail(game: GameInfo) {
     add(col, infoRow(tr("操作说明"), if (game.controls.isBlank()) tr("查看") else tr("触屏")) {
         showThemedDialog(
             tr("操作说明"),
-            controlsMessage(game)
+            game.controls.ifBlank { tr("暂无操作说明。") }
         )
     })
     add(col, infoRow(tr("存档"), if (game.hasSave) tr("自动保存") else tr("无存档")) {
@@ -199,12 +199,6 @@ internal fun MainActivity.showDetail(game: GameInfo) {
 
     content.addView(scroll, FrameLayout.LayoutParams(MATCH, MATCH))
     scroll.animatePageIn(forward = true)
-}
-
-private fun controlsMessage(game: GameInfo): String {
-    val base = game.controls.ifBlank { tr("暂无操作说明。") }
-    if (!needsSnowCraftRightEdgeExclusion(game.id, game.platform.equals("Flash", ignoreCase = true))) return base
-    return "$base\n\n" + tr("《打雪仗》的启动器手势说明：屏幕右侧边缘留给游戏拖动；按返回键，或从屏幕左侧边缘向内滑动，打开暂停菜单。长按空白处不再弹出 Ruffle 菜单。")
 }
 
 private fun MainActivity.statCard(value: String, label: String): android.view.View {

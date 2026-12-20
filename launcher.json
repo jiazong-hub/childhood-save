@@ -1,17 +1,33 @@
 {
   "launcher": {
-    "versionCode": 20,
-    "versionName": "0.1.19",
-    "releaseUrl": "https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.19",
+    "versionCode": 21,
+    "versionName": "0.1.20",
+    "releaseUrl": "https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.20",
     "download": {
-      "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.19/childhood-save-0.1.19.apk",
-      "bytes": 8868484,
-      "sha256": "cc6492d3b940a9c1b5e3c7ceb8b4d379d6ac13c33d237ad81936b2acb9091e21",
+      "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.20/childhood-save-0.1.20.apk",
+      "bytes": 8867099,
+      "sha256": "773e2380f0a7853eb894e2fecf4b9e9a817ecab883434eb1ef18a39fadadebc0",
       "mirrors": {
-        "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/childhood-save-0.1.19.apk"
+        "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/childhood-save-0.1.20.apk"
       }
     },
     "changelog": [
+      {
+        "versionCode": 21,
+        "version": "0.1.20",
+        "changes": {
+          "zh": [
+            "启动器不再内置具体游戏资料：游戏介绍、翻译和版本信息由各自数据包维护，可下载游戏由在线目录独立更新。",
+            "首次使用且没有目录缓存时，游戏库会提示先刷新目录或从“我的游戏”本地导入；联网刷新成功后即可离线浏览缓存。",
+            "第三方组件说明按实际随包分发的组件补充完整，游戏操作提示统一来自各自数据包。"
+          ],
+          "en": [
+            "The launcher no longer bundles game-specific details: each data package owns its descriptions, translations and version history, while the online catalog can be updated independently.",
+            "On a first run with no cached catalog, the library now explains how to refresh it or import an existing package from My games; after a successful refresh, the catalog works offline.",
+            "Updated third-party notices to cover the components actually shipped, and moved game-specific control notes into the game's own package."
+          ]
+        }
+      },
       {
         "versionCode": 20,
         "version": "0.1.19",

@@ -39,10 +39,11 @@
 | 组件 | 许可 | 位置/说明 |
 |---|---|---|
 | Ruffle | MIT / Apache-2.0（见其 NOTICE） | `app/src/main/assets/ruffle/`，`THIRD_PARTY.md` |
-| J2ME-Loader | Apache-2.0 | 仅基线，未集成；`docs/M3.md` |
-| AndroidX WebKit | Apache-2.0 | Gradle 依赖 |
+| AndroidX WebKit、Core、Annotation、Collection、Lifecycle等运行时组件 | Apache-2.0 | Gradle直接与传递依赖，实际版本见根`THIRD_PARTY.md` |
+| Kotlin Standard Library、JetBrains Annotations | Apache-2.0 | release运行时传递依赖，实际版本见根`THIRD_PARTY.md` |
+| J2ME-Loader | Apache-2.0 | 仅历史基线，未集成、不随APK或数据包分发；见`docs/M3.md` |
 
-保留 `THIRD_PARTY.md` 和 Ruffle 许可文件；发布时不要删除。
+保留根`THIRD_PARTY.md`、APK内`assets/legal/THIRD_PARTY.md`、`LegalContent.kt`摘要及对应许可文件；随APK的软件清单与版本须在每次依赖变化时同次更新。原版游戏内容署名归各数据包manifest，不写入启动器静态软件清单；内部权利风险仍按本文件记录。
 
 ## 5. 公开仓库前检查
 
@@ -52,6 +53,8 @@
 [ ] 原版 SWF/JAR 是否未入库
 [ ] 用户提供的 SVG 是否有再分发许可
 [ ] THIRD_PARTY.md / Ruffle LICENSE 是否保留
+[ ] 启动器未内置任何具体游戏目录、翻译、封面或专属说明
+[ ] 实际运行时直接／传递依赖和Ruffle版本与各份第三方说明一致
 [ ] 如果移除素材，重新打包并验证游戏仍可运行（音频回退/占位）
 ```
 

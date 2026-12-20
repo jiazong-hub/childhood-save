@@ -1,13 +1,10 @@
 # 第三方组件与许可
 
-## 童年存档本身
+本页上半部分是随APK分发的通用软件清单，应与应用内同名说明及实际依赖一致；下半部分是仅在开发侧保留的原版内容记录，不进入启动器。
 
-- 童年存档的源代码与界面以 **GNU General Public License v3.0 (GPL-3.0)** 发布，版权 © 2026 童年的你。
-- 完整许可文本：仓库根目录 `LICENSE`；应用内 `版权与开源许可` 页面也可查看。
-- 本许可不适用于游戏数据包中属于原作者的第三方游戏素材。
+## 随APK分发的第三方软件
 
-
-## Ruffle（Flash 运行时）
+### Ruffle（Flash 运行时）
 
 - 版本：`0.9.0-nightly.2026.12.12`（`@ruffle-rs/ruffle` selfhosted 包）
 - 许可：MIT 或 Apache-2.0（双许可）
@@ -15,28 +12,44 @@
   - `ruffle.js`
   - `ruffle_web_bg.ASQHSTSI.wasm`（SIMD 版本）
   - `LICENSE_MIT`、`LICENSE_APACHE`
-- 官网：https://ruffle.rs
+- 用途：Flash（SWF）游戏的兼容运行时。并非所有游戏都使用Ruffle。
 
-## AndroidX WebKit
+### AndroidX
 
-- 版本：`1.12.1`
-- 许可：Apache License 2.0
-- 用途：`WebViewAssetLoader`，把 APK 内资产和游戏目录映射到本地 https 源。
+以下均为 Apache License 2.0，版本以release运行时依赖树为准：
 
-## FFDec / JPEXS Free Flash Decompiler
+- AndroidX WebKit `1.12.1`：直接依赖，`WebViewAssetLoader`将APK资产和游戏目录映射到本地HTTPS源。
+- AndroidX Core `1.1.0`、Annotation `1.8.1`、Annotation Experimental `1.4.1`、Collection `1.0.0`、Lifecycle Runtime `2.0.0`、Lifecycle Common `2.0.0`、Arch Core Common `2.0.0`、VersionedParcelable `1.1.0`：WebKit带入的运行时传递依赖。
 
-- 版本：`26.6.0`（仅作为本地分析工具使用，不随 APK 分发）
-- 许可：GPLv3
-- 用途：提取/检查 SWF、导出帧、去除测试用 Protect 标签。
+### Kotlin 与 JetBrains
 
-## SnowCraft 原版内容
+- Kotlin Standard Library `2.2.10`：Apache License 2.0，随release运行时打包。
+- JetBrains Annotations `13.0`：Apache License 2.0，Kotlin标准库的传递依赖。
+
+### 许可文本位置
+
+- Apache License 2.0：`app/src/main/assets/legal/APACHE-2.0.txt`，APK内同路径及Ruffle的`LICENSE_APACHE`。
+- Ruffle MIT：`app/src/main/assets/legal/RUFFLE-MIT.txt`及`assets/ruffle/LICENSE_MIT`。
+- 项目GPL-3.0：`LICENSE`及`app/src/main/assets/legal/GPL-3.0.txt`。
+
+## 开发与测试工具（不随APK分发）
+
+- FFDec / JPEXS Free Flash Decompiler `26.6.0`：GPLv3；仅本地静态分析SWF，不进入APK或游戏数据包。
+- JUnit `4.13.2`：EPL 1.0；仅JVM单元测试使用。
+- org.json `20231013`：Public Domain；仅JVM单元测试使用。
+
+## 仅在开发侧保留的原版内容记录
+
+以下不是本项目自研软件，也不是随APK分发的第三方开源库。玩家可见署名只写客观事实，授权风险只在内部文档记录。
+
+### SnowCraft 原版内容
 
 - SnowCraft © Nicholson NY / iconnicholson。
-- 原版 SWF 不进入本仓库，也不随 APK 发布；仅由使用者在本地导入自己的数据包。
-- 仓库内只包含启动器代码和第三方运行时。
+- 原版SWF、素材与数据包版权归原作者；不进入源码仓库或启动器APK，由官方数据包独立发布。
+- 原版素材权利记录以[ASSET_POLICY.md](docs/ASSET_POLICY.md)及相关移植记录为准。
 
-## 北京浮生记原版内容（本地候选，未发布）
+### 北京浮生记原版内容
 
-- 参考来源：[chrisguo/beijing_fushengji](https://github.com/chrisguo/beijing_fushengji)，作者郭祥昊／Guoly；本地快照提交 `c57351d`。
-- 原仓库 `license.txt` 为 GNU GPL v2 文本，源码另有历史 `All rights reserved` 头与若干第三方界面辅助类的各自声明；原图、音、文字无逐项授权清单。
-- 本地候选只作技术验证，公开分发/上架前须确认许可兼容与全部素材权利。候选包内原样附带 `game/licenses/LICENSE-GPL-2.0.txt` 与 `PORT-NOTICE.md`；不得把该候选误称为原作者官方 Android 版。
+- 原作者郭祥昊／Guoly；参考公开历史源码[chrisguo/beijing_fushengji](https://github.com/chrisguo/beijing_fushengji)，本地快照提交`c57351d`。
+- 原仓库`license.txt`为GNU GPL v2文本，源码另有历史`All rights reserved`头及若干第三方界面辅助类声明；原图、音、文字无逐项授权清单。风险只在内部跟踪，不能写成玩家可见授权状态。
+- 由童年存档制作独立`web-js`竖屏移植；已发布1.0.0及后续资料修订版本。最终游戏数据包不附带开发授权附件；不得把它误称为原作者官方 Android 版。
