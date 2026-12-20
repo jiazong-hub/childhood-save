@@ -1,9 +1,7 @@
 # 正式发布手册
 
 最后更新：2026-12-20
-线上当前正式版本：**0.1.18 / versionCode 19**
-
-本地待发布正式构建：**0.1.19 / versionCode 20**（数据包北京浮生记1.0.0 / code10000），尚未推送／上传。最终本地验收见 [VERIFICATION-0.1.19-LOCAL.md](VERIFICATION-0.1.19-LOCAL.md)。
+当前正式版本：**0.1.19 / versionCode 20**（数据包北京浮生记1.0.0 / code10000，2026-12-20双平台发布）。发布说明见 [RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md)，本地构建验收见 [VERIFICATION-0.1.19-LOCAL.md](VERIFICATION-0.1.19-LOCAL.md)，双平台验收见 [VERIFICATION-GITHUB-0.1.19.md](VERIFICATION-GITHUB-0.1.19.md)。
 
 本手册只在用户明确要求「推送/发布正式版本」后执行。修改文件、构建和本地测试可以按已确认方案进行，但**任何 GitHub / Gitee 远端写入都必须先有当次授权**。规则见 [WORKING_RULES.md](WORKING_RULES.md)。
 
@@ -122,7 +120,7 @@ Gitee 只有文件镜像，没有 Release 页面。镜像仓库：`https://gitee
 
 ## 8. 发布档案
 
-- 当前 0.1.18：[RELEASE-NOTES-0.1.18.md](RELEASE-NOTES-0.1.18.md)、[VERIFICATION-GITHUB-0.1.18.md](VERIFICATION-GITHUB-0.1.18.md)
+- 当前 0.1.19：[RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md)、[VERIFICATION-GITHUB-0.1.19.md](VERIFICATION-GITHUB-0.1.19.md)；上一正式0.1.18：[RELEASE-NOTES-0.1.18.md](RELEASE-NOTES-0.1.18.md)、[VERIFICATION-GITHUB-0.1.18.md](VERIFICATION-GITHUB-0.1.18.md)
 - 旧版档案：[RELEASE-NOTES-0.1.15.md](RELEASE-NOTES-0.1.15.md)、[VERIFICATION-GITHUB-0.1.15.md](VERIFICATION-GITHUB-0.1.15.md)
 - 第一轮完整过程与教训：[RELEASE-through-0.1.18.md](archive/RELEASE-through-0.1.18.md)（归档）；开发复盘见 [RETROSPECTIVE-0.1.18.md](RETROSPECTIVE-0.1.18.md)
 

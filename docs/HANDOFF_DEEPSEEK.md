@@ -1,9 +1,9 @@
 # 开发交接
 
 最后更新：2026-12-20
-当前正式版：**0.1.18 / versionCode 19**
+当前正式版：**0.1.19 / versionCode 20**
 
-**待发布本地正式构建（2026-12-20）**：启动器 `0.1.19 / versionCode 20`（`dist/childhood-save-0.1.19.apk`，8,868,484字节，SHA-256 `cc6492d3…1e21`，发行证书v2）与北京浮生记 `1.0.0 / versionCode 10000`（`dist/beijing-fushengji-1.0.0.csgame`，5,831,008字节，SHA-256 `7ee6ba58…b203`）已本地构建、等待上传；发布说明见[RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md)。下面“本地候选/展示修订”等段落是历史过程记录，旧debug包及旧哈希已被本次正式构建取代。
+**0.1.19与北京浮生记1.0.0已于2026-12-20正式发布**：启动器`0.1.19 / versionCode 20`（`dist/childhood-save-0.1.19.apk`，8,868,484字节，发行证书v2）、北京浮生记`1.0.0 / code10000`（`dist/beijing-fushengji-1.0.0.csgame`，5,831,008字节）；详见[RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md)与[VERIFICATION-GITHUB-0.1.19.md](VERIFICATION-GITHUB-0.1.19.md)。下面本地候选/展示修订段为历史过程。
 
 这是一份面向后续接手者的简洁入口。旧的逐日交接和测试过程已归档到 [archive/HANDOFF_DEEPSEEK-through-0.1.18.md](archive/HANDOFF_DEEPSEEK-through-0.1.18.md)。
 

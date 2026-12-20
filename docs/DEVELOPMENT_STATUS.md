@@ -1,9 +1,9 @@
 # 开发状态
 
 最后更新：2026-12-20
-线上当前正式版本：**0.1.18 / versionCode 19**
+当前正式版本：**0.1.19 / versionCode 20**
 
-> **待发布正式构建已生成：启动器0.1.19 / code20、北京浮生记1.0.0 / code10000。** 尚未上传GitHub／Gitee；最终附件、哈希、验证及发布前剩余验收见 [RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md)。下面“本地候选（未发布）”各段是收口过程记录，其中版本/包哈希已被本段发布的正式构建取代。
+> **0.1.19 / versionCode 20 与北京浮生记1.0.0 / versionCode 10000 已于2026-12-20通过GitHub与Gitee双平台正式发布。** 最终附件、哈希与验证见 [RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md) 与 [VERIFICATION-GITHUB-0.1.19.md](VERIFICATION-GITHUB-0.1.19.md)。下面各轮“本地候选/未发布”段落保留为收口过程记录。
 
 本页是当前状态的单一入口。规则见 [WORKING_RULES.md](WORKING_RULES.md)，发布步骤见 [RELEASE.md](RELEASE.md)，历史阶段记录不再放在本页。
 
@@ -11,16 +11,16 @@
 
 | 项目 | 状态 |
 |---|---|
-| 正式版本 | `0.1.18`，versionCode 19，2026-12-19 发布 |
-| 正式 APK | `dist/childhood-save-0.1.18.apk`，8,867,984 字节 |
-| SHA-256 | `96d9f3ebe3ec6d309bb741e52e7f6c0b7e5668813d394e544e1d754855984327` |
+| 正式版本 | `0.1.19`，versionCode 20，2026-12-20 发布；新数据包北京浮生记1.0.0 / code10000 |
+| 正式 APK | `dist/childhood-save-0.1.19.apk`，8,868,484 字节 |
+| SHA-256 | `cc6492d3b940a9c1b5e3c7ceb8b4d379d6ac13c33d237ad81936b2acb9091e21` |
 | 签名 | 发行证书，v2；证书指纹 `673409a9…ed286` |
-| 发布位置 | GitHub Release `v0.1.18`（Latest）；Gitee 镜像 `master` 同步 |
-| 历史版本 | GitHub Release `v0.1.15` 及 5 个原资产保留；Gitee 已只保留 0.1.18 文件 |
-| 自动化检查 | 51 项 JVM 单测通过；debug/release 构建通过；lint 0 errors / 10 warnings |
-| 发布验收 | 签名/哈希、两平台清单逐字节一致、匿名下载 APK 哈希一致、安装后真实检查更新提示当前为最新 |
+| 发布位置 | GitHub Release `v0.1.19`（Latest）；Gitee 镜像 `master` 同步；旧v0.1.18/v0.1.15保留 |
+| 当前附件 | APK`childhood-save-0.1.19.apk`、`beijing-fushengji-1.0.0.csgame`、`beijing-fushengji-cover.png`；SnowCraft1.0.3/旧封面仍引用v0.1.18附件 |
+| 自动化检查 | 14类55项 JVM 单测通过；debug/release 构建通过；lint 0 errors / 10 warnings；规则38/38、端到端、完整40天通过 |
+| 发布验收 | 签名/哈希、两平台清单逐字节一致、匿名下载哈希、安装后真实检查更新结果见 `VERIFICATION-GITHUB-0.1.19.md` |
 
-正式附件：`childhood-save-0.1.18.apk`、`snowcraft-1.0.3.csgame`、`cover.png`。完整说明与附件校验见 [RELEASE-NOTES-0.1.18.md](RELEASE-NOTES-0.1.18.md)；发布过程见 [VERIFICATION-GITHUB-0.1.18.md](VERIFICATION-GITHUB-0.1.18.md)。
+当前正式说明见 [RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md)；双平台验收见 [VERIFICATION-GITHUB-0.1.19.md](VERIFICATION-GITHUB-0.1.19.md)。0.1.18资料保留为发布档案。
 
 ## 已完成并验证
 
@@ -34,7 +34,7 @@
 - **分享**：双链接文字、1080×1080 双二维码图片；FileProvider 缓存分享，不新增存储权限。
 - **我的游戏**：帮助/导入为 32dp 图标（48dp 热区）；卡片首行显示已安装数量并删除旧底部状态行；标题上下留白收紧；大字体与多选状态已验证。
 
-## 北京浮生记发布构建：待上传
+## 北京浮生记1.0.0：正式发布
 
 - 已按确认的“不改玩法/机制/音效，只适配 Android 与竖屏触摸”完成第二款游戏的 `web-js` 重写候选；不涉及 Bounce Tales/J2ME、Ruffle或SnowCraft。顶部一行七段数码（字段按数值位数动态分配）、黑市与出租屋**固定各8行**（高度按视口只算一次，与当日商品5–8种/库存变化无关，零位移）、预留槽格线、五列地铁/地面底纹地图、五原版场所、合并底栏/40短竖刻度、12px底部圆角保护带、开屏与全部弹窗居中。**2026-12-20 展示修订**：包封面原样采用**用户提供的772×680原版PC实际截图**（不再用移植后截图或蓝灰旧稿；蓝灰稿只留资料馆）；开屏删除“原版玩法与原生音效·竖屏触控适配”整行及标题栏“手机触屏移植”后缀，只留故事、Logo、初始化、按钮和`v1.2.2`；关于保留原作者/来源，开屏/资料馆不再重复移植说明；资料馆导语、图片/原声说明、提示稿/旧稿页脚注、菜单副标题、网吧/邮箱旁注均去掉审稿式声明，改成面向回忆的介绍；资料馆13卡改为整卡可点，打开大图层支持上一张/下一张、方向键、Esc/关闭/遮罩，保留标签/滚动/焦点；商品行上限54→52px、新增随高度增长的模块间距，390×844行高实测降至约50px，下方过渡约9–12px。开屏初始化/随机新闻日记/玩法/数值/原版素材正文不改；包内授权状态措辞、PORT-NOTICE与GPL附件自前轮已移除（风险仅留仓库开发文档）。
 - 源码 `games-src/beijing-fushengji/`，本地包 `local/beijing-fushengji-0.1.0-test.csgame`，独立文档 [BEIJING-FUSHENGJI-PORT.md](BEIJING-FUSHENGJI-PORT.md)。

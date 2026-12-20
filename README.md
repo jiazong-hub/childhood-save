@@ -4,26 +4,21 @@ Android 经典游戏收藏馆与管理启动器。启动器本身不预装游戏
 
 ## 当前正式版本
 
-**0.1.18**（versionCode 19，2026-12-19 正式发布，正式发行密钥签名）。
+**0.1.19**（versionCode 20，2026-12-20 正式发布，正式发行密钥签名）。
 
-- GitHub Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.18>
+- GitHub Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.19>
 - Gitee 国内镜像：<https://gitee.com/jiazong-hub/childhood-save-mirror>
-- 正式 APK：`dist/childhood-save-0.1.18.apk`，8,867,984 字节，SHA-256 `96d9f3ebe3ec6d309bb741e52e7f6c0b7e5668813d394e544e1d754855984327`
-- 附件：`snowcraft-1.0.3.csgame`、`cover.png`（校验值见 [0.1.18 发布说明](docs/RELEASE-NOTES-0.1.18.md)）
-- 签名证书：`673409a9…ed286`，APK Signature Scheme v2
-- 旧正式版 `v0.1.15` 的 GitHub Release 与全部原资产保留；当前 Gitee 镜像只放 0.1.18 的核心文件
+- 正式 APK：`dist/childhood-save-0.1.19.apk`，8,868,484 字节，SHA-256 `cc6492d3b940a9c1b5e3c7ceb8b4d379d6ac13c33d237ad81936b2acb9091e21`
+- 新数据包：`beijing-fushengji-1.0.0.csgame`，5,831,008 字节，SHA-256 `7ee6ba58ebee0eee341f76f1df356572902e00c82551a244b7c1be79073db203`；在线目录封面附件`beijing-fushengji-cover.png`，88,888字节，SHA-256 `a3dc1ec5f8652425d60418821456f3f045b34404644256c3d1a3d92e5f16c67c`
+- SnowCraft 1.0.3继续使用既有v0.1.18 Release附件，未改动；旧正式版 v0.1.18、v0.1.15及其资产保留
+- 签名证书：`673409a9…ed286`，APK Signature Scheme v2，非debuggable
+- 发布说明与校验：[RELEASE-NOTES-0.1.19.md](docs/RELEASE-NOTES-0.1.19.md)；双平台验证：[VERIFICATION-GITHUB-0.1.19.md](docs/VERIFICATION-GITHUB-0.1.19.md)
 
-## 待发布正式构建（本地已生成，尚未上传）
+## 0.1.19 发布内容与本地验证
 
-**2026-12-20：启动器 0.1.19 / versionCode 20 与《北京浮生记》1.0.0 / versionCode 10000 的本地正式构建已完成，等待发布授权；尚未推送 GitHub／Gitee，线上仍是 0.1.18。**
-
-- 启动器 APK：`dist/childhood-save-0.1.19.apk`，**8,868,484 字节**，SHA-256 `cc6492d3b940a9c1b5e3c7ceb8b4d379d6ac13c33d237ad81936b2acb9091e21`；发行证书签名、v2、非debuggable，lint 0 errors / 10 warnings。
-- 北京浮生记数据包：`dist/beijing-fushengji-1.0.0.csgame`，**5,831,008 字节**，SHA-256 `7ee6ba58ebee0eee341f76f1df356572902e00c82551a244b7c1be79073db203`；91项，运行与资料馆素材校验通过。
-- 在线目录封面附件：`dist/beijing-fushengji-cover.png`，88,888字节，SHA-256 `a3dc1ec5f8652425d60418821456f3f045b34404644256c3d1a3d92e5f16c67c`；原版PC截图原样，不作修改。
-- 启动器更新：游戏库只展示目录已上架条目，本地导入未上架包仅在“我的游戏”；移除自研示例游戏及其全部入口；重写“关于”的初心文案；封面解码上限768→1600，修复772×680截图被降成386×340的模糊问题；内置目录同步北京浮生记元数据（不含下载URL，在线刷新后取得下载信息）。
-- 北京浮生记1.0.0：固定八行经典灰交易台、五列地铁/地面地图与原版五场所、居中开屏/弹窗；**封面采用用户772×680原版截图**；商品行上限52px、买进/卖出箭头中心分别对准第3/5行；资料馆13卡统一上缘并可点击放大原图、切上一张/下一张、关闭后保持位置；关于/资料馆只保留客观、面向回忆的介绍。关键词统一`小二黑进北京 · 40天 · PC · 2001`，简介补充别名、原作者郭祥昊与早期文字生存定位。
-- 发布元数据已在本地准备：`launcher.json`（20/0.1.19、最终APK字节数/SHA/URL、3条更新日志）、根`catalog.json`（SnowCraft + 北京浮生记1.0.0、封面附件及Gitee镜像、北京最低启动器20）、内置`catalog.json`和`launcher-changelog.json`。正式说明见 [RELEASE-NOTES-0.1.19.md](docs/RELEASE-NOTES-0.1.19.md)。
-- 验证：clean后JVM **14类55项**、Lint **0 errors/10 warnings**、debug/release构建通过；签名证书`673409a9…ed286`、APK版本20/0.1.19非debuggable；规则Node **38/38**、五尺寸无溢出、交易箭头0.00px、零位移10次、资料馆全套交互、端到端与固定种子完整40天（21,765,651 / 健康91 / 一般般）通过。**正式签名包覆盖升级已实测**：0.1.18正式版（code19）中先导入北京1.0.0，`adb install -r`升级到0.1.19（code20）成功，已安装的北京1.0.0、离线可玩状态与启动均保留；升级后内置目录可见SnowCraft及北京浮生记。尚未执行的是远端上传、匿名下载哈希及0.1.19上线后的线上更新提示。
+- **启动器更新**：游戏库只展示目录中已上架条目，手动导入未上架包只留在“我的游戏”；彻底移除自研示例游戏及其全部入口；重写“关于”页的“把小时候还给你”初心文案；封面解码上限由768提高到1600，修复772×680原版截图被降成386×340而模糊的问题；内置目录同步北京浮生记元数据（不含下载URL，在线刷新后取得下载信息）。内置更新日志与根launcher.json均含0.1.19中英文条目。
+- **北京浮生记1.0.0**：固定八行经典灰交易台、五列地铁/地面地图与原版五场所、居中开屏/弹窗；封面采用用户772×680原版截图；商品行上限52px，买进/卖出箭头中心分别对准第3/5行；资料馆13卡统一上缘并可点击放大原图、切上一张/下一张、关闭后保持位置；关于/资料馆只保留客观、面向回忆的介绍。关键词统一`小二黑进北京 · 40天 · PC · 2001`，简介补充别名、原作者郭祥昊与早期文字生存定位。
+- **验证**：clean后JVM **14类55项**、Lint **0 errors/10 warnings**、debug/signed release构建通过；规则Node **38/38**、五尺寸无溢出、交易箭头0.00px、零位移10次、资料馆全套交互、端到端与固定种子完整40天（21,765,651 / 健康91 / 一般般）通过。实际从正式签名0.1.18覆盖升级0.1.19成功，已安装的北京1.0.0、离线可玩状态与启动均保留。完整记录见[本地验收](docs/VERIFICATION-0.1.19-LOCAL.md)与[双平台发布验收](docs/VERIFICATION-GITHUB-0.1.19.md)。
 
 ## 功能
 

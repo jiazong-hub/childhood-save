@@ -1,6 +1,6 @@
 # 童年存档 0.1.19
 
-本地正式构建已生成（2026-12-20），**等待发布**。尚未上传 GitHub Release 或 Gitee 镜像；线上当前正式版仍是 0.1.18。
+正式发布：2026-12-20。GitHub Release [`v0.1.19`](https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.19) 与 [Gitee 镜像](https://gitee.com/jiazong-hub/childhood-save-mirror) 同步上线；旧版 v0.1.18、v0.1.15 及其资产保留。
 
 ## 启动器 0.1.19（versionCode 20）
 
@@ -34,7 +34,7 @@ SnowCraft 1.0.3及旧封面仍引用现有v0.1.18 Release的未改动资产，�
 
 正式APK为`com.childhoodsave.app`，versionName`0.1.19`，versionCode`20`，非debuggable，APK Signature Scheme v2通过；签名证书SHA-256为`673409a9935f9cd2e47944a42b5f1ea6d6c3c21ebfad9def14110af1467ed286`。APK共85项，不含`.csgame`、`.swf`或Demo资源。
 
-## 本地构建验证
+## 构建验证
 
 - clean后`:app:testDebugUnitTest`：**14类55项通过**，0失败／0错误／0跳过。
 - `:app:assembleDebug`、`:app:assembleRelease`、`:app:lintRelease`：构建成功，Lint **0 errors / 10 warnings**。
@@ -45,4 +45,4 @@ SnowCraft 1.0.3及旧封面仍引用现有v0.1.18 Release的未改动资产，�
 - 数据包91项，校验通过；关键词元数据与1.0.0更新日志校验通过。
 - Android真实覆盖升级：先安装线上正式`childhood-save-0.1.18.apk`（code19、非debuggable），经系统文件选择器导入`beijing-fushengji-1.0.0.csgame`；再以`adb install -r dist/childhood-save-0.1.19.apk`覆盖。新APK为code20/0.1.19、非debuggable，安装后`pm path`哈希为`cc6492d3…1e21`；升级保留已安装的北京浮生记1.0.0，并在“我的游戏”显示`v1.0.0`、可离线游玩，真实点击Play进入GameActivity。升级后的游戏库已显示内置目录两项：SnowCraft与已安装的北京浮生记（`小二黑进北京 · 40天 · PC · 2001`），并有PC筛选。
 
-**尚未执行的发布验收**：GitHub/Gitee上传、两平台匿名下载哈希、0.1.19上线后真实线上“检查更新”发现新版。这些需要在获得当次发布授权并实际上传后完成；本地记录见[DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)与[BEIJING-FUSHENGJI-PORT.md](BEIJING-FUSHENGJI-PORT.md)。
+双平台上传、匿名下载哈希与更新检查的验收记录见 [VERIFICATION-GITHUB-0.1.19.md](VERIFICATION-GITHUB-0.1.19.md)。
