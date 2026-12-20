@@ -16,12 +16,13 @@
 ## 2. 发布前检查
 
 1. 批次范围已收口，用户已确认正式版本号（`versionName`）与 `versionCode`。
-2. 代码与文档冻结；按 [WORKING_RULES.md](WORKING_RULES.md) 的更新日志规范，只挑主要改进记录中英文更新日志，通常每版1–3条，不写逐项小修和内部细节。
+2. 代码与文档冻结；按 [WORKING_RULES.md](WORKING_RULES.md) 的更新日志规范，只挑主要改进记录中英文更新日志，通常每版1–3条，不写逐项小修和内部细节。涉及新游戏或玩家资料变更，必须完成 [NEW_GAME_CHECKLIST.md](NEW_GAME_CHECKLIST.md)：真实manifest及根／内置目录的英文六类字段、逐条中英文更新日志、原版事实、限制与存档声明均齐全。
 3. 更新 `app/src/main/assets/launcher-changelog.json` 的版本条；条目必须为新版在前、版本码与 `launcher.json` 一致。
 4. 更新根 `launcher.json`：`versionCode`、`versionName`、`releaseUrl`、下载 URL（`vX.Y.Z/childhood-save-X.Y.Z.apk`）。大小与 SHA-256 在构建后回填。
 5. 若本次资产挂在新 Release：根 `catalog.json` 中对应 `download.url` / `coverAsset.url` 改到新 Tag 的附件地址；`mirrors.gitee` 由 `tools/prepare-mirror.py` 保持文件名一致。
 6. 写发布说明 `docs/RELEASE-NOTES-X.Y.Z.md`，含更新内容、附件、最终字节数与 SHA-256。
 7. 同用户确认过的此轮改动只发布范围之内内容；不带入未确认改动。
+8. 第三方账目核对：实际release运行时依赖／内嵌运行时版本与根`THIRD_PARTY.md`、APK内`assets/legal/THIRD_PARTY.md`、`LegalContent.kt`及许可原文一致；有新增或升级必须在本次同步，无变化也要记录核对结果。原版内容与第三方软件分开，详情原文、公告与仓库说明的状态一致且无陈旧候选描述。
 
 ## 3. 构建
 
@@ -130,6 +131,8 @@ Gitee 只有文件镜像，没有 Release 页面。镜像仓库：`https://gitee
 [ ] 用户已明确授权本次正式发布，版本号/versionCode 已确认
 [ ] 本批次范围收口，未夹带未确认改动
 [ ] 版本名、更新日志、launcher/catalog URL 已更新
+[ ] 新增游戏门禁：manifest／根目录／内置目录的中英文六类资料与更新日志齐全，真实英文页已验收
+[ ] 第三方软件清单、版本、许可与本次实际分发一致；原版内容与内部风险记录已更新
 [ ] clean + tests + debug + signed release + lint 全部通过
 [ ] aapt2 版本正确且非 debuggable；apksigner v2 证书正确
 [ ] APK bytes/SHA-256 已回填清单与发布说明

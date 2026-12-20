@@ -10,10 +10,11 @@
 ## 开始前先读
 
 1. [WORKING_RULES.md](WORKING_RULES.md) — 强制规则，优先级最高。
-2. [PLAYER_FACING_COPY.md](PLAYER_FACING_COPY.md) — **全项目强制文案规范**：所有游戏和启动器面向玩家只写客观原作署名、移植分工与游戏内容；授权／发布风险只在内部开发文档。
-3. [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) — 当前基线、已验证范围、已知限制。
-4. [RELEASE.md](RELEASE.md) — 正式发布步骤与确认清单。
-5. [RETROSPECTIVE-0.1.18.md](RETROSPECTIVE-0.1.18.md) — 本轮开发复盘与已定的教训。
+2. [NEW_GAME_CHECKLIST.md](NEW_GAME_CHECKLIST.md) — **新增游戏／资料变更／运行时与依赖升级的强制门禁**：原版证据、完整双语、第三方账目、真实成品验收。
+3. [PLAYER_FACING_COPY.md](PLAYER_FACING_COPY.md) — **全项目强制文案规范**：所有游戏和启动器面向玩家只写客观原作署名、移植分工与游戏内容；授权／发布风险只在内部开发文档。
+4. [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) — 当前基线、已验证范围、已知限制。
+5. [RELEASE.md](RELEASE.md) — 正式发布步骤与确认清单。
+6. [RETROSPECTIVE-0.1.18.md](RETROSPECTIVE-0.1.18.md) — 本轮开发复盘与已定的教训。
 
 **默认只做本地工作。没有用户明确要求，不推送 GitHub/Gitee，不建 Tag/Release，不上传清单或文件。需要改东西前先给方案并等待确认。**
 

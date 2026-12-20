@@ -53,6 +53,7 @@
 - 当前启动器只读取 `en`；其它语言标签可保留在数据中，但不会生效。`title.en`（旧清单已有的名称对象）也可直接作为英文标题；`locales.en.title` 优先。
 - `locales` 只影响展示文字，不改变 `gameId`、版本、入口、存档、封面、下载地址或安装校验。
 - 发布修改了展示文字的包仍应递增 `versionCode` 并重新上传；旧包（如 SnowCraft 1.0.1）仍按中文字段回退显示。
+- **新游戏与展示资料修改的强制完整度**：`locales.en`必须提供标题、副标题、`description`、`intro`、逐条`highlights`和`controls`，`changelog`每版同时有非空`changes.zh`与`changes.en`；不能依赖中文基础字段回退。英文必须是真实译文，专名可用约定拉丁译名。发布前在真实成品上逐字段验收；打包、目录、第三方声明与测试要求见[NEW_GAME_CHECKLIST.md](NEW_GAME_CHECKLIST.md)。
 - `tools/prepare-catalog.py` 会把清单的 `locales`（以及 `title` 对象中的其它语言名称）带入生成的目录条目；目录的旧字段仍是中文字符串，新语言读 `locales`。目录与数据包使用同一套字段名和回退规则。
 - 隐私政策等固定界面文案不放在数据包内，由启动器语言决定。数据包不提供独立的语言选择。
 

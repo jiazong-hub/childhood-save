@@ -26,6 +26,7 @@
 | [README.md](../README.md) | 当前版本、功能、构建、目录结构、文档导航 | **当前** |
 | [INSTALL.md](INSTALL.md) | 启动器 APK 与 `.csgame` 的安装/升级说明 | 当前 |
 | [CSGAME-v1.md](CSGAME-v1.md) | `.csgame` 数据包规范 | 当前技术规范 |
+| [NEW_GAME_CHECKLIST.md](NEW_GAME_CHECKLIST.md) | 新增游戏强制门禁：原版资料、完整双语、第三方账目、目录同步、真实成品验证与交付清单 | **当前强制规则** |
 | [RUNTIME-STRATEGY.md](RUNTIME-STRATEGY.md) | 环境依赖策略：内置 / 随游戏数据包 / 独立环境包 | 已确认方向（尚未实施） |
 | [BEIJING-FUSHENGJI-PORT.md](BEIJING-FUSHENGJI-PORT.md) | 北京浮生记：`web-js` 竖屏移植、固定八行/居中/行高与留白、用户原版PC截图封面、精简开屏/资料馆、放大浏览、目录归属、素材与验证 | **正式发布1.0.0（2026-12-20）** |
 | [RELEASE-NOTES-0.1.19.md](RELEASE-NOTES-0.1.19.md) | 启动器0.1.19与北京浮生记1.0.0发布说明、功能清单、最终附件字节数与SHA-256 | **当前正式发布说明** |
