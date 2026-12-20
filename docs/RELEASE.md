@@ -16,7 +16,7 @@
 ## 2. 发布前检查
 
 1. 批次范围已收口，用户已确认正式版本号（`versionName`）与 `versionCode`。
-2. 代码与文档冻结；记录本次变更的中英文更新日志。
+2. 代码与文档冻结；按 [WORKING_RULES.md](WORKING_RULES.md) 的更新日志规范，只挑主要改进记录中英文更新日志，通常每版1–3条，不写逐项小修和内部细节。
 3. 更新 `app/src/main/assets/launcher-changelog.json` 的版本条；条目必须为新版在前、版本码与 `launcher.json` 一致。
 4. 更新根 `launcher.json`：`versionCode`、`versionName`、`releaseUrl`、下载 URL（`vX.Y.Z/childhood-save-X.Y.Z.apk`）。大小与 SHA-256 在构建后回填。
 5. 若本次资产挂在新 Release：根 `catalog.json` 中对应 `download.url` / `coverAsset.url` 改到新 Tag 的附件地址；`mirrors.gitee` 由 `tools/prepare-mirror.py` 保持文件名一致。

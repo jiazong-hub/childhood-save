@@ -106,7 +106,7 @@
 ]
 ```
 
-- `changelog` 是**数据包自己的历史**，版本号用该包的 `versionCode`，与启动器版本没有对应关系。每个新版本把新条目放在最前，并保留以前版本的条目；它只随新数据包进入包内 `manifest.json`。
+- `changelog` 是**数据包自己的历史**，版本号用该包的 `versionCode`，与启动器版本没有对应关系。每个新版本把新条目放在最前，并保留以前版本的条目；它只随新数据包进入包内 `manifest.json`。新条目只写主要改进，通常每版1–3条短句，不逐项罗列小修、细节打磨或内部重构；完整规则见 [WORKING_RULES.md](WORKING_RULES.md)。
 - 当前启动器语言为英文时读 `changes.en`，中文读 `changes.zh`；该语言缺失或为空时宽松回退到另一语言；`changes` 的其它语言标签可保留但当前不会主动读取。
 - 数据包安装后，详情页的「更新日志」读取本地 `manifest.json`，断网也能看。检查数据包更新时，`tools/prepare-catalog.py` 会把 manifest 的 `changelog` 原样复制到 `catalog.json` 的条目，因此下载前就能显示目标版本的变化。
 - 某版本没有 `changelog` 或字段为空时，启动器保持原有检查更新行为，不显示日志区。旧启动器忽略未知字段；这是 `schemaVersion: 1` 的兼容扩展。
