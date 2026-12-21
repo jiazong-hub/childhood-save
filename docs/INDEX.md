@@ -84,12 +84,12 @@
 - 没有单独的 `CHANGELOG.md`：用户可见日志由 `app/src/main/assets/launcher-changelog.json`（内嵌快照）与 `launcher.json`（线上）维护，版本时刻写入 `RELEASE-NOTES-X.Y.Z.md`。
 - 没有推送 `.github/workflows`，无远端 CI。
 - TalkBack 实播、真机手势 `CANCEL` 路径和第三方应用实际接收分享仍未验证；详见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。
-- 北京浮生记1.0.0已随启动器0.1.19正式发布（见上表）；授权风险仍只在内部文档记录。J2ME等其他方向未开始，不在没有用户确认前扩范围。
+- 0.1.22（2026-12-21）已双平台发布：扫雷1.0.0上线，SnowCraft 1.0.4、北京浮生记1.0.1、黄金矿工1.0.0继续提供；当前发布范围与已知验证边界见 [VERIFICATION-GITHUB-0.1.22.md](VERIFICATION-GITHUB-0.1.22.md)。下一款游戏尚未立项，纸牌仅为候选建议，J2ME等其他方向未开始，不在没有用户确认前扩范围。
 
 ## 文档维护规则
 
 1. 当前规则改动先更新 [WORKING_RULES.md](WORKING_RULES.md)；当前状态更新 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。
-2. 正式发布前后才集中更新 [README.md](../README.md)、[RELEASE.md](RELEASE.md) 与本索引；不因为单个小改反复重写。
+2. 每次推送（启动器、数据包或纯文档）后都同步受影响的 [README.md](../README.md)、本索引、[DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)、[HANDOFF_DEEPSEEK.md](HANDOFF_DEEPSEEK.md)、对应游戏/契约与发布验收文档；发布说明、正式版本关系和旧哈希不得与真实状态矛盾。不因为单个小改反复升版本号。
 3. 历史验证与实际结果不改写；如后来被取代，在原文顶部加“历史记录”说明并保留原始内容。
 4. 新文档先写清状态（当前规范 / 当前发布档案 / 历史证据）再放进本索引。
 5. 同一事实以这里指定的单一出处为准，别处使用链接而不复制会过期的数字。

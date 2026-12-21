@@ -1,90 +1,74 @@
 # 开发交接
 
-最后更新：2026-12-20
-当前正式版：**0.1.21 / versionCode 22**
+最后更新：2026-12-21
+当前正式版：**0.1.22 / versionCode 23**（2026-12-21双平台发布）
 
-**0.1.21 / versionCode 22与《黄金矿工》1.0.0 / code10000已于2026-12-20双平台发布**。本轮启动器新增通用触屏手势引擎，数据包声明键位、矿洞区域与HUD探针；详见[RELEASE-NOTES-0.1.21.md](RELEASE-NOTES-0.1.21.md)、[GOLD-MINER.md](GOLD-MINER.md)、[VERIFICATION-GITHUB-0.1.21.md](VERIFICATION-GITHUB-0.1.21.md)。下面更早候选/展示修订/0.1.20等段落为历史过程。
+当前正式内容：启动器通用 `host-pause-v1` 暂停契约、详情安装状态与大封面比例修复、小棋盘／IME／帮助窗口适配，以及新游戏《扫雷》Windows XP版 `1.0.0 / code10000`。发布说明与验收见 [RELEASE-NOTES-0.1.22.md](RELEASE-NOTES-0.1.22.md)、[VERIFICATION-GITHUB-0.1.22.md](VERIFICATION-GITHUB-0.1.22.md)。早期 0.1.21/0.1.20 及更早资料保留为历史，不再代表当前基线。
 
-这是一份面向后续接手者的简洁入口。旧的逐日交接和测试过程已归档到 [archive/HANDOFF_DEEPSEEK-through-0.1.18.md](archive/HANDOFF_DEEPSEEK-through-0.1.18.md)。
+**默认只做本地工作。没有用户明确要求，不提交推送、不建 Tag/Release、不上传资产。修改前先给方案并等待用户确认。每次推送后必须同步受影响的当前文档（见 WORKING_RULES.md）。**
 
-## 开始前先读
+## 先读
 
-1. [WORKING_RULES.md](WORKING_RULES.md) — 强制规则，优先级最高。
-2. [COMPONENT_BOUNDARIES.md](COMPONENT_BOUNDARIES.md) — **0.1.20起启动器不内置游戏资料**；数据包唯一来源、目录生成物、按最小发布单元修复与兼容规则。
-3. [NEW_GAME_CHECKLIST.md](NEW_GAME_CHECKLIST.md) — **新增游戏／资料变更／运行时与依赖升级的强制门禁**：原版证据、完整双语、第三方账目、真实成品验收。
-4. [PLAYER_FACING_COPY.md](PLAYER_FACING_COPY.md) — **全项目强制文案规范**：所有游戏和启动器面向玩家只写客观原作署名、移植分工与游戏内容；授权／发布风险只在内部开发文档。
-5. [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) — 当前基线、已验证范围、已知限制。
-6. [RELEASE.md](RELEASE.md) — 正式发布步骤与确认清单。
-7. [RETROSPECTIVE-0.1.18.md](RETROSPECTIVE-0.1.18.md) — 早期开发复盘与已定的教训。
+1. [WORKING_RULES.md](WORKING_RULES.md)：审批门禁、发布边界、玩家文案、状态与封面比例、推送后文档同步。
+2. [COMPONENT_BOUNDARIES.md](COMPONENT_BOUNDARIES.md)：启动器不内置游戏资料；数据包、目录与启动器按最小发布单元更新。
+3. [NEW_GAME_CHECKLIST.md](NEW_GAME_CHECKLIST.md)：新游戏原版证据、完整双语、第三方账目、真实成品验收、封面与状态检查。
+4. [PLAYER_FACING_COPY.md](PLAYER_FACING_COPY.md)：玩家可见只写游戏内容、客观署名与适配分工；风险只在内部文档。
+5. [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)：当前基线、已验证、已知限制、下一步。
+6. [RELEASE.md](RELEASE.md)：正式构建、双平台推送与发布后核对步骤。
+7. [INDEX.md](INDEX.md)：当前有效的游戏、契约、发布与历史档案入口。
 
-**默认只做本地工作。没有用户明确要求，不推送 GitHub/Gitee，不建 Tag/Release，不上传清单或文件。需要改东西前先给方案并等待确认。**
+## 当前发布基线与产物
 
-## 基线与产物
+- 源码仓库：`D:\童年存档\childhood-save`；分支 `main`；ASCII 构建路径 `S:\childhood-save`（AGP 拒绝非 ASCII 路径）。
+- Gitee 文件镜像：`D:\童年存档\gitee-mirror`，分支 `master`；只放 `catalog.json`、`launcher.json`、README 与 `files/` 当前核心附件，不放源码/测试候选/签名密钥。
+- GitHub Release `v0.1.22` 为 Latest；旧 `v0.1.21`、`v0.1.20`、`v0.1.19`、`v0.1.18`、`v0.1.15` 及资产保留。Gitee 镜像保留四款当前游戏附件；旧镜像 APK 已替换为 0.1.22。
+- 启动器正式 APK：`dist/childhood-save-0.1.22.apk`，**8,877,240字节**，SHA-256 `46fc5c0cd0ea7098300e9489b70a6a4970f88a41fe506928ce88d5180e3a4596`；非debuggable，v2发行签名，证书 SHA-256 `673409a9…ed286`。
+- 根 `launcher.json` 指向 `v0.1.22/childhood-save-0.1.22.apk`，bytes/sha256 与附件一致；`app/src/main/assets/launcher-changelog.json` 含0.1.22条目并与在线 `launcher.json` 同步，共6条历史。清单 SHA-256 `4bf5e2c143f8fd791b08d79045d27f370e76700a62c39e89a97e74f2c9f0fbf0`。
+- 根 `catalog.json` 当前4款：SnowCraft、北京浮生记、黄金矿工、扫雷。清单 SHA-256 `a082b70ca43f52ef9c43b6b0e2c94745b3be30f373b6fa07bb5b884e1dad8d5b`。`dist/`、素材源码、QA日志截图均在 `.gitignore` 中，只本地保留，不随源码仓库提交。
 
-- 仓库：`D:\童年存档\childhood-save`；构建路径：`S:\childhood-save`（AGP 不接受中文路径，环境加载与映射见 [README](../README.md)）。
-- 正式 APK：`dist/childhood-save-0.1.21.apk`，8,871,124字节，SHA-256 `0715c01839ca26c85edc4e1c74254b9bd827f24a60064c5b9f767923dfd900a9`；非debuggable，发行证书v2。内置通用`touch-gestures.js`和`launcher-changelog.json`。
-- GitHub Tag/Release：`v0.1.21`；旧`v0.1.20`/`v0.1.19`/`v0.1.18`/`v0.1.15`标签、Release与附件保留。Gitee镜像`master`同步当前核心文件与清单。
-- 本地非发布构建与历史测试包留在`local/`等忽略目录，**不得分发**。
-- 《黄金矿工》当前正式1.0.0/code10000，`dist/gold-miner-1.0.0.csgame`，350,884字节、SHA-256 `2abf93f131b509c269d9e2bf6c112eba13ee0c877d0fe302474e46f60c7ed07c`、3项（未改原件SWF、原生550×400封面、manifest）。源码`games-src/gold-miner/`被忽略仅本地保留；触屏规则在`manifest.touch`，启动器不含游戏键位/坐标/颜色。封面附件`dist/gold-miner-cover.png`，130,340字节，SHA-256 `816f000e9ea06b1032790e8ab35cf2fd1734904d9fec0f33b7a7939e10e7cba9`。
-- 《北京浮生记》当前正式1.0.1/code10001，`dist/beijing-fushengji-1.0.1.csgame`，**5,831,811字节、SHA-256 `126fcf6c027ea977c9c3e1d4d01f013d2221efbd2ca91544412f36e4e1b8f2df`、91项**；相对1.0.0仅manifest变化，补全六类英文资料、升版并加1.0.1双语日志。源码`games-src/beijing-fushengji/`，移植说明见[BEIJING-FUSHENGJI-PORT.md](BEIJING-FUSHENGJI-PORT.md)。封面仍是用户原版PC截图772×680，SHA-256 `a3dc…6c67`。
-- 《SnowCraft》当前正式1.0.4/code10004，`dist/snowcraft-1.0.4.csgame`，**795,711字节、SHA-256 `38185e437bd48b19109712185d5c4575d2cb8142863eb4c8c9c5d84cd262b509`、3项**；相对1.0.3仅manifest变化，把原启动器硬编码的手势/暂停/Ruffle长按提示迁入`controls`及英文翻译；SWF、封面和玩法未变。
-- 启动器`app/src/main/assets/catalog.json`已删除，内置目录为空；`Catalog.load`从在线缓存与已安装manifest合并。空目录首启已有中英文提示，不允许再恢复内置游戏资料。
-- 2026-12-20展示修订：`make-redesign-cover.py`的移植截图封面已作废，勿再用；封面源为`games-src/beijing-fushengji/cover.png`（用户原图副本），`prepare`复制到包根，校验器要求SHA等于`a3dc…`且不得退回蓝稿。资料馆卡片已改为原生`<button class="archive-card">`，整卡点开`.archive-viewer`；支持按钮/方向键上一张下一张、Esc/关闭按钮/遮罩关闭，背景`dialog.inert`+焦点陷阱，关闭恢复原卡片焦点及滚动；测试`browser-redesign5-archive.mjs`。卡片按钮必须保持flex-column顶部对齐（仅display:block会在同行等高时把短内容卡片垂直居中导致图片上缘下移），顶距实测统一9px。行高上限52px，新增`--gap-map-top/--gap-lower`随lvh增长，390/360×800实测行高50/46px、下方间距约9–12px；360×640仍36px。
-- 获用户确认修复启动器游戏库：手动导入但未上传目录的包只应出现在“我的游戏”。改动 `Catalog.kt`（`GameInfo.catalogListed`、`Catalog.libraryGames`）和 `LibraryScreen.kt`（用目录成员）；已装且目录有同id仍正常显示。`MyGamesScreen`/详情仍用统一列表。JVM新增2项目录归属测试。验收构建必须按 RELEASE.md传全五个线上目录/更新URL参数；漏传会令 `OnlineCatalog.configured=false`，首页隐藏“刷新目录”且冷启动不刷新目录（首版debug包犯过，已修正）。模拟器实修版已验证导入后游戏库无北京、我的游戏有、刷新目录存在、冷启动更新时间戳，可正常启动。
-- 2026-12-20正式化清理（本地未发布）：自研示例游戏已彻底移除，内置目录只有SnowCraft；`games-src/demo/`、`app/src/debug/assets/demo.csgame`、`GameInfo.builtin`与`installBuiltin`链/“安装示例”翻译及测试旧夹具均已删除；`tools/pack-game.py`必须显式传`<game-id>`并输出`local/`。不要再恢复demo条目或把游戏包写入debug assets。关于页`LegalContent.ABOUT_INTENT`保留标题和首句，后续改为童年快乐/初心的中英文新稿，隐私说明不挪进关于初心。该阶段debug验收包已被后续构建覆盖（勿据旧哈希使用，最新包与哈希见下条）。真实模拟器：游戏库仅SnowCraft与All/Flash、Refresh catalog可见、我的游戏保留北京，设置→关于中英文新稿已实拍。JVM53项通过。
-- 发行密钥/口令：`D:\童年存档\release-signing\`；Gitee Token：`D:\童年存档\.toolchain\gitee-token.txt`。两者只在仓库外，禁止打印或入库。
+| 游戏 | 正式版本 / code | 本地正式包 | 字节数 | SHA-256 |
+|---|---|---:|---:|---|
+| SnowCraft | 1.0.4 / 10004 | `dist/snowcraft-1.0.4.csgame` | 795,711 | `38185e437bd48b19109712185d5c4575d2cb8142863eb4c8c9c5d84cd262b509` |
+| 北京浮生记 | 1.0.1 / 10001 | `dist/beijing-fushengji-1.0.1.csgame` | 5,831,811 | `126fcf6c027ea977c9c3e1d4d01f013d2221efbd2ca91544412f36e4e1b8f2df` |
+| 黄金矿工 | 1.0.0 / 10000 | `dist/gold-miner-1.0.0.csgame` | 350,884 | `2abf93f131b509c269d9e2bf6c112eba13ee0c877d0fe302474e46f60c7ed07c` |
+| 扫雷 Windows XP版 | 1.0.0 / 10000 | `dist/minesweeper-xp-1.0.0.csgame` | 300,898 | `a0e696c13d4d10b031f0cf021b525ee48027e0d3cc5e5ab62dda9f76d9f2b92a` |
+
+- 扫雷封面附件 `dist/minesweeper-xp-cover.png`，220,663字节，SHA-256 `393bed098a4b5be9d3fb9b7207549cd820d7d5d6c6c600052069d240c6c3f4e4`；是实际运行专家盘获胜后的未加工截图。目录 `minesweeper-xp.download.minLauncherVersionCode=23`。发布范围、数据来源与验证见 [MINESWEEPER-XP.md](MINESWEEPER-XP.md)。
+- 原版来源与素材：北京、SnowCraft、黄金矿工按各自原版记录；扫雷的英文EXE、官方中文MUI/CHM哈希及提取工具见 [MINESWEEPER-XP.md](MINESWEEPER-XP.md)。`games-src/minesweeper-xp/` 含原版素材整目录忽略；`tools/extract-minesweeper-xp-assets.py`、`make-minesweeper-xp-cover.py`、`prepare-minesweeper-xp.py` 与 `tests/minesweeper-xp/`已入库。测试引用被忽略的本地源码，新克隆后须先按工具准备原件才能跑。
+- 本地证据目录在工作区外 `qa-*`（如 `qa-minesweeper-ui/`、`qa-web-pause/`、`qa-detail-ui/`、`qa-release/`），不入库。发行密钥与口令仅在仓库外 `D:\童年存档\release-signing\`；Gitee 凭据仅在本地外部文件，禁止打印或提交。GitHub 使用 gh 的非过期 OAuth 登录，凭据不在仓库中。
 
 ## 代码地图
 
 | 范围 | 位置 / 入口 |
 |---|---|
-| 应用入口、页面切换、公共 `add`/`addHeader` | `app/src/main/java/com/childhoodsave/app/MainActivity.kt` |
-| 我的游戏（含标题图标与存储卡） | `MyGamesScreen.kt`、`titleIconButton`；两个矢量：`res/drawable/ic_help_outline.xml`、`ic_folder_open_line.xml` |
-| 游戏库 / 收藏 / 详情 / 设置 / 子页面 | `LibraryScreen.kt`、`FavoritesScreen.kt`、`DetailScreen.kt`、`SettingsScreen.kt`、`SubPages.kt` |
-| 公共 UI、配色、圆角/水波纹、按压反馈 | `Ui.kt`、`Motion.kt`、`theme/` |
-| .csgame 导入、安装、卸载、存档 | `GameInstaller.kt`、`PackageValidator.kt`、`SaveBackup.kt` |
-| 目录、更新检查与更新状态 | `Catalog.kt`、`OnlineCatalog.kt`、`UpdateClient.kt`、`UpdateState.kt`、`VerifiedDownload.kt` |
-| 数据源选择、手动切换与回退 | `DownloadSource.kt`、`SourceSwitchDialog.kt`、`VerifiedDownload.kt` |
-| 中英双语与错误文案 | `LanguageManager.kt`、`EnText.kt`、`UiText.kt`、`res/values*/strings.xml` |
-| 启动器/数据包更新日志 | `Changelog.kt`、`assets/launcher-changelog.json`、根 `launcher.json`、`tools/prepare-launcher.py` |
-| 分享文字/二维码/FileProvider | `ShareCenter.kt`、`res/raw/share_qr_card.png`、`res/xml/update_paths.xml` |
-| 游戏宿主 | `GameActivity.kt`、`assets/ruffle/host.html` |
-| **SnowCraft 专属门控与输入修复** | `GameInputPolicy.kt`（只有 SnowCraft 创建 `SnowCraftWebView`）、`SnowCraftInput.kt`（舞台内夹取 / CANCEL→UP）；其它游戏用普通 WebView |
-| 清单与镜像生成 | `tools/prepare-launcher.py`、`prepare-mirror.py`、`prepare-catalog.py`、`prepare-release.py` |
-| 发布元数据 | 根 `catalog.json`、`launcher.json`；内置 `app/src/main/assets/launcher-changelog.json` |
-| 当前规则与验收证据 | `WORKING_RULES.md`、`DEVELOPMENT_STATUS.md`、`VERIFICATION-GITHUB-0.1.18.md`、`RELEASE-NOTES-0.1.18.md` |
-| **北京浮生记规则/触屏界面** | `games-src/beijing-fushengji/game/js/rules.js`、`data.js`、`app.js`；`game/index.html`、`styles.css` 为单屏经典灰主界面/七段数码/灰弹窗；纯规则 Node 测试 `tests/beijing-fushengji/rules.test.mjs` |
-| **启动器目录归属修复** | `Catalog.kt` 的 `GameInfo.catalogListed`/`Catalog.libraryGames`、`LibraryScreen.kt` 过滤；`CatalogTest.kt` 新增本地导入不进游戏库、已列入目录的已安装游戏仍显示两项测试 |
-| **北京浮生记打包与校验** | `tools/prepare-beijing-fushengji.py`、`tools/verify-beijing-fushengji-package.py`；产地在工作区 `local/` |
+| 应用入口、导航、页面公共方法 | `app/src/main/java/com/childhoodsave/app/MainActivity.kt` |
+| 游戏库、我的游戏、收藏、设置 | `LibraryScreen.kt`、`MyGamesScreen.kt`、`FavoritesScreen.kt`、`SettingsScreen.kt`、`SubPages.kt` |
+| 详情页、安装状态与版本信息 | `DetailScreen.kt`、`VersionInfo.kt`（`detailStats`）；未安装可下载显示“可下载版本”，已安装显示实际版本/占用 |
+| 封面加载与详情比例 | `GameCovers.kt`（`detailCoverDisplaySize`）、`Ui.kt`；大封面按原图比例，超280dp高时缩窄容器宽度并居中，小缩略图仍CENTER_CROP |
+| 公共 UI／主题／文案 | `Ui.kt`、`Motion.kt`、`theme/`、`EnText.kt`、`UiText.kt`、`LanguageManager.kt` |
+| 包校验、安装、卸载、存档 | `PackageValidator.kt`、`GameInstaller.kt`、`SaveBackup.kt` |
+| 通用 Web 宿主暂停 | `WebGameLifecycle.kt`、`GameActivity.kt`；清单声明 `runtime.lifecycle:"host-pause-v1"`，页面同步幂等 `window.__childhoodSetPaused(boolean)` |
+| Flash宿主与手势 | `GameActivity.kt`、`app/src/main/assets/ruffle/host.html`、`touch-gestures.js`；SnowCraft专属输入门控 `GameInputPolicy.kt`、`SnowCraftInput.kt` |
+| 在线目录、下载、更新 | `Catalog.kt`、`OnlineCatalog.kt`、`UpdateClient.kt`、`UpdateState.kt`、`VerifiedDownload.kt`、`DownloadSource.kt` |
+| 更新日志 | `Changelog.kt`、`app/src/main/assets/launcher-changelog.json`、根 `launcher.json`、`tools/prepare-launcher.py` |
+| 清单/镜像生成 | `tools/prepare-catalog.py`、`prepare-mirror.py`、`prepare-release.py`、`prepare-launcher.py` |
+| 当前规则与验收 | `WORKING_RULES.md`、`DEVELOPMENT_STATUS.md`、`RELEASE.md`、`RELEASE-NOTES-0.1.22.md`、`VERIFICATION-GITHUB-0.1.22.md` |
+| 扫雷实现（本地忽略源码） | `games-src/minesweeper-xp/game/{engine.js,storage.js,app.js,styles.css,index.html}`、`manifest.json`、`game/assets/`；规则/存读测试 `tests/minesweeper-xp/` |
+| 北京浮生记实现 | `games-src/beijing-fushengji/`；说明 [BEIJING-FUSHENGJI-PORT.md](BEIJING-FUSHENGJI-PORT.md) |
+| 黄金矿工/SnowCraft | 本地忽略源码加原版 SWF；说明 [GOLD-MINER.md](GOLD-MINER.md)、[SnowCraft.md](SnowCraft.md) |
 
-SnowCraft 的触摸/手势/输入类改动保持严格 `gameId == "snowcraft"` 门控，并同时补 `GameInputPolicyTest` 或相应边界单测；不要推广到所有 Flash 游戏。
+## 当前验证摘要与限制
 
-## 日常流程
+- 0.1.22：JVM **70通过**；LintRelease **0 errors / 10项既有 warnings**；正式APK/数据包/覆盖哈希见上；`prepare-mirror.py`、`prepare-launcher.py --check`、`prepare-release.py`通过。完整发布后验收见 [VERIFICATION-GITHUB-0.1.22.md](VERIFICATION-GITHUB-0.1.22.md)。
+- 扫雷：规则/持久化Node **20通过**；桌面Chromium真实触摸 **75/75** 与 Android14 WebView **75/75**；覆盖三档/自定义、首击、计时、和弦、胜负、持久化、200ms标旗、单手双指、菜单、固定帮助/独立搜索、IME和小棋盘边界；音频调用验证 tick/lose/win，无人工听感验收。用户实际试玩确认200ms与成品验收；整套自动化仍是桌面+模拟器，不写成所有实体机矩阵通过。
+- `host-pause-v1`：计时探针Android模拟器 **25/25**，实际调试APK覆盖遮罩、HOME、遮罩中再HOME、熄屏/唤醒、重开、退出，未声明旧Web包不调用；正式APK已验证安装、线上目录、下载安装扫雷、启动。本轮未实测正式0.1.21应用内自更新到0.1.22，只验证了干净安装与在线下载安装游戏。
+- 详情修复：Android14模拟器实际截图与JVM算法测试验证；用户真机截图发现问题后修复；目前未在所有厂商/大字体情况下穷举。
+- GitHub Release API digest与gh下载APK哈希一致，Gitee raw三附件匿名下载哈希一致；GitHub Release大文件的匿名curl在该网络多次超时，边界已记录在验证文档，不伪写成匿名全量下载通过。
+- SnowCraft `ACTION_CANCEL→UP` 真机手势导航路径、TalkBack实播、第三方应用实际接收分享、远端CI未做；详见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。
 
-1. 收到需求 → 只读调研 → 写方案（目标、范围、不做、验证、风险）→ 等待确认。
-2. 得到确认 → 本地修改 → 跑相关测试/构建/lint/模拟器验收 → 本地提交（如需要）。
-3. 批次未结束不推送；不因为每个小修就升版本。多个小问题等用户一起定下一正式版。
-4. 用户明确要求正式发布后，按 [RELEASE.md](RELEASE.md) 更新版本、构建、Release、Gitee 镜像和最终核对。
-5. 遇到需要扩大范围、改版本或触碰远端时先停下确认。
+## 下一步与工作方式
 
-## 验证与构建入口
-
-```powershell
-. 'D:\童年存档\.toolchain\env.ps1'
-subst
-# 仅当 S: 未映射时：subst S: 'D:\童年存档'
-Set-Location S:\childhood-save
-.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease :app:lintRelease `
-  '-PchildhoodVersionCode=19' '-PchildhoodVersionName=0.1.18' --offline
-```
-
-正式签名构建先加载仓库外 `D:\童年存档\release-signing\load-release-env.ps1`；完整 flags、版本要求与发布校验只在 [RELEASE.md](RELEASE.md) 维护，不在此重复一份。
-
-## 交接时仍应知道
-
-- 0.1.18 是当前唯一 Latest；`v0.1.15` 旧 Release 是兼容保留，不是当前版本。
-- 0.1.18-test 的测试提交已从公开 `main` 清除；本地有备份分支 `backup/pre-0.1.18-cleanup`，不要推送。
-- **封面解码与买卖箭头对齐修订（2026-12-20，本地未发布）**：`GameCovers.MAX_DECODED_SIDE`768→**1600**（772×680若超768会被sample=2变成386×340再放大发糊）；抽出`GameCovers.sampleSizeFor`并新增`GameCoversTest`两项边界测试，JVM **14类55项**通过。封面仍是用户原版PC截图规范化副本772×680、原样未改，如后续获得更高原始截图可再替换。`styles.css`交易中列`--trade-verb-h:15px`、`--trade-arrow-h:39px`，`.deal-actions`padding-top和gap改为`--row-h`公式：箭头中心五尺寸对齐第3/5行误差0.00，390×844按钮组买进y174.64–231.64、卖出y273.64–330.64，不超出账本且不重叠。QA`browser-redesign6-measure.mjs`带断言通过；`redesign6-*.log`记录布局/端到端/40天全过。**最新验收APK**：`local/childhood-save-0.1.18-cover-clarity-debug.apk`（10,282,225字节，SHA-256 `c8552e1d8da25dd10ff66eb1f2406d85c2477c8570ce3247974cf07a16b05356`，0.1.18/code19，debug签名，不发布；此前的`release-cleanup`/`library-fix`文件已覆盖为同一最新构建）。Android实装：详情封面明显更清晰；主界面买进箭头正对第3行、卖出正对第5行，真机触摸第3行选中再点箭头仍打开居中数量面板。最新游戏包SHA-256 `7ee6ba58ebee0eee341f76f1df356572902e00c82551a244b7c1be79073db203`、5,831,008字节。
-- **游戏元数据关键词规范（2026-12-20最终）**：`CSGAME-v1.md`新增「展示关键词行规范」——中文名称(别名) · 核心玩法/标志性规则 · 原作平台 · 原版公开发行年份；用带空格` · `，平台只写原作，年份为原版公开发行年，版本/移植/金额不进入。北京manifest用`小二黑进北京 · 40天`、`PC`、`2001`；最终显示`小二黑进北京 · 40天 · PC · 2001`。旧值`40 天，北京，两千元`/`PC / Android 触屏移植`/year2000作废。`小二黑进北京`核实为早期流传别名（原v1.2.2仅见默认玩家名小二黑；外部归档tech51、2006论坛初版/后续文件名互证）；年份2001依据公开资料，2000只是灵感起点。别名为“又名”，主标题仍北京浮生记；简介已补早期文字生存与郭祥昊原作。包校验硬核对metadata/四段格式并输出keywordLine；Android实拍`metadata-android-detail.png`确认。最终包5,831,008字节 SHA `7ee6ba58…`。
-- 北京浮生记最新修订已随0.1.19正式发布并通过规则/浏览器/Android模拟器回归：固定八行零位移、高度再平衡（商品行实测50/36/46/52/52，地图54/36/50/54/54，服务68/50/64/68/68，下方留白增至约9–12px）、居中开屏/弹窗、保护带、用户原版截图封面、精简开屏、怀旧资料馆导语与卡片放大浏览均已落实；买进/卖出箭头中心按行高正对第3/5行，启动器封面解码上限1600不再误降772截图。启动器游戏库只显示目录成员。授权风险只留本地开发文档，不在启动器/数据包显示。已知限制见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) 与 [BEIJING-FUSHENGJI-PORT.md](BEIJING-FUSHENGJI-PORT.md)。
-- 做文档修改时，先看 [INDEX.md](INDEX.md) 的状态列；`docs/archive/`、`VERIFICATION-*`、`ANALYSIS-*`、`AUDIT-*`、`M*.md` 多数是历史证据，不代表当前状态。
+- **下一款游戏尚未批准立项。** 已讨论的 Windows XP《纸牌》只是建议，不是用户确认的范围；不得开始编码或擅自下载/提交新原件。需用户先确认具体游戏与原版版本，再只读调查并提交候选/工作量/风险/测试/回滚方案，批准后实施。
+- 每款新游戏先锁定原件哈希、作者/年份/平台、原文/中文字体与素材来源；Web包复用 `web-js` 和已发布的暂停契约（目录声明最低启动器 code），不把游戏逻辑写进启动器。
+- 常规循环：只读调查 → 方案并等待确认 → 本地实现/验证 → 用户验收 → 明确授权后按 RELEASE.md 发布。每次推送后同步 README、INDEX、DEVELOPMENT_STATUS、本交接、对应游戏/契约文档与发布验收；旧档案保留历史标记，不把候选表述留到已发布状态。
+- 常用验证：`python -X utf8 tools/prepare-minesweeper-xp.py`；`node --test tests/minesweeper-xp/*.test.mjs`；Gradle用 ASCII `S:\childhood-save` 和JDK17+Android SDK36，正式构建参数见 [RELEASE.md](RELEASE.md)。

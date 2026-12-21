@@ -1,4 +1,4 @@
-# Web 游戏宿主暂停／恢复契约（本地验证候选）
+# Web 游戏宿主暂停／恢复契约（host-pause-v1）
 
 日期：2026-12-20。状态：**已随启动器0.1.22 / versionCode 23于2026-12-21正式发布**；验证记录见[VERIFICATION-GITHUB-0.1.22.md](VERIFICATION-GITHUB-0.1.22.md)。
 
@@ -93,7 +93,7 @@ window.__childhoodSetPaused = function (paused) {
 
 Web 契约只在页面完成加载后开始发送；重新加载前会把就绪状态置回false，由新页面 `onPageFinished` 按当时的真实前台／遮罩状态补同步。最终一轮清空日志后的实测没有“未确认”告警；页面未就绪时不会再被误记为游戏拒绝暂停。
 
-## 7. 验证边界与下一步
+## 7. 验证边界与发布后状态
 
 - 这是**通用宿主能力**验证，不是扫雷成品本身的技术验收；扫雷的规则、界面、触摸和资料实现见 [MINESWEEPER-XP.md](MINESWEEPER-XP.md)。本节保留发布前验证时的原始描述。
 - 只验证 Android 14 的该模拟器 WebView。其他 Android／厂商 WebView、真机省电策略、电话中断、多窗口未实测；不能把这些写成全平台通过。
