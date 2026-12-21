@@ -82,14 +82,13 @@ internal fun MainActivity.showDetail(game: GameInfo) {
     val installedVersion = installer.installedVersion(game.id)?.takeIf { it.isNotBlank() }
     val installBytes = if (installed) installer.gameDir(game.id).treeSize() else null
     val downloadBytes = game.download?.bytes
-    val stats = listOf(
-        (game.year.takeIf { it > 0 }?.toString() ?: "—") to tr("发行年份"),
-        (installedVersion ?: tr("未安装")) to tr("已安装版本"),
-        when {
-            installed -> formatSize(installBytes ?: 0L) to tr("安装占用")
-            downloadBytes != null -> formatSize(downloadBytes) to tr("下载大小")
-            else -> game.version to tr("游戏版本")
-        }
+    val stats = detailStats(
+        year = game.year,
+        version = game.version,
+        installed = installed,
+        installedVersion = installedVersion,
+        downloadBytes = downloadBytes,
+        installBytes = installBytes
     )
     if (resources.configuration.fontScale >= 1.5f) {
         // 大字体：统计卡改为 2 + 1 两行，避免三列里标签和数值被挤成多行。

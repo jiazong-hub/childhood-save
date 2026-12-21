@@ -4,17 +4,23 @@ Android 经典游戏收藏馆与管理启动器。启动器本身不预装游戏
 
 ## 当前正式版本
 
-**0.1.21**（versionCode 22，2026-12-20 正式发布，正式发行密钥签名）。
+**0.1.22**（versionCode 23，2026-12-21 正式发布，正式发行密钥签名）。
 
-- GitHub Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.21>
+- GitHub Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.22>
 - Gitee 国内镜像：<https://gitee.com/jiazong-hub/childhood-save-mirror>
-- 正式 APK：`dist/childhood-save-0.1.21.apk`，8,871,124 字节，SHA-256 `0715c01839ca26c85edc4e1c74254b9bd827f24a60064c5b9f767923dfd900a9`
-- 新游戏：`gold-miner-1.0.0.csgame`，350,884字节，SHA-256 `2abf93f131b509c269d9e2bf6c112eba13ee0c877d0fe302474e46f60c7ed07c`；封面`gold-miner-cover.png`，130,340字节，SHA-256 `816f000e9ea06b1032790e8ab35cf2fd1734904d9fec0f33b7a7939e10e7cba9`
-- 继续提供：`beijing-fushengji-1.0.1.csgame`、`snowcraft-1.0.4.csgame`及SnowCraft目录封面；旧正式版v0.1.20、v0.1.19、v0.1.18、v0.1.15及资产保留
+- 正式 APK：`dist/childhood-save-0.1.22.apk`，8,877,240 字节，SHA-256 `46fc5c0cd0ea7098300e9489b70a6a4970f88a41fe506928ce88d5180e3a4596`
+- 新游戏：`minesweeper-xp-1.0.0.csgame`，300,898字节，SHA-256 `a0e696c13d4d10b031f0cf021b525ee48027e0d3cc5e5ab62dda9f76d9f2b92a`；封面`minesweeper-xp-cover.png`，220,663字节，SHA-256 `393bed098a4b5be9d3fb9b7207549cd820d7d5d6c6c600052069d240c6c3f4e4`
+- 继续提供：`gold-miner-1.0.0.csgame`、`beijing-fushengji-1.0.1.csgame`、`snowcraft-1.0.4.csgame`及其封面；旧正式版v0.1.21、v0.1.20、v0.1.19、v0.1.18、v0.1.15及资产保留
 - 签名证书：`673409a9…ed286`，APK Signature Scheme v2，非debuggable
-- 发布说明与校验：[RELEASE-NOTES-0.1.21.md](docs/RELEASE-NOTES-0.1.21.md)；双平台验证：[VERIFICATION-GITHUB-0.1.21.md](docs/VERIFICATION-GITHUB-0.1.21.md)
+- 发布说明与校验：[RELEASE-NOTES-0.1.22.md](docs/RELEASE-NOTES-0.1.22.md)；双平台验证：[VERIFICATION-GITHUB-0.1.22.md](docs/VERIFICATION-GITHUB-0.1.22.md)
 
-## 0.1.21 发布内容
+## 0.1.22 发布内容
+
+- **《扫雷》Windows XP版1.0.0上线**：保留官方简体中文界面、原版美术与声音，三档难度、自定义雷区、首击安全、999秒计时、和弦与最快成绩。触屏轻点翻开或和弦，按住约0.2秒立即标旗，双指缩放平移；需要启动器code23及以上。
+- **Web游戏暂停/恢复**：声明`host-pause-v1`的Web游戏在暂停菜单、切后台、熄屏时可靠停表停声，恢复后从原暂停秒数继续；旧Web包与Flash行为不变。
+- **详情与小屏适配**：未安装条目显示可下载版本而非“未安装／已安装版本”；详情大封面按真实图片比例适配，不再出现内部留白。另修复小棋盘菜单过大、软键盘弹出时背景棋盘缩小、帮助窗口切换抖动，并把“查找帮助主题”做成独立关键字搜索窗口。
+
+## 0.1.21 发布内容（历史）
 
 - **Flash触屏手势**：启动器新增通用手势桥，可按各数据包声明的键位、可触摸区域与界面特征，把轻点和方向短滑转换为原版方向键；启动器仍不含具体游戏资料或黄金矿工专用坐标、颜色。
 - **《黄金矿工》1.0.0上线**：2003经典Flash版，保留完整原件。轻点矿洞下钩、回拉时上滑使用炸药、出钩瞬间左右滑空钩收回；标题、操作说明、全屏菜单和商城按钮保留原版点击。需要启动器code22及以上。

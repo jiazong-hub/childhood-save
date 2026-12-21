@@ -6,6 +6,37 @@ import android.graphics.BitmapFactory
 import java.io.File
 import java.util.Locale
 import java.util.concurrent.Executors
+import kotlin.math.roundToInt
+
+internal data class CoverDisplaySize(val width: Int, val height: Int)
+
+/**
+ * Size of the large detail-page cover, whose rounded container must itself have
+ * the cover's real aspect ratio. Use the full available width while it fits
+ * under [maxHeight]; when the art is taller it is the *width* that shrinks (and
+ * the view is centred by the caller), never a fixed-width letterboxed image.
+ *
+ * Small list covers intentionally keep CENTER_CROP thumbnails; this rule is for
+ * the large, fully shown cover on the detail page.
+ */
+internal fun detailCoverDisplaySize(
+    availableWidth: Int,
+    imageWidth: Int,
+    imageHeight: Int,
+    maxHeight: Int
+): CoverDisplaySize {
+    if (availableWidth <= 0 || imageWidth <= 0 || imageHeight <= 0 || maxHeight <= 0) {
+        return CoverDisplaySize(0, 0)
+    }
+    val naturalHeight = availableWidth.toDouble() * imageHeight / imageWidth
+    if (naturalHeight <= maxHeight) {
+        return CoverDisplaySize(availableWidth, naturalHeight.roundToInt().coerceAtLeast(1))
+    }
+    val width = (maxHeight.toDouble() * imageWidth / imageHeight)
+        .roundToInt()
+        .coerceIn(1, availableWidth)
+    return CoverDisplaySize(width, maxHeight)
+}
 
 internal object GameCovers {
     private const val MAX_CACHE_BYTES = 24L * 1024 * 1024

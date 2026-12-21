@@ -70,6 +70,12 @@ object PackageValidator {
             if (runtimeId == "flash-ruffle") entry.endsWith(".swf", ignoreCase = true)
             else entry.endsWith(".html", ignoreCase = true) || entry.endsWith(".htm", ignoreCase = true)
         ) { trf("入口文件与运行时不匹配: {0}", entry) }
+        if (runtime != null && runtime.has("lifecycle")) {
+            val lifecycle = runtime.opt("lifecycle")
+            require(runtimeId == "web-js" && lifecycle == WEB_LIFECYCLE_HOST_PAUSE_V1) {
+                trf("不支持的宿主生命周期: {0}", lifecycle?.toString() ?: "null")
+            }
+        }
 
         return Validated(gameId, version, versionCode, entry)
     }

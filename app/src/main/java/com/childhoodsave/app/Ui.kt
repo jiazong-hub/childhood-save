@@ -215,19 +215,25 @@ internal fun MainActivity.gameCoverView(
             runOnUiThread {
                 if (container.parent != null && !isDestroyed) {
                     image.setImageBitmap(bitmap)
-                    if (fitAspect && bitmap.width > 0) {
-                        // 0.1.15 的详情大封面：按原图实际宽高比完整显示，不裁上也不裁下。
+                    if (fitAspect && bitmap.width > 0 && bitmap.height > 0) {
+                        // The rounded container itself adopts the image's aspect ratio.
+                        // If height would exceed the limit, shrink the container's WIDTH
+                        // (and centre it); never keep a fixed width with blank side bars.
                         container.post {
-                            val width = container.width
-                            if (width > 0) {
-                                val height = (width.toLong() * bitmap.height / bitmap.width)
-                                    .toInt()
-                                    .coerceIn(dp(120f), dp(280f))
-                                val params = container.layoutParams
-                                if (params != null && params.height != height) {
-                                    params.height = height
-                                    container.layoutParams = params
+                            val size = detailCoverDisplaySize(
+                                availableWidth = container.width,
+                                imageWidth = bitmap.width,
+                                imageHeight = bitmap.height,
+                                maxHeight = dp(280f)
+                            )
+                            val params = container.layoutParams
+                            if (size.width > 0 && params != null) {
+                                params.width = size.width
+                                params.height = size.height
+                                if (params is LinearLayout.LayoutParams) {
+                                    params.gravity = Gravity.CENTER_HORIZONTAL
                                 }
+                                container.layoutParams = params
                             }
                         }
                     }

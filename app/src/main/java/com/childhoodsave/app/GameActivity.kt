@@ -40,6 +40,8 @@ class GameActivity : Activity() {
     private var paused = false
     private var foreground = false
     private var pauseGeneration = 0
+    private var webLifecycle = false
+    private var webLifecycleReady = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,6 +66,7 @@ class GameActivity : Activity() {
 
         val runtime = manifest?.optJSONObject("runtime")?.optString("id") ?: "web-js"
         isFlash = runtime == "flash-ruffle"
+        webLifecycle = runtime == "web-js" && supportsHostPause(manifest)
         saveDir = File(filesDir, "saves/$gameId").apply { mkdirs() }
 
         applyOrientation(manifest)
@@ -112,7 +115,8 @@ class GameActivity : Activity() {
         val assets = loader.build()
         web.webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView, url: String) {
-                if (isFlash) updateFlashPlayback()
+                if (webLifecycle) webLifecycleReady = true
+                if (isFlash || webLifecycle) updateGamePlayback()
             }
 
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean =
@@ -226,7 +230,7 @@ class GameActivity : Activity() {
         super.onPause()
         foreground = false
         if (!::web.isInitialized) return
-        updateFlashPlayback()
+        updateGamePlayback()
         if (!isFinishing) persistStorage()
         web.onPause()
     }
@@ -236,7 +240,7 @@ class GameActivity : Activity() {
         foreground = true
         goFullscreen()
         if (::web.isInitialized && !paused) web.onResume()
-        updateFlashPlayback()
+        updateGamePlayback()
     }
 
     override fun onDestroy() {
@@ -248,10 +252,26 @@ class GameActivity : Activity() {
         super.onDestroy()
     }
 
-    private fun updateFlashPlayback() {
-        if (!isFlash || !::web.isInitialized || isDestroyed) return
-        val suspend = !foreground || paused || isFinishing
-        web.evaluateJavascript("window.__childhoodSetPaused && window.__childhoodSetPaused($suspend)", null)
+    /**
+     * Flash 保持既有调用方式；声明 host-pause-v1 的 web-js 包使用同一函数名，
+     * 但返回 true 确认已应用。未声明的普通 Web 包不调用新契约。
+     */
+    private fun updateGamePlayback() {
+        if (!::web.isInitialized || isDestroyed) return
+        val suspend = isGameSuspended(foreground, paused, isFinishing || isDestroyed)
+        if (isFlash) {
+            web.evaluateJavascript("window.__childhoodSetPaused && window.__childhoodSetPaused($suspend)", null)
+            return
+        }
+        // 页面脚本尚未加载完成时由 onPageFinished 按当时的实际状态补同步，不能把“未就绪”误报为拒绝。
+        if (!webLifecycle || !webLifecycleReady) return
+        web.evaluateJavascript(webHostPauseScript(suspend)) { rawValue ->
+            if (isDestroyed || webHostPauseAccepted(rawValue)) return@evaluateJavascript
+            android.util.Log.w(
+                "GameHost",
+                "web host lifecycle was not acknowledged: ${webHostPauseResult(rawValue) ?: "invalid"} (suspend=$suspend)"
+            )
+        }
     }
 
     @Deprecated("Deprecated in Java")
@@ -278,7 +298,7 @@ class GameActivity : Activity() {
                 paused = false
                 pauseGeneration++
                 web.onResume()
-                updateFlashPlayback()
+                updateGamePlayback()
             },
             onNegative = {
                 paused = false
@@ -289,6 +309,7 @@ class GameActivity : Activity() {
                 paused = false
                 pauseGeneration++
                 web.onResume()
+                webLifecycleReady = false
                 web.loadUrl(gameUrl)
             },
             onDismiss = {
@@ -296,7 +317,7 @@ class GameActivity : Activity() {
                     paused = false
                     pauseGeneration++
                     web.onResume()
-                    updateFlashPlayback()
+                    updateGamePlayback()
                 }
             }
         )
@@ -306,7 +327,7 @@ class GameActivity : Activity() {
     private fun pauseGame() {
         paused = true
         val generation = ++pauseGeneration
-        updateFlashPlayback()
+        updateGamePlayback()
         persistStorage {
             if (paused && generation == pauseGeneration) web.onPause()
         }

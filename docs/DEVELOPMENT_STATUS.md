@@ -1,9 +1,9 @@
 # 开发状态
 
-最后更新：2026-12-20
-当前正式版本：**0.1.21 / versionCode 22**
+最后更新：2026-12-21
+当前正式版本：**0.1.22 / versionCode 23**
 
-> **0.1.21 / versionCode 22与《黄金矿工》1.0.0 / code10000已于2026-12-20双平台发布。** 启动器新增通用触屏手势能力，数据包声明键位、矿洞区域和界面探针，目录设置最低启动器版本22。详见[RELEASE-NOTES-0.1.21.md](RELEASE-NOTES-0.1.21.md)、[GOLD-MINER.md](GOLD-MINER.md)及[VERIFICATION-GITHUB-0.1.21.md](VERIFICATION-GITHUB-0.1.21.md)。下面更早轮次“本地候选/未发布”文字是历史过程。
+> **0.1.22 / versionCode 23与《扫雷》Windows XP版1.0.0 / code10000已于2026-12-21双平台发布。** 启动器新增通用`host-pause-v1`暂停契约（扫雷目录要求启动器code≥23），并修复详情安装状态、窄幅封面比例、小棋盘菜单、IME背景与帮助窗口。详见[RELEASE-NOTES-0.1.22.md](RELEASE-NOTES-0.1.22.md)、[MINESWEEPER-XP.md](MINESWEEPER-XP.md)及[VERIFICATION-GITHUB-0.1.22.md](VERIFICATION-GITHUB-0.1.22.md)。下面更早轮次“本地候选/未发布”文字是历史过程。
 
 本页是当前状态的单一入口。规则见 [WORKING_RULES.md](WORKING_RULES.md)，发布步骤见 [RELEASE.md](RELEASE.md)，历史阶段记录不再放在本页。
 
@@ -11,17 +11,17 @@
 
 | 项目 | 状态 |
 |---|---|
-| 正式版本 | `0.1.21`，versionCode 22，2026-12-20发布；新增数据包黄金矿工1.0.0 / code10000，继续提供北京浮生记1.0.1 / code10001、SnowCraft1.0.4 / code10004 |
-| 正式 APK | `dist/childhood-save-0.1.21.apk`，8,871,124 字节 |
-| SHA-256 | `0715c01839ca26c85edc4e1c74254b9bd827f24a60064c5b9f767923dfd900a9` |
+| 正式版本 | `0.1.22`，versionCode 23，2026-12-21发布；新增数据包扫雷Windows XP版1.0.0 / code10000，继续提供黄金矿工1.0.0 / code10000、北京浮生记1.0.1 / code10001、SnowCraft1.0.4 / code10004 |
+| 正式 APK | `dist/childhood-save-0.1.22.apk`，8,877,240 字节 |
+| SHA-256 | `46fc5c0cd0ea7098300e9489b70a6a4970f88a41fe506928ce88d5180e3a4596` |
 | 签名 | 发行证书，v2；证书指纹 `673409a9…ed286` |
-| 发布位置 | GitHub Release `v0.1.21`（Latest）；Gitee镜像`master`同步；旧v0.1.20/v0.1.19/v0.1.18/v0.1.15保留 |
-| 当前附件 | `childhood-save-0.1.21.apk`、`gold-miner-1.0.0.csgame`、`gold-miner-cover.png`；旧游戏数据包继续由v0.1.20 Release提供 |
+| 发布位置 | GitHub Release `v0.1.22`（Latest）；Gitee镜像`master`同步；旧v0.1.21/v0.1.20/v0.1.19/v0.1.18/v0.1.15保留 |
+| 当前附件 | `childhood-save-0.1.22.apk`、`minesweeper-xp-1.0.0.csgame`、`minesweeper-xp-cover.png`；既有游戏数据包继续由原Release或当前镜像提供 |
 | 组件边界 | 启动器零内置游戏资料；`touch-gestures.js`只含通用手势/坐标/采样/派发引擎；游戏键位、区域、颜色与探针由数据包`manifest.touch`提供；目录只发布清单与附件 |
-| 自动化检查 | JVM 59项通过；手势/配置Node 11项、Chromium真实触摸21项通过；clean debug/release构建与lintRelease通过，0 errors/10 warnings |
-| 发布验收 | 签名/哈希、正式0.1.20→0.1.21覆盖升级与数据保留、Android真实触摸、两平台匿名下载和线上目录结果见`VERIFICATION-GITHUB-0.1.21.md` |
+| 自动化检查 | JVM 70项通过；扫雷Node规则/存储20项、桌面与Android WebView各75项通过；clean debug/release构建与lintRelease通过，0 errors/10 warnings |
+| 发布验收 | 签名/哈希、正式更新与数据保留、Android页面与宿主暂停、两平台匿名下载和线上目录结果见`VERIFICATION-GITHUB-0.1.22.md` |
 
-当前正式说明见 [RELEASE-NOTES-0.1.21.md](RELEASE-NOTES-0.1.21.md)；双平台验收见 [VERIFICATION-GITHUB-0.1.21.md](VERIFICATION-GITHUB-0.1.21.md)。0.1.20及以前资料保留为发布档案。
+当前正式说明见 [RELEASE-NOTES-0.1.22.md](RELEASE-NOTES-0.1.22.md)；双平台验收见 [VERIFICATION-GITHUB-0.1.22.md](VERIFICATION-GITHUB-0.1.22.md)。0.1.21及以前资料保留为发布档案。
 
 ## 已完成并验证
 

@@ -63,6 +63,33 @@ class PackageValidatorTest {
     }
 
     @Test
+    fun `known web host lifecycle is accepted and unknown or non web lifecycle is rejected`() {
+        val declared = manifest.replace(
+            "\"entry\": \"game/index.html\"",
+            "\"entry\": \"game/index.html\", \"lifecycle\": \"host-pause-v1\""
+        )
+        val file = pkg(
+            "manifest.json" to declared.toByteArray(),
+            "game/index.html" to "<html></html>".toByteArray()
+        )
+        assertEquals("demo", validate(file).gameId)
+
+        for (invalid in listOf(
+            declared.replace("host-pause-v1", "host-pause-v2"),
+            manifest.replace(
+                "\"entry\": \"game/index.html\"",
+                "\"entry\": \"game/index.html\", \"lifecycle\": 1"
+            ),
+            manifest.replace("web-js", "flash-ruffle")
+                .replace("game/index.html", "game/movie.swf")
+                .replace("\"entry\": \"game/movie.swf\"", "\"entry\": \"game/movie.swf\", \"lifecycle\": \"host-pause-v1\"")
+        )) {
+            val bad = pkg("manifest.json" to invalid.toByteArray(), "game/index.html" to ByteArray(0), "game/movie.swf" to ByteArray(0))
+            assertThrows(IllegalArgumentException::class.java) { validate(bad) }
+        }
+    }
+
+    @Test
     fun `path traversal is rejected`() {
         val f = pkg(
             "manifest.json" to manifest.toByteArray(),

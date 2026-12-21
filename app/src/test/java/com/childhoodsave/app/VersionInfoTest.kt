@@ -58,4 +58,48 @@ class VersionInfoTest {
         assertTrue(text.contains("下载大小 ${formatSize(123456)}"))
         assertFalse(text.contains("安装占用"))
     }
+
+    @Test
+    fun uninstalledCatalogEntryShowsAvailableVersionNotAnInstalledVersionClaim() {
+        val stats = detailStats(
+            year = 2001,
+            version = "1.0.1",
+            installed = false,
+            installedVersion = null,
+            downloadBytes = 5_872_025,
+            installBytes = null
+        )
+        assertEquals("2001" to "发行年份", stats[0])
+        assertEquals("1.0.1" to "可下载版本", stats[1])
+        assertEquals(formatSize(5_872_025) to "下载大小", stats[2])
+        assertFalse(stats.any { it.first == "未安装" && it.second == "已安装版本" })
+    }
+
+    @Test
+    fun installedEntryShowsInstalledVersionAndFootprint() {
+        val stats = detailStats(
+            year = 2001,
+            version = "1.0.1",
+            installed = true,
+            installedVersion = "1.0.0",
+            downloadBytes = 5_872_025,
+            installBytes = 6_291_456
+        )
+        assertEquals("1.0.0" to "已安装版本", stats[1])
+        assertEquals(formatSize(6_291_456) to "安装占用", stats[2])
+    }
+
+    @Test
+    fun installedWithoutVersionNeverClaimsToBeUninstalled() {
+        val stats = detailStats(2001, "1.0.1", installed = true, installedVersion = null, downloadBytes = null, installBytes = 0)
+        assertEquals("已安装" to "安装状态", stats[1])
+    }
+
+    @Test
+    fun localEntryWithoutInstallOrDownloadShowsTruthfulStatusAndGameVersion() {
+        val stats = detailStats(0, "2.3.0", installed = false, installedVersion = null, downloadBytes = null, installBytes = null)
+        assertEquals("—" to "发行年份", stats[0])
+        assertEquals("未安装" to "安装状态", stats[1])
+        assertEquals("2.3.0" to "游戏版本", stats[2])
+    }
 }

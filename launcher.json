@@ -1,17 +1,33 @@
 {
   "launcher": {
-    "versionCode": 22,
-    "versionName": "0.1.21",
-    "releaseUrl": "https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.21",
+    "versionCode": 23,
+    "versionName": "0.1.22",
+    "releaseUrl": "https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.22",
     "download": {
-      "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.21/childhood-save-0.1.21.apk",
-      "bytes": 8871124,
-      "sha256": "0715c01839ca26c85edc4e1c74254b9bd827f24a60064c5b9f767923dfd900a9",
+      "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.22/childhood-save-0.1.22.apk",
+      "bytes": 8877240,
+      "sha256": "46fc5c0cd0ea7098300e9489b70a6a4970f88a41fe506928ce88d5180e3a4596",
       "mirrors": {
-        "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/childhood-save-0.1.21.apk"
+        "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/childhood-save-0.1.22.apk"
       }
     },
     "changelog": [
+      {
+        "versionCode": 23,
+        "version": "0.1.22",
+        "changes": {
+          "zh": [
+            "新增《扫雷》Windows XP版：官方简体中文界面、原版美术与声音，支持三档难度、自定义雷区与最快成绩；触屏可轻点翻开或和弦、按住约0.2秒标旗、双指缩放平移。",
+            "Web游戏暂停更可靠：支持暂停契约的游戏在打开暂停菜单、切到后台或熄屏时自动停表停声，回来后从暂停前的时间继续。",
+            "改进游戏详情和操作界面：未安装时清楚显示可下载版本，大封面按图片真实比例展示不再出现内部空边；小棋盘菜单、输入法弹出时的背景与帮助窗口尺寸也已修正。"
+          ],
+          "en": [
+            "Added Windows XP Minesweeper with its official Simplified Chinese interface, original artwork and sounds, three difficulties, custom fields and fastest-time records. On touch screens, tap to reveal or chord, hold for about 0.2 seconds to flag, and use two fingers to zoom or pan.",
+            "More reliable pausing for web games: when a game supports the pause contract, opening the pause menu, switching away or turning off the screen stops its clock and sound. Play resumes from the time where it paused.",
+            "Improved game details and in-game layout: an available version is shown clearly before installation, large covers keep their true proportions without blank bars, and small-board menus, the board behind the keyboard, and Help windows now behave consistently."
+          ]
+        }
+      },
       {
         "versionCode": 22,
         "version": "0.1.21",

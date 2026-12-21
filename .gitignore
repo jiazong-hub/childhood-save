@@ -16,6 +16,7 @@ dist/
 # 素材审计前不公开的历史重制源码、历史截图
 games-src/snowcraft-remaster/
 /games-src/gold-miner/
+/games-src/minesweeper-xp/
 docs/screenshots/
 
 # 原版素材的本地中间产物（如存在）

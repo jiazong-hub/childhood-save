@@ -263,6 +263,75 @@
           "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/gold-miner-cover.png"
         }
       }
+    },
+    {
+      "id": "minesweeper-xp",
+      "title": "扫雷（Windows XP 版）",
+      "subtitle": "WinMine · 数雷推理",
+      "platform": "PC",
+      "year": 2001,
+      "version": "1.0.0",
+      "versionCode": 10000,
+      "description": "Robert Donner与Curt Johnson创作、Microsoft发行的Windows XP扫雷，以官方简体中文界面呈现。翻遍雷区、标记地雷，用最快时间刷新英雄榜；童年存档仅做运行与Android触屏适配。",
+      "author": "Robert Donner、Curt Johnson / Microsoft",
+      "controls": "轻点未翻开格翻开；按住约0.2秒立即插旗，再次按住取消旗，默认不循环问号，可在游戏菜单开启原版问号标记。轻点已翻开的数字格进行和弦，按住已翻开的数字仍按和弦处理。两指捏合缩放、平移；单指不负责平移。移出原格、第二指加入或系统取消会取消尚未提交的操作。按设备返回键打开暂停菜单；最佳成绩和设置保存在本机，进行中的一局不保存。",
+      "hasSave": false,
+      "intro": "《扫雷》是Windows XP随附的经典推理游戏。九宫格里的数字表示周围八格中的地雷数；从第一次翻开开始计时，翻遍所有安全格即获胜。Windows XP版保留了首次点击的安全处理、三档难度、自定义雷区、问号标记（可开启）与三档最快成绩。\n这份数据包使用锁定的5.1.2600.0原件美术与声音，并采用微软官方简体中文语言包中的菜单、对话框、提示文字及宋体设定。童年存档仅完成运行集成与Android触屏适配，不改动原作规则。",
+      "highlights": [
+        "Windows XP原版体验：官方简体中文界面、经典立体方格、数字、笑脸与三段原声",
+        "保留三档难度、自定义雷区、999秒计时、首击落雷迁移与三档最快成绩",
+        "为触屏重新映射：轻点翻开或和弦，按住约0.2秒标旗；双指缩放平移，单指只操作棋盘"
+      ],
+      "locales": {
+        "en": {
+          "title": "Minesweeper (Windows XP)",
+          "subtitle": "WinMine · Mine-count logic",
+          "description": "Microsoft's Windows XP Minesweeper, created by Robert Donner and Curt Johnson, presented with its official Simplified Chinese interface. Clear the field, mark mines and set your fastest time on the Heroes list. Childhood Save only provides runtime integration and Android touch adaptation.",
+          "intro": "Minesweeper is the classic deduction game bundled with Windows XP. Each number tells how many of the eight surrounding squares contain mines. The clock starts on the first reveal; revealing every safe square wins. The Windows XP edition preserves safe handling of a first-click mine, three standard difficulties, custom fields, optional question marks and three fastest-time records.\nThis package uses the locked 5.1.2600.0 original artwork and sounds, together with the menus, dialogs, prompts and Song type setting from Microsoft's official Simplified Chinese language pack. Childhood Save only provides runtime integration and Android touch adaptation; the original rules are unchanged.",
+          "controls": "Tap a covered square to reveal it. Hold for about 0.2 seconds to flag it immediately; hold again to remove the flag. Question marks are off by default and can be enabled with the original Marks option in the Game menu. Tap a revealed number to chord it; holding a revealed number still chords it. Pinch or drag with two fingers to zoom and pan the board; one finger never pans. Moving outside the original square, adding a second finger or a system cancel discards any uncommitted action. Use the device Back button for the pause menu. Best times and settings are kept on this device; an unfinished round is not saved.",
+          "highlights": [
+            "The Windows XP experience: official Simplified Chinese menus, classic embossed tiles, numbers, smiley faces and all three original sounds",
+            "All three difficulties, custom fields, the 999-second clock, first-click mine relocation and fastest-time records for each level",
+            "Reworked for touch: tap to reveal or chord, hold for about 0.2 seconds to flag, and use two fingers to zoom or pan while one finger operates the board"
+          ]
+        },
+        "zh-CN": {
+          "title": "扫雷（Windows XP 版）"
+        }
+      },
+      "changelog": [
+        {
+          "versionCode": 10000,
+          "version": "1.0.0",
+          "changes": {
+            "zh": [
+              "经典Windows XP扫雷上线：官方简体中文界面、原版美术与声音，支持三档难度、自定义雷区、首击安全、计时与最快成绩。",
+              "为触屏重新映射：轻点翻开或和弦，按住约0.2秒立即标旗，双指缩放平移；设置、三档英雄榜与可选的问号标记均保留。"
+            ],
+            "en": [
+              "Windows XP Minesweeper is here with its official Simplified Chinese interface, original artwork and sounds, three difficulties, custom fields, first-click safety, timing and fastest-time records.",
+              "Touch controls are remapped: tap to reveal or chord, hold for about 0.2 seconds to flag immediately, and pinch or drag with two fingers to zoom and pan. Settings, three Heroes lists and optional question marks are retained."
+            ]
+          }
+        }
+      ],
+      "download": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.22/minesweeper-xp-1.0.0.csgame",
+        "bytes": 300898,
+        "sha256": "a0e696c13d4d10b031f0cf021b525ee48027e0d3cc5e5ab62dda9f76d9f2b92a",
+        "minLauncherVersionCode": 23,
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/minesweeper-xp-1.0.0.csgame"
+        }
+      },
+      "coverAsset": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.22/minesweeper-xp-cover.png",
+        "bytes": 220663,
+        "sha256": "393bed098a4b5be9d3fb9b7207549cd820d7d5d6c6c600052069d240c6c3f4e4",
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/minesweeper-xp-cover.png"
+        }
+      }
     }
   ]
 }

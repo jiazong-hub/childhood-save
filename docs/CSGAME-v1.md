@@ -17,6 +17,7 @@
 | `title` | 必填。语言到名称的对象，至少填写一个非空名称，建议提供 `zh-CN`；英文名称可放 `title.en`。 |
 | `runtime.id` | 必填。`flash-ruffle` 或 `web-js`。 |
 | `runtime.entry` | 必填。Flash 指向 `game/movie.swf` 等 SWF 文件，Web 指向 `game/index.html` 等 HTML 文件。 |
+| `runtime.lifecycle` | 可选，启动器0.1.22/code23起正式支持。当前仅 `web-js` 可声明 `host-pause-v1`；页面提供幂等的 `window.__childhoodSetPaused(boolean)` 并同步返回 `true`。未声明则维持旧行为。详见[Web 游戏宿主暂停契约](WEB-GAME-HOST-PAUSE.md)。旧启动器不认识此字段；需要此能力的目录条目应声明 `minLauncherVersionCode` 不小于23。 |
 | `display.orientation` | 可选。`landscape`、`portrait` 或 `any`，默认 `any`。 |
 | `display.aspectRatio` | 可选。原始比例提示，例如 `1.85:1`。当前宿主不读取它来强制缩放。SnowCraft 由 Ruffle 等比显示完整舞台。 |
 | `subtitle`、`platform`、`year`、`author`、`description`、`controls` | 可选展示资料。建议填充公开目录需要的字段。 |
