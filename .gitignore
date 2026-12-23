@@ -13,6 +13,9 @@ dist/
 *.apk
 *.aab
 
+# 内部工作流程、开发心得、历史验证等文档只留本地，不进入公开仓库
+/docs/
+
 # 素材审计前不公开的历史重制源码、历史截图
 games-src/snowcraft-remaster/
 /games-src/gold-miner/
