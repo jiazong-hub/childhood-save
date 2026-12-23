@@ -122,8 +122,8 @@
       "subtitle": "小二黑进北京 · 40天",
       "platform": "PC",
       "year": 2001,
-      "version": "1.0.1",
-      "versionCode": 10001,
+      "version": "1.0.2",
+      "versionCode": 10002,
       "description": "又名《小二黑进北京》的早期文字生存游戏：倒卖货物、还债谋生，在北京度过四十天。郭祥昊原作，童年存档移植。",
       "author": "郭祥昊",
       "controls": "顶部一行显示状态；黑市与出租屋同时常驻。先点商品行选中，再点中间箭头输入数量。下方十站地图点其他站过一天，右下角菜单进入设置、说明与资料馆。",
@@ -153,6 +153,18 @@
       },
       "changelog": [
         {
+          "versionCode": 10002,
+          "version": "1.0.2",
+          "changes": {
+            "zh": [
+              "适配平板等不同屏幕：改为固定竖屏画布等比缩放，横竖屏切换保持同一版式，不再拉伸重排。"
+            ],
+            "en": [
+              "Improved tablet and large-screen support: a fixed portrait canvas now scales uniformly, so rotation keeps the same layout instead of stretching or reflowing it."
+            ]
+          }
+        },
+        {
           "versionCode": 10001,
           "version": "1.0.1",
           "changes": {
@@ -178,12 +190,12 @@
         }
       ],
       "download": {
-        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.20/beijing-fushengji-1.0.1.csgame",
-        "bytes": 5831811,
-        "sha256": "126fcf6c027ea977c9c3e1d4d01f013d2221efbd2ca91544412f36e4e1b8f2df",
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.23/beijing-fushengji-1.0.2.csgame",
+        "bytes": 5836273,
+        "sha256": "062c1f1d4002df742552b815f8779b8ec1b6fb24a9f4aa22ef2efcaa350b46c9",
         "minLauncherVersionCode": 20,
         "mirrors": {
-          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/beijing-fushengji-1.0.1.csgame"
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/beijing-fushengji-1.0.2.csgame"
         }
       },
       "coverAsset": {
@@ -351,8 +363,8 @@
       "subtitle": "Klondike · 经典接龙纸牌",
       "platform": "PC",
       "year": 2001,
-      "version": "1.0.0",
-      "versionCode": 10000,
+      "version": "1.0.1",
+      "versionCode": 10001,
       "description": "Wes Cherry 为 Microsoft 创作的 Windows XP 经典克朗代克纸牌：翻牌、按红黑交替递减整理牌列，将四种花色从 A 到 K 收齐。保留原版牌面、规则与玩法，童年存档仅做 Android 触屏适配。",
       "author": "Wes Cherry / Microsoft",
       "controls": "在“游戏”菜单中发牌、撤销、选择背面图案或打开选项。牌桌上可点选一张明牌或整组牌，再点目标列或基础堆，也可以直接拖动牌组。四个基础堆开局都为空且不预先绑定花色：任意 A 都可以放入任意空基础槽，放入后该槽锁定为这张 A 的花色，只接受同花色递增的牌。点左上角牌堆抽牌，即使已有选中的牌也会立即抽牌并取消选中；牌堆空后点击原牌堆位置回收废牌。牌列较深时可上下滚动下方七列牌桌：单指在无牌空白处滑动，或用双指在牌列区域任意位置滑动；单指按住牌仍是拖牌，拖牌靠近牌列区上下边缘时会自动滚动。顶部牌堆、废牌堆、基础堆与底部状态栏固定不动。拖动时原位的牌会抬起并露出下面的牌，松手后手中的牌直接落位，不会再从原位额外飞出一张。触摸拖动松手时，落在牌列或基础堆边缘附近会自动吸附到最近的合法目标。",
@@ -382,6 +394,18 @@
       },
       "changelog": [
         {
+          "versionCode": 10001,
+          "version": "1.0.1",
+          "changes": {
+            "zh": [
+              "翻一张模式现在只显示最顶一张废牌，移走后显露下一张历史废牌；牌桌上下边距固定，多出的屏幕高度用于牌列，适配不同屏幕比例。"
+            ],
+            "en": [
+              "Draw-one now shows only the top waste card and reveals the previous drawn card after it moves. The table keeps fixed top and bottom margins and gives extra screen height to the tableau, adapting to different screen proportions."
+            ]
+          }
+        },
+        {
           "versionCode": 10000,
           "version": "1.0.0",
           "changes": {
@@ -395,12 +419,12 @@
         }
       ],
       "download": {
-        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.23/solitaire-xp-1.0.0.csgame",
-        "bytes": 265883,
-        "sha256": "77d9b94d2f61e35de6f0f8e1e682b3396d82eda412f511ddabd7d7f8ef7f76e4",
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.23/solitaire-xp-1.0.1.csgame",
+        "bytes": 266273,
+        "sha256": "0d8cae66932f398ee58c9c679e2b2852593c95e47235840fe3f9f61393083c5e",
         "minLauncherVersionCode": 23,
         "mirrors": {
-          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/solitaire-xp-1.0.0.csgame"
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/solitaire-xp-1.0.1.csgame"
         }
       },
       "coverAsset": {
@@ -418,8 +442,8 @@
       "subtitle": "Spider · 双副牌十列接龙",
       "platform": "PC",
       "year": 2001,
-      "version": "1.0.0",
-      "versionCode": 10000,
+      "version": "1.0.1",
+      "versionCode": 10001,
       "description": "Windows XP 经典蜘蛛纸牌：两副牌排成十列，把同花色从 K 到 A 的完整顺组移出，完成八组即获胜。保留原版牌面、规则与音效，童年存档仅做 Android 触屏适配。",
       "author": "Microsoft",
       "controls": "在“游戏”菜单中开局、重新开局、撤销、发牌、显示可行的操作、调整难易级别、查看战况、修改选项或保存／打开游戏。牌桌上可直接拖动一张明牌或同花色顺组，也可点选后点目标列。点右下角牌背或顶部“发牌”发下一轮牌，有空列时不能发牌。牌列较深时可上下滑动牌桌：单指在无牌空白处滑动，或用双指在牌列区域任意位置滑动；单指按住牌仍是拖牌，拖牌靠近牌列区上下边缘时会自动滚动。计分板、发牌区和完成牌组固定不动。“显示可行的操作”只提示有实际进展的合法移动；没有这样的操作时不会显示提示。拖动松手时若位于牌列间隙附近，会按水平距离吸附到最近的合法牌列。",
@@ -449,6 +473,18 @@
       },
       "changelog": [
         {
+          "versionCode": 10001,
+          "version": "1.0.1",
+          "changes": {
+            "zh": [
+              "适配不同屏幕比例：上排与底部HUD靠近屏幕边缘，多出的高度用于牌列，滚动范围随牌桌动态调整。"
+            ],
+            "en": [
+              "Adapted to different screen proportions: the top row and bottom HUD sit near the screen edges, extra height goes to the tableau, and scrolling follows the available play area."
+            ]
+          }
+        },
+        {
           "versionCode": 10000,
           "version": "1.0.0",
           "changes": {
@@ -462,12 +498,12 @@
         }
       ],
       "download": {
-        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.23/spider-solitaire-xp-1.0.0.csgame",
-        "bytes": 478871,
-        "sha256": "43f9310f29083e5f4dd79627675a5b83e9cd8e00dce16e50d8354d351cdfdc9d",
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.23/spider-solitaire-xp-1.0.1.csgame",
+        "bytes": 479252,
+        "sha256": "6b41cfa35c5dac82d87929e881c9cd274cb0cb48fe9bf91d3586576784337e4a",
         "minLauncherVersionCode": 23,
         "mirrors": {
-          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/spider-solitaire-xp-1.0.0.csgame"
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/spider-solitaire-xp-1.0.1.csgame"
         }
       },
       "coverAsset": {

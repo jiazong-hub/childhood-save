@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SolitaireEngine, seededDeck, SUITS } from '../../games-src/solitaire-xp/game/engine.js';
+import { SolitaireEngine, seededDeck, SUITS, visibleWasteCount } from '../../games-src/solitaire-xp/game/engine.js';
 
 const card = (id, suit, rank, faceUp = true) => ({ id, suit, rank, faceUp });
 const all = g => [...g.stock, ...g.waste, ...g.foundations.flat(), ...g.tableau.flat()];
@@ -181,4 +181,25 @@ test('drawn waste cards remember their draw-batch fan slot; recycling clears it 
   assert.equal(g.undo(), true);
   assert.equal(JSON.stringify(g.snapshot()), beforeRecycle);
   assert.deepEqual(g.waste.slice(-3).map(c => c.wasteSlot), [0, 1, 2]);
+});
+
+test('visible waste fan is one card in draw-one and only the current batch in draw-three', () => {
+  const one = new SolitaireEngine({ drawCount: 1 });
+  assert.equal(visibleWasteCount(1, one.waste), 0);
+  for (let draw = 1; draw <= 6; draw++) {
+    one.draw();
+    assert.equal(one.waste.length, draw);
+    assert.equal(visibleWasteCount(1, one.waste), 1);
+    assert.equal(one.waste.every(c => !Object.hasOwn(c, 'wasteSlot')), true);
+  }
+  const three = new SolitaireEngine({ drawCount: 3 });
+  assert.equal(visibleWasteCount(3, three.waste), 0);
+  three.draw();
+  assert.equal(visibleWasteCount(3, three.waste), 3);
+  // Removing the top card leaves the rest of this draw batch visible (slots 0..1).
+  three.waste.pop();
+  assert.equal(visibleWasteCount(3, three.waste), 2);
+  three.waste.pop();
+  assert.equal(visibleWasteCount(3, three.waste), 1);
+  assert.equal(visibleWasteCount(3, []), 0);
 });

@@ -42,6 +42,7 @@ import {
   RUNTIME_AUDIO,
   ARCHIVE_AUDIO,
 } from './archive.js';
+import { fitStageScale } from '../render-scale.js';
 
 const $ = (id) => document.getElementById(id);
 const app = $('app');
@@ -56,6 +57,23 @@ const tickerHeadline = $('ticker-headline');
 const tickerHeadlineClip = tickerHeadline.parentElement;
 const tickerTime = $('ticker-time');
 const ticksEl = $('ticks');
+
+// The WebView viewport (including a tablet in landscape) only chooses the fit scale.
+// All layout below is in the fixed design canvas; keyboard/visual viewport changes must not rescale it.
+function fitGameStage() {
+  const viewport = $('game-viewport'), stage = $('game-stage');
+  if (!viewport || !stage) return;
+  const style = getComputedStyle(viewport);
+  const padLeft = parseFloat(style.paddingLeft), padTop = parseFloat(style.paddingTop);
+  const availW = viewport.clientWidth - padLeft - parseFloat(style.paddingRight);
+  const availH = viewport.clientHeight - padTop - parseFloat(style.paddingBottom);
+  const scale = fitStageScale(availW, availH);
+  const vr = viewport.getBoundingClientRect();
+  const left = vr.left + padLeft + (availW - 390 * scale) / 2;
+  const top = vr.top + padTop + (availH - 844 * scale) / 2;
+  stage.style.transform = `translate(${left.toFixed(3)}px, ${top.toFixed(3)}px) scale(${scale.toFixed(6)})`;
+}
+fitGameStage();
 
 const SCORE_KEY = 'beijing-fushengji.scores.v1';
 const SOUND_ROOT = 'assets/audio/runtime/';
@@ -547,7 +565,7 @@ function fitStatusHud() {
       stat,
       n: Math.max(1, (el.dataset.value || '0').length),
       small: el.classList.contains('small'),
-      labelWidth: stat.querySelector('.label').getBoundingClientRect().width,
+      labelWidth: stat.querySelector('.label').offsetWidth,
       gap: parseFloat(style.columnGap || style.gap) || 0,
       padding: (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0),
     };
@@ -582,14 +600,14 @@ function fitShellRows() {
   const outerHeight = (selector) => {
     const el = document.querySelector(selector);
     const computed = getComputedStyle(el);
-    return el.getBoundingClientRect().height + px(computed.marginTop) + px(computed.marginBottom);
+    return el.offsetHeight + px(computed.marginTop) + px(computed.marginBottom);
   };
   const contentHeight = app.clientHeight - px(style.paddingTop) - px(style.paddingBottom);
   const trade = document.querySelector('.trade');
   const tradeStyle = getComputedStyle(trade);
   const frameStyle = getComputedStyle(document.querySelector('.list-frame'));
-  const titleHeight = document.querySelector('.ledger-title').getBoundingClientRect().height;
-  const headHeight = document.querySelector('.list-head').getBoundingClientRect().height;
+  const titleHeight = document.querySelector('.ledger-title').offsetHeight;
+  const headHeight = document.querySelector('.list-head').offsetHeight;
   const frameBorders = px(frameStyle.borderTopWidth) + px(frameStyle.borderBottomWidth);
   const fixed = outerHeight('.hud') + outerHeight('.map-box') + outerHeight('.services') + outerHeight('.footer')
     + px(tradeStyle.marginTop) + px(tradeStyle.marginBottom) + titleHeight + headHeight + frameBorders;
@@ -1718,6 +1736,7 @@ renderTicker();
 runSplashIntro();
 docsReady = loadDocs();
 window.addEventListener('resize', () => {
+  fitGameStage();
   if (!state) return;
   fitShellRows();
   fitStatusHud();

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   REF, TABLEAU_GAP, FACE_STEP, DOWN_STEP, SCROLL_MARGIN, DROP_SNAP_PX, cardFaceFile,
-  columnBottomRef, tableauMetrics, scrollLimitRef, clampScrollValue,
+  columnBottomRef, tableauMetrics, scrollLimitRef, clampScrollValue, tableGeometry, scrollLimitPx,
 } from '../../games-src/solitaire-xp/game/layout.js';
 import { existsSync, readFileSync } from 'node:fs';
 
@@ -52,8 +52,10 @@ test('scroll offset clamps continuously to the adaptive tableau range', () => {
 
 test('Solitaire manifest explains one/two-finger scrolling and current rules', () => {
   const manifest = JSON.parse(readFileSync(new URL('../../games-src/solitaire-xp/manifest.json', import.meta.url), 'utf8'));
-  assert.equal(manifest.version, '1.0.0');
-  assert.equal(manifest.versionCode, 10000);
+  assert.equal(manifest.version, '1.0.1');
+  assert.equal(manifest.versionCode, 10001);
+  assert.equal(manifest.changelog[0].version, manifest.version);
+  assert.equal(manifest.changelog[0].versionCode, manifest.versionCode);
   assert.ok(manifest.controls.includes('单指') && manifest.controls.includes('双指') && manifest.controls.includes('自动滚动'));
   const en = manifest.locales.en.controls;
   assert.ok(en.includes('one finger') && en.includes('two fingers') && en.includes('auto-scrolls'));
@@ -69,4 +71,30 @@ test('zero-based engine card ids map to the original one-based 01..52 face asset
   }
   const app = readFileSync(new URL('../../games-src/solitaire-xp/game/app.js', import.meta.url), 'utf8');
   assert.ok(app.includes('cardFaceFile(id)'));
+});
+
+test('height-limited phones keep the reference vertical placement', () => {
+  const phone = tableGeometry(960, 360);
+  assert.ok(Math.abs(phone.s - 360 / REF.h) < 1e-12);
+  assert.ok(Math.abs(phone.topY - REF.top * phone.s) < 1e-12);
+  assert.ok(Math.abs(phone.tabY - REF.ty * phone.s) < 1e-12);
+  const bottom = columnBottomRef(pile(6, 13));
+  assert.ok(Math.abs(scrollLimitPx(bottom, phone.s, 360) - scrollLimitRef(bottom) * phone.s) < 1e-9);
+});
+
+test('4:3 and square tablets anchor the top row and use their extra height instead of centering blank bands', () => {
+  for (const [w, h] of [[1024, 740], [1200, 1200]]) {
+    const g = tableGeometry(w, h);
+    assert.ok(g.s > 0);
+    assert.ok(Math.abs(g.topY - REF.top * g.s) < 1e-12);
+    assert.equal(g.visibleBottom, h);
+    const oldCenteredTop = (h - REF.h * g.s) / 2 + REF.top * g.s;
+    assert.ok(g.topY < oldCenteredTop + 1e-9);
+    const bottom = columnBottomRef(pile(6, 13));
+    const px = scrollLimitPx(bottom, g.s, h);
+    const centeredPx = Math.max(0, (bottom + SCROLL_MARGIN - REF.h) * g.s);
+    assert.ok(px < centeredPx, `${w}x${h}: taller tableau should need less scrolling`);
+    if (px > 0) assert.ok(Math.abs((bottom * g.s + SCROLL_MARGIN * g.s - px) - h) < 1e-9, 'max scroll aligns deepest card bottom to the table bottom margin');
+    else assert.ok(bottom * g.s + SCROLL_MARGIN * g.s <= h, 'a long column fits without scrolling when the viewport is tall enough');
+  }
 });

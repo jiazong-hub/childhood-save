@@ -19,7 +19,7 @@ const expected = {
     ],
   },
   'solitaire-xp': {
-    version: '1.0.0', code: 10000, changelogCodes: [10000],
+    version: '1.0.1', code: 10001, changelogCodes: [10001, 10000],
     zh: [
       '七列接龙，四种花色从 A 到 K；可翻一张或三张牌',
       '保留原版核心玩法：标准式／维加斯式计分、计时与撤销',
@@ -32,7 +32,7 @@ const expected = {
     ],
   },
   'spider-solitaire-xp': {
-    version: '1.0.0', code: 10000, changelogCodes: [10000],
+    version: '1.0.1', code: 10001, changelogCodes: [10001, 10000],
     zh: [
       '两副牌十列，单色、双色、四色难度，收齐八组同花色顺组获胜',
       '保留原版核心玩法：经典牌面、绿色牌毡、原版发牌、计分与音效',
@@ -58,7 +58,9 @@ test('confirmed release copy and public changelogs stay aligned with the three d
     assert.ok(m.locales.en.intro.length > 200);
     assert.ok(m.description.includes('原版'));
     assert.deepEqual(m.changelog.map(entry => entry.versionCode), want.changelogCodes);
-    assert.ok(m.changelog[0].changes.zh.some(line => line.includes('简介与看点') || line.includes('正式发布')));
+    assert.equal(m.changelog[0].version, m.version);
+    assert.equal(m.changelog[0].versionCode, m.versionCode);
+    assert.ok(m.changelog[0].changes.zh.length > 0);
     assert.ok(m.changelog[0].changes.en.length === m.changelog[0].changes.zh.length);
   }
 });

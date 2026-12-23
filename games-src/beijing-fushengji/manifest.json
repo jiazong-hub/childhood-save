@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "gameId": "beijing-fushengji",
-  "version": "1.0.1",
-  "versionCode": 10001,
+  "version": "1.0.2",
+  "versionCode": 10002,
   "title": {
     "zh-CN": "北京浮生记"
   },
@@ -29,6 +29,18 @@
   ],
   "controls": "顶部一行显示状态；黑市与出租屋同时常驻。先点商品行选中，再点中间箭头输入数量。下方十站地图点其他站过一天，右下角菜单进入设置、说明与资料馆。",
   "changelog": [
+    {
+      "versionCode": 10002,
+      "version": "1.0.2",
+      "changes": {
+        "zh": [
+          "适配平板等不同屏幕：改为固定竖屏画布等比缩放，横竖屏切换保持同一版式，不再拉伸重排。"
+        ],
+        "en": [
+          "Improved tablet and large-screen support: a fixed portrait canvas now scales uniformly, so rotation keeps the same layout instead of stretching or reflowing it."
+        ]
+      }
+    },
     {
       "versionCode": 10001,
       "version": "1.0.1",

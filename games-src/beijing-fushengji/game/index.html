@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div id="game-viewport">
+    <div id="game-stage">
   <div id="app" class="app classic-app" hidden>
     <header class="hud" aria-label="状态">
       <div class="stat"><span class="label">现金</span><span id="stat-cash" class="lcd green" role="img" aria-label="现金"></span></div>
@@ -115,6 +117,8 @@
     <div id="modal-dialog" class="dialog" role="dialog" aria-modal="true" tabindex="-1"></div>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
   <noscript><div class="noscript">需要启用 JavaScript 才能运行《北京浮生记》。</div></noscript>
   <script type="module" src="js/app.js"></script>
 </body>
