@@ -85,3 +85,43 @@ tasks.register("verifyReleaseAssets") {
 tasks.matching { it.name == "preReleaseBuild" }.configureEach {
     dependsOn("verifyReleaseAssets")
 }
+
+// A distributable APK must carry its online configuration. Missing -P values used
+// to fail silently with empty BuildConfig fields and a "successful" unusable build.
+def distributionUrlProperties = [
+    "childhoodCatalogUrl",
+    "childhoodGiteeCatalogUrl",
+    "childhoodLauncherUpdateUrl",
+    "childhoodGiteeLauncherUpdateUrl",
+    "childhoodSourceUrl"
+]
+def verifyDistributionConfig = tasks.register("verifyDistributionConfig") {
+    doLast {
+        def missing = distributionUrlProperties.findAll {
+            def value = providers.gradleProperty(it).orNull
+            value == null || value.trim().isEmpty()
+        }
+        def invalid = distributionUrlProperties.findAll {
+            def value = providers.gradleProperty(it).orNull
+            value != null && !value.trim().isEmpty() && !value.trim().startsWith("https://")
+        }
+        ["childhoodVersionCode", "childhoodVersionName"].each {
+            if (!providers.gradleProperty(it).isPresent()) missing << it
+        }
+        if (!missing.isEmpty() || !invalid.isEmpty()) {
+            throw new GradleException(
+                "Distribution builds require all five -P URL properties and explicit version properties. " +
+                "Missing: ${missing.join(', ') ?: 'none'}. Must use https://: ${invalid.join(', ') ?: 'none'}."
+            )
+        }
+        def code = providers.gradleProperty("childhoodVersionCode").get()
+        if (!(code ==~ /[1-9][0-9]*/)) {
+            throw new GradleException("childhoodVersionCode must be a positive integer, got '${code}'.")
+        }
+    }
+}
+// Attach before packaging, not to test/lint tasks: local checks stay usable, while
+// both debug acceptance and signed release artifacts are guarded.
+tasks.matching { it.name == "packageDebug" || it.name == "packageRelease" }.configureEach {
+    dependsOn(verifyDistributionConfig)
+}
