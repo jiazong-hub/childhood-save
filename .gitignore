@@ -17,6 +17,8 @@ dist/
 games-src/snowcraft-remaster/
 /games-src/gold-miner/
 /games-src/minesweeper-xp/
+/games-src/solitaire-xp/
+/games-src/spider-solitaire-xp/
 docs/screenshots/
 
 # 原版素材的本地中间产物（如存在）

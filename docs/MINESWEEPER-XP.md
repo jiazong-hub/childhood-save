@@ -1,6 +1,6 @@
 # Windows XP 扫雷：正式1.0.0发布与验收记录
 
-状态：**已发布1.0.0 / versionCode 10000（2026-12-21），需要启动器0.1.22 / code23及以上。** 开发过程使用过 `0.1.0-test.1` 至 `0.1.0-test.5` 本地候选，依次吸收用户反馈；它们均不是发布附件。正式版同时包含真实截图封面、小棋盘菜单、IME背景稳定、固定帮助目录与独立搜索。发布结果见[VERIFICATION-GITHUB-0.1.22.md](VERIFICATION-GITHUB-0.1.22.md)。
+状态：**当前正式版1.0.1 / versionCode 10001（2026-12-23更新简介/看点）；1.0.0正式版于2026-12-21发布。需要启动器0.1.22 / code23及以上。** 开发过程使用过 `0.1.0-test.1` 至 `0.1.0-test.5` 本地候选，依次吸收用户反馈；它们均不是发布附件。1.0.0发布结果见[VERIFICATION-GITHUB-0.1.22.md](VERIFICATION-GITHUB-0.1.22.md)，1.0.1文案更新见[VERIFICATION-GAMES-2026-12-23.md](VERIFICATION-GAMES-2026-12-23.md)。
 
 ## 交付物
 
@@ -102,3 +102,8 @@ python -X utf8 tools/prepare-minesweeper-xp.py
 ```
 
 浏览器与 Android 页面套件在 `D:\童年存档\qa-minesweeper-ui\run-game-qa.mjs`，桌面模式需本地静态服务在 `127.0.0.1:8765`；Android 模式需调试 APK、ADB 转发 `tcp:9224` 和已打开的扫雷页面。该 QA 脚本/证据不入库。
+
+
+## 1.0.1 文案更新（2026-12-23）
+
+扫雷Windows XP版在1.0.0正式版之后发布1.0.1 / code10001：仅重写manifest的中英文简介、短描述与看点，让说明更聚焦扫雷本身与原版核心玩法；游戏代码、规则、操作说明、美术、声音和封面未改。同步目录中的下载地址/大小/SHA-256；详细发布与验收见[RELEASE-NOTES-0.1.23.md](RELEASE-NOTES-0.1.23.md)与[VERIFICATION-GAMES-2026-12-23.md](VERIFICATION-GAMES-2026-12-23.md)。

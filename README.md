@@ -9,9 +9,9 @@ Android 经典游戏收藏馆与管理启动器。启动器本身不预装游戏
 - GitHub Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.23>
 - Gitee 国内镜像：<https://gitee.com/jiazong-hub/childhood-save-mirror>
 - 正式 APK：`dist/childhood-save-0.1.23.apk`，8,904,464 字节，SHA-256 `ade3af49824604b186102c281a55a6f3917a6991148eaabc6274a43d24a44b3c`
-- 本次仅更新启动器，没有新增或升级游戏数据包；根 `catalog.json` 与四款已发布游戏的下载信息保持不变：SnowCraft 1.0.4、北京浮生记1.0.1、黄金矿工1.0.0、扫雷Windows XP版1.0.0。
+- 启动器与数据包独立版本化。0.1.23启动器发布后，同日在该Release追加发布《纸牌》Windows XP版1.0.0、《蜘蛛纸牌》Windows XP版1.0.0和《扫雷》Windows XP版1.0.1，并更新在线目录；没有因数据包更新而重新发布启动器APK。当前目录共六款游戏：SnowCraft 1.0.4、北京浮生记1.0.1、黄金矿工1.0.0、扫雷Windows XP版1.0.1、纸牌Windows XP版1.0.0、蜘蛛纸牌Windows XP版1.0.0。
 - 签名证书：`673409a9…ed286`，APK Signature Scheme v2，非debuggable
-- 发布说明与校验：[RELEASE-NOTES-0.1.23.md](docs/RELEASE-NOTES-0.1.23.md)；双平台验证：[VERIFICATION-GITHUB-0.1.23.md](docs/VERIFICATION-GITHUB-0.1.23.md)
+- 发布说明与校验：[RELEASE-NOTES-0.1.23.md](docs/RELEASE-NOTES-0.1.23.md)；启动器验证：[VERIFICATION-GITHUB-0.1.23.md](docs/VERIFICATION-GITHUB-0.1.23.md)；追加数据包验证：[VERIFICATION-GAMES-2026-12-23.md](docs/VERIFICATION-GAMES-2026-12-23.md)
 - 上一正式版 0.1.22 及更早的 Release、Tag 和资产继续保留。
 
 ## 0.1.23 发布内容
@@ -19,6 +19,14 @@ Android 经典游戏收藏馆与管理启动器。启动器本身不预装游戏
 - **顶层页面滑动切换与宽屏适配**：在游戏库、我的游戏、收藏、设置的空白处左右滑动即可切页，页面按手势方向平滑进入；手机保持竖屏，平板宽屏使用左侧导航并可按横竖屏调整布局。
 - **操作区精修**：游戏库、我的游戏与详情页改用清晰的图标操作，并保留原有按钮占位；在“我的游戏”向左滑动已安装游戏即可露出与开始按钮对齐的卸载按钮。
 - **保留浏览位置**：旋转屏幕或系统重建页面后，当前游戏详情、帮助等子页面与返回历史仍保留，不再直接回到首页。
+
+### 同日追加发布的游戏数据包
+
+- **纸牌 Windows XP版 1.0.0**：经典克朗代克纸牌正式上架；保留原版牌面、绿色牌桌与12种牌背，支持翻一张或三张、标准式／维加斯式计分、计时与撤销，并适配手机触摸操作。
+- **蜘蛛纸牌 Windows XP版 1.0.0**：两副牌十列经典玩法正式上架；单色、双色、四色三档难度，收齐八组同花色K到A顺组获胜，保留原版牌面、绿色牌毡、发牌、计分与音效，支持提示、撤销、保存进度和战况统计。
+- **扫雷 Windows XP版 1.0.1**：重写游戏简介与看点，更简洁清楚地介绍扫雷的玩法特色、原版核心玩法与原版画面声音；游戏内容和规则未变。
+
+三款数据包均采用重写后的中英文简介与看点；纸牌、蜘蛛纸牌的正式版封面为当前无框画面重拍。本次未升高启动器版本。
 
 ## 0.1.22 发布内容（历史）
 
@@ -81,7 +89,7 @@ Set-Location S:\childhood-save
 
 `.csgame` 是 ZIP：根目录有 `manifest.json`，运行文件在 `game/`，可选封面、简介、更新日志与英文资料。规范见 [CSGAME-v1.md](docs/CSGAME-v1.md)。
 
-- 当前在线正式数据包共四款，版本、下载地址与哈希以根 `catalog.json` 为准；0.1.23没有改动它们的包体。
+- 当前在线正式数据包共六款，版本、下载地址与哈希以根 `catalog.json` 为准；2026-12-23追加发布纸牌1.0.0、蜘蛛纸牌1.0.0与扫雷1.0.1，其余三款包体未变。
 - 可在游戏库同步在线目录后直接下载，也可用「我的游戏 → 本地导入」安装本地包。
 
 ## 目录结构

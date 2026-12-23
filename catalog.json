@@ -270,29 +270,29 @@
       "subtitle": "WinMine · 数雷推理",
       "platform": "PC",
       "year": 2001,
-      "version": "1.0.0",
-      "versionCode": 10000,
-      "description": "Robert Donner与Curt Johnson创作、Microsoft发行的Windows XP扫雷，以官方简体中文界面呈现。翻遍雷区、标记地雷，用最快时间刷新英雄榜；童年存档仅做运行与Android触屏适配。",
+      "version": "1.0.1",
+      "versionCode": 10001,
+      "description": "Robert Donner 与 Curt Johnson 创作、Microsoft 发行的 Windows XP 经典推理游戏：根据数字提示判断周围的地雷，从第一次翻开开始计时，翻遍所有安全格即获胜。保留原版规则、画面与声音，童年存档仅做 Android 触屏适配。",
       "author": "Robert Donner、Curt Johnson / Microsoft",
       "controls": "轻点未翻开格翻开；按住约0.2秒立即插旗，再次按住取消旗，默认不循环问号，可在游戏菜单开启原版问号标记。轻点已翻开的数字格进行和弦，按住已翻开的数字仍按和弦处理。两指捏合缩放、平移；单指不负责平移。移出原格、第二指加入或系统取消会取消尚未提交的操作。按设备返回键打开暂停菜单；最佳成绩和设置保存在本机，进行中的一局不保存。",
       "hasSave": false,
-      "intro": "《扫雷》是Windows XP随附的经典推理游戏。九宫格里的数字表示周围八格中的地雷数；从第一次翻开开始计时，翻遍所有安全格即获胜。Windows XP版保留了首次点击的安全处理、三档难度、自定义雷区、问号标记（可开启）与三档最快成绩。\n这份数据包使用锁定的5.1.2600.0原件美术与声音，并采用微软官方简体中文语言包中的菜单、对话框、提示文字及宋体设定。童年存档仅完成运行集成与Android触屏适配，不改动原作规则。",
+      "intro": "《扫雷》是 Robert Donner 与 Curt Johnson 创作、Microsoft 发行的 Windows XP 经典推理游戏。方格中的数字表示周围八格里的地雷数；从第一次翻开开始计时，翻遍所有安全格即获胜。Windows XP 版以微软官方简体中文界面呈现，提供三档难度与自定义雷区，并保留首次点击的安全处理、可选问号标记和三档最快成绩。",
       "highlights": [
-        "Windows XP原版体验：官方简体中文界面、经典立体方格、数字、笑脸与三段原声",
-        "保留三档难度、自定义雷区、999秒计时、首击落雷迁移与三档最快成绩",
-        "为触屏重新映射：轻点翻开或和弦，按住约0.2秒标旗；双指缩放平移，单指只操作棋盘"
+        "三档难度、自定义雷区、计时与三档最快成绩，翻遍安全格获胜",
+        "保留原版核心玩法：首次点击安全处理、可选问号标记与原版画面声音",
+        "官方简体中文界面；触屏轻点翻开或和弦，按住标旗，双指缩放平移"
       ],
       "locales": {
         "en": {
           "title": "Minesweeper (Windows XP)",
           "subtitle": "WinMine · Mine-count logic",
-          "description": "Microsoft's Windows XP Minesweeper, created by Robert Donner and Curt Johnson, presented with its official Simplified Chinese interface. Clear the field, mark mines and set your fastest time on the Heroes list. Childhood Save only provides runtime integration and Android touch adaptation.",
-          "intro": "Minesweeper is the classic deduction game bundled with Windows XP. Each number tells how many of the eight surrounding squares contain mines. The clock starts on the first reveal; revealing every safe square wins. The Windows XP edition preserves safe handling of a first-click mine, three standard difficulties, custom fields, optional question marks and three fastest-time records.\nThis package uses the locked 5.1.2600.0 original artwork and sounds, together with the menus, dialogs, prompts and Song type setting from Microsoft's official Simplified Chinese language pack. Childhood Save only provides runtime integration and Android touch adaptation; the original rules are unchanged.",
+          "description": "A Windows XP deduction classic created by Robert Donner and Curt Johnson and published by Microsoft: use the number clues to work out nearby mines, race the clock from the first reveal and clear every safe square to win. Original rules, visuals and sounds are preserved; Android touch adaptation by Childhood Save.",
+          "intro": "Minesweeper is the classic deduction game bundled with Windows XP, created by Robert Donner and Curt Johnson and published by Microsoft. Each number tells how many of the eight surrounding squares contain mines. The clock starts on the first reveal, and revealing every safe square wins. The Windows XP edition is presented with its official Simplified Chinese interface and offers three difficulty levels, custom fields, safe handling of the first click, optional question marks and three fastest-time records.",
           "controls": "Tap a covered square to reveal it. Hold for about 0.2 seconds to flag it immediately; hold again to remove the flag. Question marks are off by default and can be enabled with the original Marks option in the Game menu. Tap a revealed number to chord it; holding a revealed number still chords it. Pinch or drag with two fingers to zoom and pan the board; one finger never pans. Moving outside the original square, adding a second finger or a system cancel discards any uncommitted action. Use the device Back button for the pause menu. Best times and settings are kept on this device; an unfinished round is not saved.",
           "highlights": [
-            "The Windows XP experience: official Simplified Chinese menus, classic embossed tiles, numbers, smiley faces and all three original sounds",
-            "All three difficulties, custom fields, the 999-second clock, first-click mine relocation and fastest-time records for each level",
-            "Reworked for touch: tap to reveal or chord, hold for about 0.2 seconds to flag, and use two fingers to zoom or pan while one finger operates the board"
+            "Three difficulties, custom fields, timed play and fastest-time records; clear every safe square to win",
+            "Core original play preserved: safe first click, optional question marks, original visuals and sounds",
+            "Official Simplified Chinese interface; tap to reveal or chord, hold to flag, pinch to zoom or pan"
           ]
         },
         "zh-CN": {
@@ -300,6 +300,18 @@
         }
       },
       "changelog": [
+        {
+          "versionCode": 10001,
+          "version": "1.0.1",
+          "changes": {
+            "zh": [
+              "更新游戏简介与看点，更清楚地介绍扫雷的玩法特色与原版核心体验。"
+            ],
+            "en": [
+              "Refreshed the game description and highlights to present Minesweeper, its features and original core play more clearly."
+            ]
+          }
+        },
         {
           "versionCode": 10000,
           "version": "1.0.0",
@@ -316,12 +328,12 @@
         }
       ],
       "download": {
-        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.22/minesweeper-xp-1.0.0.csgame",
-        "bytes": 300898,
-        "sha256": "a0e696c13d4d10b031f0cf021b525ee48027e0d3cc5e5ab62dda9f76d9f2b92a",
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.23/minesweeper-xp-1.0.1.csgame",
+        "bytes": 300709,
+        "sha256": "ec143cbd47a84a2c2000180398272391b3c1dbb759fa19e6afb172afd6a125bb",
         "minLauncherVersionCode": 23,
         "mirrors": {
-          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/minesweeper-xp-1.0.0.csgame"
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/minesweeper-xp-1.0.1.csgame"
         }
       },
       "coverAsset": {
@@ -330,6 +342,140 @@
         "sha256": "393bed098a4b5be9d3fb9b7207549cd820d7d5d6c6c600052069d240c6c3f4e4",
         "mirrors": {
           "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/minesweeper-xp-cover.png"
+        }
+      }
+    },
+    {
+      "id": "solitaire-xp",
+      "title": "纸牌（Windows XP 版）",
+      "subtitle": "Klondike · 经典接龙纸牌",
+      "platform": "PC",
+      "year": 2001,
+      "version": "1.0.0",
+      "versionCode": 10000,
+      "description": "Wes Cherry 为 Microsoft 创作的 Windows XP 经典克朗代克纸牌：翻牌、按红黑交替递减整理牌列，将四种花色从 A 到 K 收齐。保留原版牌面、规则与玩法，童年存档仅做 Android 触屏适配。",
+      "author": "Wes Cherry / Microsoft",
+      "controls": "在“游戏”菜单中发牌、撤销、选择背面图案或打开选项。牌桌上可点选一张明牌或整组牌，再点目标列或基础堆，也可以直接拖动牌组。四个基础堆开局都为空且不预先绑定花色：任意 A 都可以放入任意空基础槽，放入后该槽锁定为这张 A 的花色，只接受同花色递增的牌。点左上角牌堆抽牌，即使已有选中的牌也会立即抽牌并取消选中；牌堆空后点击原牌堆位置回收废牌。牌列较深时可上下滚动下方七列牌桌：单指在无牌空白处滑动，或用双指在牌列区域任意位置滑动；单指按住牌仍是拖牌，拖牌靠近牌列区上下边缘时会自动滚动。顶部牌堆、废牌堆、基础堆与底部状态栏固定不动。拖动时原位的牌会抬起并露出下面的牌，松手后手中的牌直接落位，不会再从原位额外飞出一张。触摸拖动松手时，落在牌列或基础堆边缘附近会自动吸附到最近的合法目标。",
+      "hasSave": false,
+      "intro": "《纸牌》是 Windows XP 随附的经典克朗代克纸牌游戏，由 Wes Cherry 为 Microsoft 创作。翻开牌堆与桌面上的暗牌，按红黑交替、点数递减排列牌列；再把四种花色分别从 A 到 K 收入右上方的基础堆。将所有纸牌按花色收齐即可获胜。游戏保留了原版的牌面、规则与操作节奏。",
+      "highlights": [
+        "七列接龙，四种花色从 A 到 K；可翻一张或三张牌",
+        "保留原版核心玩法：标准式／维加斯式计分、计时与撤销",
+        "原版牌面、绿色牌桌与12种牌背，支持点选或直接拖动"
+      ],
+      "locales": {
+        "en": {
+          "title": "Solitaire (Windows XP)",
+          "subtitle": "Klondike · classic solitaire",
+          "description": "A Windows XP Klondike classic created by Wes Cherry for Microsoft: turn cards, build descending alternating-colour runs and collect every suit from A to K. Original cards, rules and play are preserved; Android touch adaptation by Childhood Save.",
+          "intro": "Solitaire is the classic Klondike game bundled with Windows XP, created by Wes Cherry for Microsoft. Turn over cards from the stock and tableau, build descending runs in alternating colours, then collect each suit from ace to king on the foundations at the upper right. Clear every card by suit to win. The game preserves the original card faces, rules and play rhythm.",
+          "controls": "Use the Game menu to deal, undo, choose a card back or open Options. On the table, tap a face-up card or run and then its destination, or drag the run directly. All four foundations start empty and generic: any Ace may be placed in any empty foundation, which then locks to that Ace suit and accepts only higher cards of the same suit. Tap the stock at the upper left to draw, even when another card is selected; drawing clears the selection. Once empty, tap the stock position to recycle the waste. Scroll a deep tableau vertically with one finger on empty green space, or with two fingers anywhere over the card area. A one-finger press on a card still drags cards; dragging near the top or bottom edge auto-scrolls the table. The stock, waste, foundations and score bar stay fixed. While dragging, the source position shows the card underneath instead of a duplicate; the held card settles directly on release without a second flight from the source. When you release a touch drag near a tableau column or foundation, it snaps to the nearest legal target.",
+          "highlights": [
+            "Classic Klondike: seven columns, four suits from A to K, draw one or three cards",
+            "Core original play preserved: Standard or Vegas scoring, timed play and undo",
+            "Original card faces, green tabletop and twelve card backs; tap or drag to move"
+          ]
+        },
+        "zh-CN": {
+          "title": "纸牌（Windows XP 版）"
+        }
+      },
+      "changelog": [
+        {
+          "versionCode": 10000,
+          "version": "1.0.0",
+          "changes": {
+            "zh": [
+              "正式发布《纸牌》Windows XP版：经典克朗代克纸牌，翻一张或三张、标准式／维加斯式计分、计时与撤销，保留原版牌面与绿色牌桌并适配手机触摸操作。"
+            ],
+            "en": [
+              "Official release of Windows XP Solitaire: classic Klondike with one- or three-card draws, Standard and Vegas scoring, timed play and undo, original card faces and the green tabletop, with phone touch controls."
+            ]
+          }
+        }
+      ],
+      "download": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.23/solitaire-xp-1.0.0.csgame",
+        "bytes": 265883,
+        "sha256": "77d9b94d2f61e35de6f0f8e1e682b3396d82eda412f511ddabd7d7f8ef7f76e4",
+        "minLauncherVersionCode": 23,
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/solitaire-xp-1.0.0.csgame"
+        }
+      },
+      "coverAsset": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.23/solitaire-xp-cover.png",
+        "bytes": 97186,
+        "sha256": "794da8b1dcc0b7a8819c2c91b0d58cc82da2082dc0917342623cb21e0411cbca",
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/solitaire-xp-cover.png"
+        }
+      }
+    },
+    {
+      "id": "spider-solitaire-xp",
+      "title": "蜘蛛纸牌（Windows XP 版）",
+      "subtitle": "Spider · 双副牌十列接龙",
+      "platform": "PC",
+      "year": 2001,
+      "version": "1.0.0",
+      "versionCode": 10000,
+      "description": "Windows XP 经典蜘蛛纸牌：两副牌排成十列，把同花色从 K 到 A 的完整顺组移出，完成八组即获胜。保留原版牌面、规则与音效，童年存档仅做 Android 触屏适配。",
+      "author": "Microsoft",
+      "controls": "在“游戏”菜单中开局、重新开局、撤销、发牌、显示可行的操作、调整难易级别、查看战况、修改选项或保存／打开游戏。牌桌上可直接拖动一张明牌或同花色顺组，也可点选后点目标列。点右下角牌背或顶部“发牌”发下一轮牌，有空列时不能发牌。牌列较深时可上下滑动牌桌：单指在无牌空白处滑动，或用双指在牌列区域任意位置滑动；单指按住牌仍是拖牌，拖牌靠近牌列区上下边缘时会自动滚动。计分板、发牌区和完成牌组固定不动。“显示可行的操作”只提示有实际进展的合法移动；没有这样的操作时不会显示提示。拖动松手时若位于牌列间隙附近，会按水平距离吸附到最近的合法牌列。",
+      "hasSave": true,
+      "intro": "《蜘蛛纸牌》是 Windows XP 随附的经典纸牌游戏。两副牌排成十列，翻开暗牌并按同花色点数递减排列牌组，将同花色从 K 到 A 的完整顺组移出；完成八组即可获胜。游戏提供单色、双色和四色三档难度，保留了原版的牌面、规则、计分与声音。",
+      "highlights": [
+        "两副牌十列，单色、双色、四色难度，收齐八组同花色顺组获胜",
+        "保留原版核心玩法：经典牌面、绿色牌毡、原版发牌、计分与音效",
+        "支持提示、撤销、保存进度和战况统计，可拖动或点选移牌"
+      ],
+      "locales": {
+        "en": {
+          "title": "Spider Solitaire (Windows XP)",
+          "subtitle": "Spider · two-deck ten-column solitaire",
+          "description": "The classic Windows XP Spider Solitaire: two decks in ten columns. Clear eight complete same-suit runs from K to A to win. Original card faces, rules and sounds are preserved; Android touch adaptation by Childhood Save.",
+          "intro": "Spider Solitaire is the classic card game bundled with Windows XP. Two decks are laid out in ten columns. Turn up hidden cards, arrange runs in descending order, and remove each complete same-suit run from king to ace; clear eight runs to win. One-, two- and four-suit difficulty levels are available. The game preserves the original cards, rules, scoring and sounds.",
+          "controls": "Use the Game menu to start or restart a deal, undo, deal a new row, show available moves, choose difficulty, view statistics, set options or save and open a game. Drag a face-up card or same-suit run directly, or tap the run and then its destination column. Tap the fanned stock at the lower right or Deal on the top bar; an empty column prevents dealing. Scroll a deep tableau vertically with one finger on empty green space, or with two fingers anywhere over the card area. A one-finger press on a card still drags cards; dragging near the top or bottom edge auto-scrolls the table. The scoreboard, stock and completed piles stay fixed. Show Available Moves offers only useful legal moves; when none exist it shows no hint. When a drag is released near a gap between columns, it snaps horizontally to the nearest legal column.",
+          "highlights": [
+            "Two decks, ten columns and one-, two- or four-suit difficulty; clear eight same-suit K-to-A runs to win",
+            "Core original play preserved: classic cards, green felt, dealing, scoring and sounds",
+            "Hints, undo, saved progress and statistics; tap or drag to move cards"
+          ]
+        },
+        "zh-CN": {
+          "title": "蜘蛛纸牌（Windows XP 版）"
+        }
+      },
+      "changelog": [
+        {
+          "versionCode": 10000,
+          "version": "1.0.0",
+          "changes": {
+            "zh": [
+              "正式发布《蜘蛛纸牌》Windows XP版：原版两副牌十列玩法，支持单色、双色、四色难度、提示、撤销、保存进度与战况统计，保留原版牌面与音效并适配手机触摸操作。"
+            ],
+            "en": [
+              "Official release of Windows XP Spider Solitaire: the original two-deck, ten-column game with one-, two- and four-suit difficulty, hints, undo, saved progress and statistics, original card faces and sounds, with phone touch controls."
+            ]
+          }
+        }
+      ],
+      "download": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.23/spider-solitaire-xp-1.0.0.csgame",
+        "bytes": 478871,
+        "sha256": "43f9310f29083e5f4dd79627675a5b83e9cd8e00dce16e50d8354d351cdfdc9d",
+        "minLauncherVersionCode": 23,
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/spider-solitaire-xp-1.0.0.csgame"
+        }
+      },
+      "coverAsset": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.23/spider-solitaire-xp-cover.png",
+        "bytes": 196216,
+        "sha256": "53de2a8bfb8e6e050af38f3358a6e241e629f19d611c0d2903d404fbbb7b5534",
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/spider-solitaire-xp-cover.png"
         }
       }
     }

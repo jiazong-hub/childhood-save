@@ -3,7 +3,7 @@
 最后更新：2026-12-23
 当前正式版本：**0.1.23 / versionCode 24**
 
-> **0.1.23 / versionCode 24已于2026-12-23双平台发布。** 本次仅更新启动器：顶层页面空白区左右滑动切换、平板宽屏导航与横竖屏适配、图标操作区和“我的游戏”左滑卸载、旋转/页面重建保留子页面与返回历史。未新增或升级游戏数据包，在线目录与四款已发布游戏保持原样。详见[RELEASE-NOTES-0.1.23.md](RELEASE-NOTES-0.1.23.md)与[VERIFICATION-GITHUB-0.1.23.md](VERIFICATION-GITHUB-0.1.23.md)。
+> **0.1.23 / versionCode 24已于2026-12-23双平台发布，并同日追加三款正式数据包。** 启动器更新：顶层页面空白区左右滑动切换、平板宽屏导航与横竖屏适配、图标操作区和“我的游戏”左滑卸载、旋转/页面重建保留子页面与返回历史。随后发布《扫雷》Windows XP版1.0.1、《纸牌》Windows XP版1.0.0、《蜘蛛纸牌》Windows XP版1.0.0并更新在线目录至六款；未重新发布启动器APK。详见[RELEASE-NOTES-0.1.23.md](RELEASE-NOTES-0.1.23.md)、[VERIFICATION-GITHUB-0.1.23.md](VERIFICATION-GITHUB-0.1.23.md)与[VERIFICATION-GAMES-2026-12-23.md](VERIFICATION-GAMES-2026-12-23.md)。
 
 本页是当前状态的单一入口。规则见 [WORKING_RULES.md](WORKING_RULES.md)，发布步骤见 [RELEASE.md](RELEASE.md)，历史阶段记录不再放在本页。
 
@@ -11,18 +11,18 @@
 
 | 项目 | 状态 |
 |---|---|
-| 正式版本 | `0.1.23`，versionCode 24，2026-12-23发布；本次仅启动器，无新增或升级数据包 |
+| 正式版本 | 启动器`0.1.23` / versionCode 24（2026-12-23发布）；同日追加正式数据包：扫雷1.0.1/code10001、纸牌1.0.0/code10000、蜘蛛纸牌1.0.0/code10000 |
 | 正式 APK | `dist/childhood-save-0.1.23.apk`，8,904,464 字节 |
 | SHA-256 | `ade3af49824604b186102c281a55a6f3917a6991148eaabc6274a43d24a44b3c` |
 | 签名 | 发行证书，v2；证书指纹 `673409a9…ed286` |
-| 发布位置 | GitHub Release `v0.1.23`（Latest）；Gitee镜像`master`同步；旧v0.1.22及更早Release保留 |
-| 当前附件 | 本次Release仅`childhood-save-0.1.23.apk`；SnowCraft1.0.4、北京浮生记1.0.1、黄金矿工1.0.0、扫雷Windows XP版1.0.0继续由原Release和当前Gitee镜像提供 |
-| 在线目录 | 根`catalog.json`与0.1.22时相同（四款游戏）；本次没有游戏数据包或正式目录条目变更 |
+| 发布位置 | GitHub Release `v0.1.23`（Latest，含启动器首发与同日追加的数据包附件）；Gitee镜像`master`同步；旧v0.1.22及更早Release保留 |
+| 当前附件 | 本次追加`solitaire-xp-1.0.0.csgame`、`spider-solitaire-xp-1.0.0.csgame`、`minesweeper-xp-1.0.1.csgame`及纸牌/蜘蛛两张无框封面；0.1.23 APK保留。SnowCraft1.0.4、北京浮生记1.0.1、黄金矿工1.0.0及扫雷封面沿用原地址 |
+| 在线目录 | 根`catalog.json`六款游戏，SHA-256 `c344015f95ef2958f1195010f971ce6b5e18bfa7e3d66bd118ac918519f8e0ed`；三款新条目最低启动器versionCode 23，旧三款条目/包体不变 |
 | 组件边界 | 启动器零内置游戏资料；通用Ruffle运行时与更新日志/许可随APK；数据包是游戏事实唯一来源；SnowCraft专用兼容属于已记录的代码层例外 |
-| 自动化检查 | JVM **74项**通过，0失败/错误/跳过；lintDebug与lintRelease各 **0 errors/8 warnings**；clean debug/release构建成功 |
-| 发布验收 | 最终签名、哈希、双平台匿名下载/清单一致、Android 14模拟器正式包检查更新及UI实测见`VERIFICATION-GITHUB-0.1.23.md` |
+| 自动化检查 | 启动器JVM **74项**通过，lintDebug/lintRelease各**0 errors/8 warnings**；数据包全仓库Node **123/123**，纸牌浏览器83/83、蜘蛛84/84、蜘蛛音效15/15、扫雷页面75/75通过 |
+| 发布验收 | 启动器见`VERIFICATION-GITHUB-0.1.23.md`；三款追加数据包的双平台匿名下载/清单一致、Android目录更新与安装见`VERIFICATION-GAMES-2026-12-23.md` |
 
-当前正式说明见 [RELEASE-NOTES-0.1.23.md](RELEASE-NOTES-0.1.23.md)；双平台验收见 [VERIFICATION-GITHUB-0.1.23.md](VERIFICATION-GITHUB-0.1.23.md)。0.1.22及以前资料保留为发布档案。
+当前正式说明见 [RELEASE-NOTES-0.1.23.md](RELEASE-NOTES-0.1.23.md)；启动器验收见 [VERIFICATION-GITHUB-0.1.23.md](VERIFICATION-GITHUB-0.1.23.md)；追加游戏数据包验收见 [VERIFICATION-GAMES-2026-12-23.md](VERIFICATION-GAMES-2026-12-23.md)。0.1.22及以前资料保留为发布档案。
 
 ## 已完成并验证
 
@@ -30,6 +30,7 @@
 - **0.1.23 导航与适配**：顶层页面仅在空白区左右滑动切换，带方向入场动画；手机保持竖屏，平板宽屏使用左侧导航并可随屏幕旋转调整；详情、帮助等子页面及返回历史可在旋转或系统重建后保留。
 - **0.1.23 操作区**：游戏库与我的游戏的行内操作使用紧凑图标；详情主操作恢复整行/剩余宽度占位，卸载按钮恢复66×48dp占位；我的游戏左滑揭示宽度48dp、无装饰背景，卸载按钮与播放按钮同列。
 - **游戏管理**：`.csgame` v1 导入、校验、staging 解压、原子安装、重装/降级保护、卸载保留存档；在线目录、封面、下载与更新。
+- **2026-12-23 追加正式数据包**：纸牌1.0.0/code10000、蜘蛛纸牌1.0.0/code10000首次正式上架；扫雷1.0.1/code10001更新简介与看点。三款中英文`description`/`intro`/`highlights`按确认稿重写，较上一版仅manifest变化；纸牌/蜘蛛保留无框新封面。扫雷1.0.0旧包仍在GitHub旧Release，Gitee镜像只留三款当前正式包。
 - **Flash**：Ruffle 本地 HTTPS 宿主、原版 SWF 等比完整舞台、Flash 存档；SnowCraft、黄金矿工数据包可经 GitHub/Gitee 下载或本地导入。通用`touch-gestures.js`按数据包声明将轻点/短滑映射为原版方向键。
 - **SnowCraft 专项兼容**：输入坐标夹取与右侧系统手势排除仍由`gameId`门控，仅对SnowCraft生效；这是已记录的代码层技术例外，不包含游戏介绍、翻译、封面或版本历史。用户已明确0.1.24将把此类专用兼容处理迁回其数据包，本版尚未迁移。
 - **数据源与镜像**：自动（Gitee 优先）/ Gitee / GitHub；连接/读取超时；自动回退与手动切换重试；大小与 SHA-256 校验不因换源而跳过。
