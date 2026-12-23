@@ -19,6 +19,8 @@ data class ThemePalette(
     val chip: Int,
     val divider: Int,
     val success: Int,
+    val danger: Int,
+    val dangerContainer: Int,
     val navIdle: Int
 )
 
@@ -35,6 +37,8 @@ object Themes {
         chip = 0xFFECE6D9.toInt(),
         divider = 0xFFE2DACB.toInt(),
         success = 0xFF5F7057.toInt(),
+        danger = 0xFF9B473D.toInt(),
+        dangerContainer = 0xFFF1DCD7.toInt(),
         navIdle = 0xFFB7AA92.toInt()
     )
 
@@ -49,6 +53,8 @@ object Themes {
         chip = 0xFFE4E9DE.toInt(),
         divider = 0xFFDBE3D5.toInt(),
         success = 0xFF55654D.toInt(),
+        danger = 0xFF99564D.toInt(),
+        dangerContainer = 0xFFEBDAD4.toInt(),
         navIdle = 0xFFA9B39F.toInt()
     )
 
@@ -63,6 +69,8 @@ object Themes {
         chip = 0xFFE3E9EE.toInt(),
         divider = 0xFFDCE3E9.toInt(),
         success = 0xFF54655C.toInt(),
+        danger = 0xFF99544D.toInt(),
+        dangerContainer = 0xFFECDAD6.toInt(),
         navIdle = 0xFFA6B0B8.toInt()
     )
 
@@ -77,6 +85,8 @@ object Themes {
         chip = 0xFFECE5E9.toInt(),
         divider = 0xFFE4DBE0.toInt(),
         success = 0xFF56674F.toInt(),
+        danger = 0xFF9B4F5A.toInt(),
+        dangerContainer = 0xFFF0DBDF.toInt(),
         navIdle = 0xFFB9AAB3.toInt()
     )
 
@@ -91,6 +101,8 @@ object Themes {
         chip = 0xFF3F4246.toInt(),
         divider = 0xFF474A4E.toInt(),
         success = 0xFF9DB38C.toInt(),
+        danger = 0xFFF0AA9E.toInt(),
+        dangerContainer = 0xFF493C3A.toInt(),
         navIdle = 0xFF6F6C66.toInt()
     )
 

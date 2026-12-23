@@ -32,6 +32,8 @@ object Palette {
     val DIVIDER: Int get() = t.divider
     val CHIP: Int get() = t.chip
     val SUCCESS: Int get() = t.success
+    val DANGER: Int get() = t.danger
+    val DANGER_CONTAINER: Int get() = t.dangerContainer
     val NAV_IDLE: Int get() = t.navIdle
 }
 
@@ -100,6 +102,128 @@ fun Context.actionButton(label: String, filled: Boolean = true, onClick: () -> U
     t.setOnClickListener { onClick() }
     t.attachPressScale()
     return t
+}
+
+/** Visual role of an icon-only action; every colour comes from the active ThemePalette. */
+internal enum class ActionIconTone { PRIMARY, SECONDARY, DANGER, NEUTRAL }
+
+/**
+ * Compact icon action used in game rows, game details and the selection bar.
+ * The visual pill is 40dp (or the requested size) inside a full 48dp touch target.
+ */
+internal fun Context.actionIconButton(
+    iconRes: Int,
+    description: String,
+    tone: ActionIconTone,
+    visualDp: Int = 40,
+    iconDp: Float = 22f,
+    touchDp: Int = 48,
+    onClick: () -> Unit
+): View {
+    val fill = when (tone) {
+        ActionIconTone.PRIMARY -> Palette.PRIMARY
+        ActionIconTone.SECONDARY -> Palette.CHIP
+        ActionIconTone.DANGER -> Palette.DANGER_CONTAINER
+        ActionIconTone.NEUTRAL -> Palette.CHIP
+    }
+    val tint = when (tone) {
+        ActionIconTone.PRIMARY -> Palette.ON_PRIMARY
+        ActionIconTone.SECONDARY -> Palette.PRIMARY
+        ActionIconTone.DANGER -> Palette.DANGER
+        ActionIconTone.NEUTRAL -> Palette.TEXT2
+    }
+    val stroke = when (tone) {
+        ActionIconTone.PRIMARY -> null
+        ActionIconTone.SECONDARY -> withAlpha(Palette.PRIMARY, 0xA0)
+        ActionIconTone.DANGER -> withAlpha(Palette.DANGER, 0x78)
+        ActionIconTone.NEUTRAL -> withAlpha(Palette.TEXT2, 0x78)
+    }
+    val button = FrameLayout(this).apply {
+        contentDescription = description
+        isClickable = true
+        isFocusable = true
+        background = rippleBackground(fill, 12f, stroke, withAlpha(tint, 0x40))
+        setOnClickListener { onClick() }
+        attachPressScale()
+    }
+    button.addView(
+        ImageView(this).apply {
+            setImageResource(iconRes)
+            imageTintList = ColorStateList.valueOf(tint)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        },
+        FrameLayout.LayoutParams(dp(iconDp), dp(iconDp), Gravity.CENTER)
+    )
+    return FrameLayout(this).apply {
+        layoutParams = LinearLayout.LayoutParams(dp(touchDp.toFloat()), dp(touchDp.toFloat()))
+        tag = PAGE_SWIPE_OPT_OUT
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        addView(button, FrameLayout.LayoutParams(dp(visualDp.toFloat()), dp(visualDp.toFloat()), Gravity.CENTER))
+        addOnLayoutChangeListener { view, _, _, _, _, _, _, _, _ ->
+            view.touchDelegate = android.view.TouchDelegate(
+                android.graphics.Rect(0, 0, view.width, view.height), button
+            )
+        }
+    }
+}
+
+/**
+ * Large icon action for the game-details action row.
+ *
+ * It deliberately uses the whole button as its hit target instead of the compact
+ * [actionIconButton]'s small square inside an invisible wrapper, so replacing the
+ * old text label with an icon does not shrink the action's visual footprint.
+ */
+internal fun Context.wideActionIconButton(
+    iconRes: Int,
+    description: String,
+    tone: ActionIconTone,
+    widthDp: Int? = null,
+    heightDp: Int = DETAIL_ACTION_HEIGHT_DP.toInt(),
+    iconDp: Float = 25f,
+    onClick: () -> Unit
+): View {
+    val fill = when (tone) {
+        ActionIconTone.PRIMARY -> Palette.PRIMARY
+        ActionIconTone.SECONDARY -> Palette.CHIP
+        ActionIconTone.DANGER -> Palette.DANGER_CONTAINER
+        ActionIconTone.NEUTRAL -> Palette.CHIP
+    }
+    val tint = when (tone) {
+        ActionIconTone.PRIMARY -> Palette.ON_PRIMARY
+        ActionIconTone.SECONDARY -> Palette.PRIMARY
+        ActionIconTone.DANGER -> Palette.DANGER
+        ActionIconTone.NEUTRAL -> Palette.TEXT2
+    }
+    val stroke = when (tone) {
+        ActionIconTone.PRIMARY -> null
+        ActionIconTone.SECONDARY -> withAlpha(Palette.PRIMARY, 0xA0)
+        ActionIconTone.DANGER -> withAlpha(Palette.DANGER, 0x78)
+        ActionIconTone.NEUTRAL -> withAlpha(Palette.TEXT2, 0x78)
+    }
+    return FrameLayout(this).apply {
+        layoutParams = LinearLayout.LayoutParams(
+            if (widthDp == null) MATCH else dp(widthDp.toFloat()),
+            dp(heightDp.toFloat())
+        )
+        contentDescription = description
+        isClickable = true
+        isFocusable = true
+        tag = PAGE_SWIPE_OPT_OUT
+        background = rippleBackground(fill, 12f, stroke, withAlpha(tint, 0x40))
+        setOnClickListener { onClick() }
+        attachPressScale()
+        addView(
+            ImageView(context).apply {
+                setImageResource(iconRes)
+                imageTintList = ColorStateList.valueOf(tint)
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            },
+            FrameLayout.LayoutParams(dp(iconDp), dp(iconDp), Gravity.CENTER)
+        )
+    }
 }
 
 /** 图标按钮：48dp 触控面积 + 读屏名称 + 点按水波纹。 */

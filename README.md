@@ -4,17 +4,23 @@ Android 经典游戏收藏馆与管理启动器。启动器本身不预装游戏
 
 ## 当前正式版本
 
-**0.1.22**（versionCode 23，2026-12-21 正式发布，正式发行密钥签名）。
+**0.1.23**（versionCode 24，2026-12-23 正式发布，正式发行密钥签名）。
 
-- GitHub Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.22>
+- GitHub Release：<https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.23>
 - Gitee 国内镜像：<https://gitee.com/jiazong-hub/childhood-save-mirror>
-- 正式 APK：`dist/childhood-save-0.1.22.apk`，8,877,240 字节，SHA-256 `46fc5c0cd0ea7098300e9489b70a6a4970f88a41fe506928ce88d5180e3a4596`
-- 新游戏：`minesweeper-xp-1.0.0.csgame`，300,898字节，SHA-256 `a0e696c13d4d10b031f0cf021b525ee48027e0d3cc5e5ab62dda9f76d9f2b92a`；封面`minesweeper-xp-cover.png`，220,663字节，SHA-256 `393bed098a4b5be9d3fb9b7207549cd820d7d5d6c6c600052069d240c6c3f4e4`
-- 继续提供：`gold-miner-1.0.0.csgame`、`beijing-fushengji-1.0.1.csgame`、`snowcraft-1.0.4.csgame`及其封面；旧正式版v0.1.21、v0.1.20、v0.1.19、v0.1.18、v0.1.15及资产保留
+- 正式 APK：`dist/childhood-save-0.1.23.apk`，8,904,464 字节，SHA-256 `ade3af49824604b186102c281a55a6f3917a6991148eaabc6274a43d24a44b3c`
+- 本次仅更新启动器，没有新增或升级游戏数据包；根 `catalog.json` 与四款已发布游戏的下载信息保持不变：SnowCraft 1.0.4、北京浮生记1.0.1、黄金矿工1.0.0、扫雷Windows XP版1.0.0。
 - 签名证书：`673409a9…ed286`，APK Signature Scheme v2，非debuggable
-- 发布说明与校验：[RELEASE-NOTES-0.1.22.md](docs/RELEASE-NOTES-0.1.22.md)；双平台验证：[VERIFICATION-GITHUB-0.1.22.md](docs/VERIFICATION-GITHUB-0.1.22.md)
+- 发布说明与校验：[RELEASE-NOTES-0.1.23.md](docs/RELEASE-NOTES-0.1.23.md)；双平台验证：[VERIFICATION-GITHUB-0.1.23.md](docs/VERIFICATION-GITHUB-0.1.23.md)
+- 上一正式版 0.1.22 及更早的 Release、Tag 和资产继续保留。
 
-## 0.1.22 发布内容
+## 0.1.23 发布内容
+
+- **顶层页面滑动切换与宽屏适配**：在游戏库、我的游戏、收藏、设置的空白处左右滑动即可切页，页面按手势方向平滑进入；手机保持竖屏，平板宽屏使用左侧导航并可按横竖屏调整布局。
+- **操作区精修**：游戏库、我的游戏与详情页改用清晰的图标操作，并保留原有按钮占位；在“我的游戏”向左滑动已安装游戏即可露出与开始按钮对齐的卸载按钮。
+- **保留浏览位置**：旋转屏幕或系统重建页面后，当前游戏详情、帮助等子页面与返回历史仍保留，不再直接回到首页。
+
+## 0.1.22 发布内容（历史）
 
 - **《扫雷》Windows XP版1.0.0上线**：保留官方简体中文界面、原版美术与声音，三档难度、自定义雷区、首击安全、999秒计时、和弦与最快成绩。触屏轻点翻开或和弦，按住约0.2秒立即标旗，双指缩放平移；需要启动器code23及以上。
 - **Web游戏暂停/恢复**：声明`host-pause-v1`的Web游戏在暂停菜单、切后台、熄屏时可靠停表停声，恢复后从原暂停秒数继续；旧Web包与Flash行为不变。
@@ -42,14 +48,14 @@ Android 经典游戏收藏馆与管理启动器。启动器本身不预装游戏
 
 ## 功能
 
-- **页面**：游戏库 / 我的游戏 / 收藏 / 设置四个一级页面；5 套主题。
+- **页面**：游戏库 / 我的游戏 / 收藏 / 设置四个一级页面；空白区左右滑动切换，平板宽屏使用左侧导航；5 套主题。
 - **游戏管理**：`.csgame` v1 的校验、staging 解压、原子安装、同版本重装、拒绝降级、失败保留旧版、卸载保留存档；支持系统文件选择器本地导入。
 - **在线目录与更新**：缓存目录、封面、简介/看点、下载与 SHA-256 校验；冷启动静默检查更新，新版只用绿点提示，不自动安装；设置可查看完整更新日志。
 - **下载源**：自动（Gitee 优先）/ Gitee / GitHub。自动模式连接超时 4 秒、元数据读取 8 秒，失败回退另一源；手动源失败时询问并重试。两平台使用同一份清单，文件大小与 SHA-256 始终校验。
 - **双语**：设置 → 外观 → 语言可选 跟随系统 / 简体中文 / English；通用界面、帮助、隐私、许可及正式数据包的完整英文资料随语言显示。
 - **分享**：设置 → 应用信息 → 分享可发送双链接文字或 1080×1080 双二维码图片，不申请存储权限。
 - **SnowCraft**：当前数据包1.0.4；原版SWF、红队拖出边界后的复位修复、只对SnowCraft保留的右侧系统手势排除均延续。手势与暂停提示由数据包操作说明提供，不写死在启动器。
-- **我的游戏**：帮助 / 本地导入为「已安装游戏」标题右侧的 32dp 图标按钮（48dp 触控热区）；存储卡首行显示已安装数量，长按进入多选。
+- **我的游戏**：操作使用图标按钮；已安装游戏行可向左滑动露出与 Play 同列对齐的卸载按钮，仍可长按多选卸载。帮助 / 本地导入位于「已安装游戏」标题右侧。
 
 维护、验证与限制以 [DEVELOPMENT_STATUS.md](docs/DEVELOPMENT_STATUS.md) 为准。
 
@@ -62,8 +68,8 @@ Android 经典游戏收藏馆与管理启动器。启动器本身不预装游戏
 subst
 # 仅当 S: 尚未映射时：subst S: 'D:\童年存档'
 Set-Location S:\childhood-save
-.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease :app:lintRelease `
-'-PchildhoodVersionCode=20' '-PchildhoodVersionName=0.1.19' --offline
+.\gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:lintRelease :app:assembleDebug :app:assembleRelease `
+'-PchildhoodVersionCode=24' '-PchildhoodVersionName=0.1.23' --offline
 ```
 
 - Debug 产物：`app/build/outputs/apk/debug/app-debug.apk`（含 Ruffle；不再附带自研 Demo 或任何游戏数据包，游戏一律来自目录下载或本地导入）。
@@ -75,18 +81,17 @@ Set-Location S:\childhood-save
 
 `.csgame` 是 ZIP：根目录有 `manifest.json`，运行文件在 `game/`，可选封面、简介、更新日志与英文资料。规范见 [CSGAME-v1.md](docs/CSGAME-v1.md)。
 
-- SnowCraft 当前数据包：`snowcraft-1.0.3.csgame`，797,004 字节，SHA-256 `8129b8d7201b4cd2a6322af7ff173d85210bc6ea7b9b4b7e7c42d5520423b9bb`。
+- 当前在线正式数据包共四款，版本、下载地址与哈希以根 `catalog.json` 为准；0.1.23没有改动它们的包体。
 - 可在游戏库同步在线目录后直接下载，也可用「我的游戏 → 本地导入」安装本地包。
-- 1.0.1–1.0.3 的 SWF 与原版一致，改的只是资料、日志与封面引用，未改玩法。
 
 ## 目录结构
 
 ```text
 app/                            Android 应用（Kotlin + WebView）
   src/main/java/...             界面、目录、安装器、下载、更新、分享、语言
-  src/main/assets/              内置 catalog、更新日志快照、Ruffle
+  src/main/assets/              启动器更新日志、Ruffle 运行时与许可（不内置游戏目录/游戏资料）
   src/main/res/                 图标、字符串、分享卡
-  src/test/java/...             JVM 单测（当前 55 项）
+  src/test/java/...             JVM 单测（当前 74 项）
 tools/                          数据包、目录、清单镜像的生成与检查脚本
 docs/                           规则、状态、发布说明、技术规范与历史档案
 dist/                           本地构建与发布副本（不入库）
@@ -108,10 +113,10 @@ dist/                           本地构建与发布副本（不入库）
 
 本版资料：
 
-- [RELEASE-NOTES-0.1.21.md](docs/RELEASE-NOTES-0.1.21.md)：启动器0.1.21与黄金矿工1.0.0的正式附件、SHA-256与版本说明。
-- [VERIFICATION-GITHUB-0.1.21.md](docs/VERIFICATION-GITHUB-0.1.21.md)：GitHub/Gitee清单一致、匿名下载、覆盖升级、线上目录与更新检查验收。
-- [GOLD-MINER.md](docs/GOLD-MINER.md)：原件锁定、通用手势引擎、声明式数据包配置、真实触屏及验收边界。
-- [RETROSPECTIVE-0.1.18.md](docs/RETROSPECTIVE-0.1.18.md)：从0.1.15到0.1.18的开发复盘（历史）。
+- [RELEASE-NOTES-0.1.23.md](docs/RELEASE-NOTES-0.1.23.md)：启动器0.1.23正式更新说明、唯一附件与哈希。
+- [VERIFICATION-GITHUB-0.1.23.md](docs/VERIFICATION-GITHUB-0.1.23.md)：正式构建、签名、测试与双平台发布验收。
+- [RELEASE-NOTES-0.1.22.md](docs/RELEASE-NOTES-0.1.22.md)：上一正式版启动器与《扫雷》1.0.0的发布档案（历史）。
+- [COMPONENT_BOUNDARIES.md](docs/COMPONENT_BOUNDARIES.md)：启动器、目录与数据包职责及独立更新边界。
 
 其他规范与历史记录统一从 [INDEX.md](docs/INDEX.md) 进入。
 

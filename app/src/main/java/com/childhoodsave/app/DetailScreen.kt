@@ -103,17 +103,42 @@ internal fun MainActivity.showDetail(game: GameInfo) {
         add(col, statRow, 14f, 16f)
     }
 
-    val actions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+    val actions = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+    }
+    val primaryIcon = when {
+        installed -> R.drawable.ic_action_play
+        game.download != null -> R.drawable.ic_action_download
+        else -> R.drawable.ic_folder_open_line
+    }
+    val primaryLabel = gameActionLabel(installed, game.download != null)
     actions.addView(
-        actionButton(gameActionLabel(installed, game.download != null)) {
-            if (installer.isInstalled(game.id)) launchGame(game.id) else install(game)
-        },
-        LinearLayout.LayoutParams(0, WRAP, 1f)
+        wideActionIconButton(
+            primaryIcon,
+            "$primaryLabel ${game.title}",
+            if (installed) ActionIconTone.PRIMARY else ActionIconTone.SECONDARY,
+            onClick = {
+                if (installer.isInstalled(game.id)) launchGame(game.id) else install(game)
+            },
+            iconDp = 25f
+        ),
+        // Like the former text action, the main button fills the remaining row width.
+        LinearLayout.LayoutParams(0, dp(DETAIL_ACTION_HEIGHT_DP), 1f)
     )
     if (installed) {
         actions.addView(
-            actionButton(tr("卸载"), filled = false) { confirmUninstall(game) },
-            LinearLayout.LayoutParams(WRAP, WRAP).apply { leftMargin = dp(10f) }
+            wideActionIconButton(
+                R.drawable.ic_action_uninstall,
+                "${tr("卸载")} ${game.title}",
+                ActionIconTone.DANGER,
+                widthDp = DETAIL_UNINSTALL_ACTION_WIDTH_DP.toInt(),
+                iconDp = 25f,
+                onClick = { closeInstalledSwipeRowsExcept(); confirmUninstall(game) }
+            ),
+            LinearLayout.LayoutParams(dp(DETAIL_UNINSTALL_ACTION_WIDTH_DP), dp(DETAIL_ACTION_HEIGHT_DP)).apply {
+                leftMargin = dp(DETAIL_ACTION_GAP_DP)
+            }
         )
     }
     add(col, actions, 0f, 20f)

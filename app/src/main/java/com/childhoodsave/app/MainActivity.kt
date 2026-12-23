@@ -4,6 +4,7 @@ import android.animation.ValueAnimator
 import android.app.Activity
 import android.content.Intent
 import android.content.SharedPreferences
+import android.content.pm.ActivityInfo
 import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Bundle
@@ -19,6 +20,7 @@ import android.widget.Toast
 import android.os.Build
 import android.view.WindowInsets
 import android.view.WindowInsetsController
+import android.view.WindowManager
 import com.childhoodsave.app.theme.ThemeManager
 import com.childhoodsave.app.theme.ThemePalette
 import java.io.File
@@ -32,6 +34,7 @@ class MainActivity : Activity() {
     private lateinit var navBar: LinearLayout
     private val navIconViews = ArrayList<ImageView>()
     private val navLabels = ArrayList<TextView>()
+    private val navItemViews = ArrayList<LinearLayout>()
     private var navSettingsBadge: View? = null
     private val navOff = intArrayOf(
         R.drawable.ic_nav_library_filled,
@@ -62,6 +65,8 @@ class MainActivity : Activity() {
     internal var libraryPlatform = ""
     internal var myGamesSelecting = false
     internal val myGamesSelected = LinkedHashSet<String>()
+    internal var openInstalledSwipeRow: SwipeRevealRow? = null
+    private var usingNavRail = false
 
     internal lateinit var catalog: List<GameInfo>
     internal lateinit var installer: GameInstaller
@@ -72,10 +77,22 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         LanguageManager.apply(this)
         ThemeManager.init(this)
+        // The launcher is portrait-only on phones. Games keep their own orientation
+        // declarations in GameActivity. Tablet-size devices may use both orientations.
+        requestedOrientation = if (launcherUsesRail(resources.configuration.smallestScreenWidthDp)) {
+            ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        } else {
+            ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        }
         installer = GameInstaller(this)
         catalog = Catalog.load(this, installer)
         refreshGameUpdateState()
         prefs = getSharedPreferences("childhood_save", MODE_PRIVATE)
+        // Let the themed launcher background continue behind a landscape cut-out;
+        // the root inset padding still keeps every control out of the unsafe area.
+        window.attributes = window.attributes.apply {
+            layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+        }
         libraryQuery = savedInstanceState?.getString("libraryQuery").orEmpty()
         libraryPlatform = savedInstanceState?.getString("libraryPlatform").orEmpty()
         pendingUpdate = savedInstanceState?.getString("pendingUpdate")
@@ -86,6 +103,18 @@ class MainActivity : Activity() {
         buildRoot()
         applySystemBars()
         setTab(savedInstanceState?.getInt("tab") ?: 0)
+        val savedDetail = savedInstanceState?.getString("detailId")
+            ?.let { id -> catalog.firstOrNull { it.id == id } }
+        if (savedDetail != null) showDetail(savedDetail)
+        if (currentDetail == null) {
+            val savedSub = savedInstanceState?.getString("subPage")
+                ?.let { name -> SubPage.entries.firstOrNull { it.name == name } }
+            if (savedSub != null) {
+                savedInstanceState.getStringArrayList("subPageHistory").orEmpty()
+                    .forEach { name -> SubPage.entries.firstOrNull { it.name == name }?.let(subPageHistory::add) }
+                openSubPage(savedSub)
+            }
+        }
         if (!UpdateState.coldStartChecked) {
             // 每次进程冷启动只检查一次：失败不重试；只记录状态，不自动下载或安装。
             UpdateState.coldStartChecked = true
@@ -110,6 +139,9 @@ class MainActivity : Activity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putInt("tab", currentTab)
+        outState.putString("detailId", currentDetail?.id)
+        outState.putString("subPage", subPage?.name)
+        outState.putStringArrayList("subPageHistory", ArrayList(subPageHistory.map { it.name }))
         outState.putString("libraryQuery", libraryQuery)
         outState.putString("libraryPlatform", libraryPlatform)
         outState.putString("pendingUpdate", pendingUpdate?.name)
@@ -135,20 +167,45 @@ class MainActivity : Activity() {
     // ---------------- 骨架 ----------------
 
     private fun buildRoot() {
+        usingNavRail = launcherUsesRail(resources.configuration.smallestScreenWidthDp)
         val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
+            orientation = if (usingNavRail) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
             setBackgroundColor(Palette.BG)
         }
-        content = FrameLayout(this)
-        root.addView(content, LinearLayout.LayoutParams(MATCH, 0, 1f))
-        root.addView(View(this).apply { setBackgroundColor(Palette.DIVIDER) }, LinearLayout.LayoutParams(MATCH, dp(1f)))
+        content = SwipeTabHost(this).apply {
+            canSwipe = { currentDetail == null && subPage == null && !myGamesSelecting }
+            onSwipe = { direction -> onTopLevelSwipe(direction) }
+            onEdge = { direction -> bounceTopLevelSwipe(direction) }
+        }
+        val divider = View(this).apply { setBackgroundColor(Palette.DIVIDER) }
+        if (usingNavRail) {
+            root.addView(divider, LinearLayout.LayoutParams(dp(1f), MATCH))
+            root.addView(content, LinearLayout.LayoutParams(0, MATCH, 1f))
+        } else {
+            root.addView(content, LinearLayout.LayoutParams(MATCH, 0, 1f))
+            root.addView(divider, LinearLayout.LayoutParams(MATCH, dp(1f)))
+        }
 
         navBar = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
+            orientation = if (usingNavRail) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
             setBackgroundColor(Palette.BG)
-            setPadding(0, dp(6f), 0, dp(10f))
+            if (usingNavRail) {
+                setPadding(dp(6f), dp(18f), dp(6f), dp(18f))
+            } else {
+                setPadding(0, dp(6f), 0, dp(10f))
+            }
         }
-        root.addView(navBar, LinearLayout.LayoutParams(MATCH, WRAP))
+        if (usingNavRail) {
+            // Inset the rail first so its rounded/ripple backgrounds stay inside the content area.
+            val rail = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                addView(navBar, LinearLayout.LayoutParams(MATCH, WRAP))
+            }
+            // Rail must precede the divider/content; insert at the start of the horizontal root.
+            root.addView(rail, 0, LinearLayout.LayoutParams(dp(LAUNCHER_RAIL_WIDTH_DP.toFloat()), MATCH))
+        } else {
+            root.addView(navBar, LinearLayout.LayoutParams(MATCH, WRAP))
+        }
 
         addNavItem(0, tr("游戏库"))
         addNavItem(1, tr("我的游戏"))
@@ -160,13 +217,30 @@ class MainActivity : Activity() {
             root.setOnApplyWindowInsetsListener { view, insets ->
                 val safe = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
                 val keyboard = insets.getInsets(WindowInsets.Type.ime())
-                view.setPadding(safe.left, safe.top, safe.right, maxOf(safe.bottom, keyboard.bottom))
+                // Tablets keep four contiguous items at the top. A left cutout only needs
+                // a horizontal offset when its rectangle actually intersects that stack.
+                val railClear = usingNavRail && !leftCutoutIntersectsTopRail(insets, safe.top)
+                view.setPadding(if (railClear) 0 else safe.left, safe.top, safe.right, maxOf(safe.bottom, keyboard.bottom))
                 navBar.visibility = if (insets.isVisible(WindowInsets.Type.ime())) View.GONE else View.VISIBLE
                 insets
             }
         }
         setContentView(root)
         root.requestApplyInsets()
+    }
+
+    /**
+     * True only for a real tablet-size left cutout that overlaps the top four items.
+     * Typical tablets have no side cutout, and most hole punches sit far below this stack.
+     */
+    private fun leftCutoutIntersectsTopRail(insets: WindowInsets, safeTopPx: Int): Boolean {
+        val cutout = insets.displayCutout ?: return false
+        if (cutout.safeInsetLeft <= 0) return false
+        val rects = cutout.boundingRects
+        if (rects.isEmpty()) return true // Old/unknown geometry: retain conservative avoidance.
+        val railStart = safeTopPx + dp(18f)
+        val railEnd = railStart + dp(4 * (64f + 4f) - 4f)
+        return rects.any { it.right > 0 && it.bottom > railStart && it.top < railEnd }
     }
 
     private fun addNavItem(index: Int, label: String) {
@@ -222,15 +296,21 @@ class MainActivity : Activity() {
         )
         col.contentDescription = label
         icon.contentDescription = null
-        navBar.addView(col, LinearLayout.LayoutParams(0, WRAP, 1f))
+        if (usingNavRail) {
+            col.minimumHeight = dp(64f)
+            navBar.addView(col, LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(4f) })
+        } else {
+            navBar.addView(col, LinearLayout.LayoutParams(0, WRAP, 1f))
+        }
         navIconViews.add(icon)
         navLabels.add(text)
+        navItemViews.add(col)
     }
 
     internal fun updateNavSettingsBadge() {
         val hasUpdate = UpdateState.launcherUpdate != null
         navSettingsBadge?.visibility = if (hasUpdate) View.VISIBLE else View.GONE
-        (navBar.getChildAt(3) as? View)?.contentDescription =
+        navItemViews.getOrNull(3)?.contentDescription =
             if (hasUpdate) tr("设置，有可用更新") else tr("设置")
     }
 
@@ -263,13 +343,43 @@ class MainActivity : Activity() {
         }
     }
 
-    internal fun setTab(index: Int) {
+    private fun onTopLevelSwipe(direction: Int) {
+        if (currentDetail != null || subPage != null || myGamesSelecting) return
+        // An open reveal row consumes the first horizontal gesture so a second action
+        // can never delete/navigate by accident. Swipe again to change tabs.
+        openInstalledSwipeRow?.let { it.close(); openInstalledSwipeRow = null; return }
+        val target = currentTab + direction
+        if (target !in 0..3) { bounceTopLevelSwipe(direction); return }
+        setTab(target, direction)
+    }
+
+    private fun bounceTopLevelSwipe(direction: Int) {
+        if (!motionEnabled()) return
+        val view = content.getChildAt(0) ?: return
+        view.animate().cancel()
+        view.animate().translationX(-direction * 10f * resources.displayMetrics.density)
+            .setDuration(90).setInterpolator(android.view.animation.PathInterpolator(0.2f, 0f, 0f, 1f))
+            .withEndAction {
+                view.animate().translationX(0f).setDuration(140)
+                    .setInterpolator(android.view.animation.PathInterpolator(0.2f, 0f, 0f, 1f)).start()
+            }.start()
+    }
+
+    internal fun setTab(index: Int, slideDirection: Int = 0) {
         rememberTabScroll()
+        openInstalledSwipeRow?.close(false)
+        openInstalledSwipeRow = null
         if (index != 1) {
             myGamesSelecting = false
             myGamesSelected.clear()
         }
         val changingTab = index != currentTab || currentDetail != null || subPage != null
+        val animationDirection = when {
+            slideDirection != 0 -> slideDirection
+            index > currentTab -> 1
+            index < currentTab -> -1
+            else -> 0
+        }
         currentTab = index
         currentDetail = null
         subPage = null
@@ -287,7 +397,7 @@ class MainActivity : Activity() {
             }
             navIconViews[i].imageTintList = ColorStateList.valueOf(tint)
             navLabels[i].setTextColor(if (selected) Palette.PRIMARY else Palette.TEXT2)
-            (navBar.getChildAt(i) as? View)?.isSelected = selected
+            navItemViews[i].isSelected = selected
         }
         val view = when (index) {
             0 -> libraryView()
@@ -300,7 +410,7 @@ class MainActivity : Activity() {
         content.addView(view, FrameLayout.LayoutParams(MATCH, MATCH))
         view.post { findScrollView(view)?.scrollTo(0, tabScrollOffsets[index]) }
         if (changingTab) {
-            view.animateTabIn()
+            view.animateTabIn(animationDirection)
             if (motionEnabled()) {
                 val icon = navIconViews[index]
                 icon.scaleX = 0.88f
@@ -317,10 +427,21 @@ class MainActivity : Activity() {
         }
         val col = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(20f), dp(18f), dp(20f), dp(28f))
+            val side = launcherPageSidePaddingDp(windowWidthDp(), usingNavRail)
+            setPadding(dp(side), dp(18f), dp(side), dp(28f))
         }
         scroll.addView(col, FrameLayout.LayoutParams(MATCH, WRAP))
         return scroll to col
+    }
+
+    /** Actual window width, including area behind a side cut-out (config/screen metrics exclude it). */
+    private fun windowWidthDp(): Int {
+        val widthPx = if (Build.VERSION.SDK_INT >= 30) {
+            windowManager.currentWindowMetrics.bounds.width()
+        } else {
+            resources.displayMetrics.widthPixels
+        }
+        return (widthPx / resources.displayMetrics.density).toInt()
     }
 
     internal fun add(col: LinearLayout, v: View, top: Float = 0f, bottom: Float = 0f) {

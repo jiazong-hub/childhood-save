@@ -1,7 +1,7 @@
 # 文档索引
 
-最后更新：2026-12-21
-当前正式版：**0.1.22 / versionCode 23**；新增《扫雷》Windows XP版1.0.0 / code10000
+最后更新：2026-12-23
+当前正式版：**0.1.23 / versionCode 24**；仅更新启动器，无新增或升级数据包
 
 
 本页负责说明“哪份文档现在有效、哪份只是历史证据”。如果旧文档中的状态与本页或下面的当前文档冲突，以当前文档为准。
@@ -33,8 +33,10 @@
 | [GOLD-MINER.md](GOLD-MINER.md) | 黄金矿工经典Flash版：原件锁定、无虚拟按键的触摸桥、声明式区域/场景判定、真实浏览器与Android模拟器验证 | **正式发布**；1.0.0/code10000，需启动器0.1.21/code22 |
 | [WEB-GAME-HOST-PAUSE.md](WEB-GAME-HOST-PAUSE.md) | 通用 Web 游戏宿主暂停／恢复契约：`runtime.lifecycle`、页面钩子、真实 Android 验证与发布门槛 | **已随0.1.22 / code23正式发布** |
 | [MINESWEEPER-XP.md](MINESWEEPER-XP.md) | Windows XP 扫雷：原件与官方中文、规则、触控、声音、成绩、真实截图封面、小棋盘与IME适配、固定帮助窗口与独立搜索、两端验收 | **已发布1.0.0 / code10000，需启动器code23及以上** |
-| [RELEASE-NOTES-0.1.22.md](RELEASE-NOTES-0.1.22.md) | 启动器0.1.22、扫雷1.0.0正式更新说明、附件与哈希 | **当前正式发布说明** |
-| [VERIFICATION-GITHUB-0.1.22.md](VERIFICATION-GITHUB-0.1.22.md) | 0.1.22正式构建、签名、测试及双平台发布验收 | **当前正式发布验收** |
+| [RELEASE-NOTES-0.1.23.md](RELEASE-NOTES-0.1.23.md) | 启动器0.1.23正式更新说明、唯一附件与哈希 | **当前正式发布说明** |
+| [VERIFICATION-GITHUB-0.1.23.md](VERIFICATION-GITHUB-0.1.23.md) | 0.1.23正式构建、签名、测试及双平台发布验收 | **当前正式发布验收** |
+| [RELEASE-NOTES-0.1.22.md](RELEASE-NOTES-0.1.22.md) | 启动器0.1.22、扫雷1.0.0正式更新说明、附件与哈希 | 历史正式发布说明 |
+| [VERIFICATION-GITHUB-0.1.22.md](VERIFICATION-GITHUB-0.1.22.md) | 0.1.22正式构建、签名、测试及双平台发布验收 | 历史正式发布验收 |
 | [RELEASE-NOTES-0.1.21.md](RELEASE-NOTES-0.1.21.md) | 启动器0.1.21、黄金矿工1.0.0的正式说明、职责边界、附件哈希与验证摘要 | 历史正式发布说明 |
 | [VERIFICATION-GITHUB-0.1.21.md](VERIFICATION-GITHUB-0.1.21.md) | 0.1.21双平台清单一致、匿名下载哈希、覆盖升级、真实触屏与线上更新验收 | 历史正式发布验收 |
 | [RELEASE-NOTES-0.1.20.md](RELEASE-NOTES-0.1.20.md) | 启动器0.1.20、北京1.0.1、SnowCraft1.0.4的正式说明、职责调整与附件哈希 | 历史正式发布说明 |
@@ -84,7 +86,7 @@
 - 没有单独的 `CHANGELOG.md`：用户可见日志由 `app/src/main/assets/launcher-changelog.json`（内嵌快照）与 `launcher.json`（线上）维护，版本时刻写入 `RELEASE-NOTES-X.Y.Z.md`。
 - 没有推送 `.github/workflows`，无远端 CI。
 - TalkBack 实播、真机手势 `CANCEL` 路径和第三方应用实际接收分享仍未验证；详见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。
-- 0.1.22（2026-12-21）已双平台发布：扫雷1.0.0上线，SnowCraft 1.0.4、北京浮生记1.0.1、黄金矿工1.0.0继续提供；当前发布范围与已知验证边界见 [VERIFICATION-GITHUB-0.1.22.md](VERIFICATION-GITHUB-0.1.22.md)。下一款游戏尚未立项，纸牌仅为候选建议，J2ME等其他方向未开始，不在没有用户确认前扩范围。
+- 0.1.23（2026-12-23）已双平台发布：本次仅更新启动器，四款已发布游戏及根目录不变。当前发布范围、附件、匿名下载与已知验证边界见 [VERIFICATION-GITHUB-0.1.23.md](VERIFICATION-GITHUB-0.1.23.md)。下一步已确认方向是把打雪仗专用兼容处理迁回其数据包，拟于0.1.24实施，当前0.1.23尚未改变该项。
 
 ## 文档维护规则
 

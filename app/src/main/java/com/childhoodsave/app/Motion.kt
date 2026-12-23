@@ -24,13 +24,21 @@ fun View.animatePageIn(forward: Boolean = true) {
     animate().alpha(1f).translationX(0f).setDuration(220).setInterpolator(EASE_OUT).start()
 }
 
-/** 底栏切换：内容淡入 + 轻微上移，底栏本身保持稳定。 */
-fun View.animateTabIn() {
+/**
+ * 底栏/手势切换：无方向时沿旧版轻微上移；横向切换时新页从手指方向滑入。
+ * direction: -1 = previous page enters from the left, +1 = next page enters from the right.
+ */
+fun View.animateTabIn(direction: Int = 0) {
     if (!motionEnabled()) return
     animate().cancel()
     alpha = 0f
-    translationY = 6f * resources.displayMetrics.density
-    animate().alpha(1f).translationY(0f).setDuration(190).setInterpolator(EASE_OUT).start()
+    if (direction == 0) {
+        translationY = 6f * resources.displayMetrics.density
+        animate().alpha(1f).translationY(0f).setDuration(190).setInterpolator(EASE_OUT).start()
+    } else {
+        translationX = direction * 28f * resources.displayMetrics.density
+        animate().alpha(1f).translationX(0f).setDuration(220).setInterpolator(EASE_OUT).start()
+    }
 }
 
 /** 弹窗 / 进度框进入：淡入 + 0.98→1 的轻微放大 + 上浮。 */

@@ -1,9 +1,9 @@
 # 开发状态
 
-最后更新：2026-12-21
-当前正式版本：**0.1.22 / versionCode 23**
+最后更新：2026-12-23
+当前正式版本：**0.1.23 / versionCode 24**
 
-> **0.1.22 / versionCode 23与《扫雷》Windows XP版1.0.0 / code10000已于2026-12-21双平台发布。** 启动器新增通用`host-pause-v1`暂停契约（扫雷目录要求启动器code≥23），并修复详情安装状态、窄幅封面比例、小棋盘菜单、IME背景与帮助窗口。详见[RELEASE-NOTES-0.1.22.md](RELEASE-NOTES-0.1.22.md)、[MINESWEEPER-XP.md](MINESWEEPER-XP.md)及[VERIFICATION-GITHUB-0.1.22.md](VERIFICATION-GITHUB-0.1.22.md)。下面更早轮次“本地候选/未发布”文字是历史过程。
+> **0.1.23 / versionCode 24已于2026-12-23双平台发布。** 本次仅更新启动器：顶层页面空白区左右滑动切换、平板宽屏导航与横竖屏适配、图标操作区和“我的游戏”左滑卸载、旋转/页面重建保留子页面与返回历史。未新增或升级游戏数据包，在线目录与四款已发布游戏保持原样。详见[RELEASE-NOTES-0.1.23.md](RELEASE-NOTES-0.1.23.md)与[VERIFICATION-GITHUB-0.1.23.md](VERIFICATION-GITHUB-0.1.23.md)。
 
 本页是当前状态的单一入口。规则见 [WORKING_RULES.md](WORKING_RULES.md)，发布步骤见 [RELEASE.md](RELEASE.md)，历史阶段记录不再放在本页。
 
@@ -11,29 +11,29 @@
 
 | 项目 | 状态 |
 |---|---|
-| 正式版本 | `0.1.22`，versionCode 23，2026-12-21发布；新增数据包扫雷Windows XP版1.0.0 / code10000，继续提供黄金矿工1.0.0 / code10000、北京浮生记1.0.1 / code10001、SnowCraft1.0.4 / code10004 |
-| 正式 APK | `dist/childhood-save-0.1.22.apk`，8,877,240 字节 |
-| SHA-256 | `46fc5c0cd0ea7098300e9489b70a6a4970f88a41fe506928ce88d5180e3a4596` |
+| 正式版本 | `0.1.23`，versionCode 24，2026-12-23发布；本次仅启动器，无新增或升级数据包 |
+| 正式 APK | `dist/childhood-save-0.1.23.apk`，8,904,464 字节 |
+| SHA-256 | `ade3af49824604b186102c281a55a6f3917a6991148eaabc6274a43d24a44b3c` |
 | 签名 | 发行证书，v2；证书指纹 `673409a9…ed286` |
-| 发布位置 | GitHub Release `v0.1.22`（Latest）；Gitee镜像`master`同步；旧v0.1.21/v0.1.20/v0.1.19/v0.1.18/v0.1.15保留 |
-| 当前附件 | `childhood-save-0.1.22.apk`、`minesweeper-xp-1.0.0.csgame`、`minesweeper-xp-cover.png`；既有游戏数据包继续由原Release或当前镜像提供 |
-| 组件边界 | 启动器零内置游戏资料；`touch-gestures.js`只含通用手势/坐标/采样/派发引擎；游戏键位、区域、颜色与探针由数据包`manifest.touch`提供；目录只发布清单与附件 |
-| 自动化检查 | JVM 70项通过；扫雷Node规则/存储20项、桌面与Android WebView各75项通过；clean debug/release构建与lintRelease通过，0 errors/10 warnings |
-| 发布验收 | 签名/哈希、正式更新与数据保留、Android页面与宿主暂停、两平台匿名下载和线上目录结果见`VERIFICATION-GITHUB-0.1.22.md` |
+| 发布位置 | GitHub Release `v0.1.23`（Latest）；Gitee镜像`master`同步；旧v0.1.22及更早Release保留 |
+| 当前附件 | 本次Release仅`childhood-save-0.1.23.apk`；SnowCraft1.0.4、北京浮生记1.0.1、黄金矿工1.0.0、扫雷Windows XP版1.0.0继续由原Release和当前Gitee镜像提供 |
+| 在线目录 | 根`catalog.json`与0.1.22时相同（四款游戏）；本次没有游戏数据包或正式目录条目变更 |
+| 组件边界 | 启动器零内置游戏资料；通用Ruffle运行时与更新日志/许可随APK；数据包是游戏事实唯一来源；SnowCraft专用兼容属于已记录的代码层例外 |
+| 自动化检查 | JVM **74项**通过，0失败/错误/跳过；lintDebug与lintRelease各 **0 errors/8 warnings**；clean debug/release构建成功 |
+| 发布验收 | 最终签名、哈希、双平台匿名下载/清单一致、Android 14模拟器正式包检查更新及UI实测见`VERIFICATION-GITHUB-0.1.23.md` |
 
-当前正式说明见 [RELEASE-NOTES-0.1.22.md](RELEASE-NOTES-0.1.22.md)；双平台验收见 [VERIFICATION-GITHUB-0.1.22.md](VERIFICATION-GITHUB-0.1.22.md)。0.1.21及以前资料保留为发布档案。
+当前正式说明见 [RELEASE-NOTES-0.1.23.md](RELEASE-NOTES-0.1.23.md)；双平台验收见 [VERIFICATION-GITHUB-0.1.23.md](VERIFICATION-GITHUB-0.1.23.md)。0.1.22及以前资料保留为发布档案。
 
 ## 已完成并验证
 
 - **基础**：Android 启动器、四页导航、5 套主题、搜索/筛选、收藏、详情、返回与暂停菜单。
+- **0.1.23 导航与适配**：顶层页面仅在空白区左右滑动切换，带方向入场动画；手机保持竖屏，平板宽屏使用左侧导航并可随屏幕旋转调整；详情、帮助等子页面及返回历史可在旋转或系统重建后保留。
+- **0.1.23 操作区**：游戏库与我的游戏的行内操作使用紧凑图标；详情主操作恢复整行/剩余宽度占位，卸载按钮恢复66×48dp占位；我的游戏左滑揭示宽度48dp、无装饰背景，卸载按钮与播放按钮同列。
 - **游戏管理**：`.csgame` v1 导入、校验、staging 解压、原子安装、重装/降级保护、卸载保留存档；在线目录、封面、下载与更新。
-- **Flash**：Ruffle 本地 HTTPS 宿主、原版 SWF 等比完整舞台、Flash 存档；SnowCraft、黄金矿工数据包可经 GitHub/Gitee 下载或本地导入。0.1.21起通用`touch-gestures.js`按数据包声明将轻点/短滑映射为原版方向键，不含具体游戏键位、坐标或颜色。
-- **SnowCraft 专项修复**：红队拖出舞台的 MOVE/UP 夹回舞台、CANCEL 转最后有效位置 UP；Ruffle 长按菜单关闭；右侧系统手势排除只对 SnowCraft 生效，并有门控单测。
-- **数据源与镜像**：自动（Gitee 优先）/ Gitee / GitHub；连接/读取超时；自动回退与手动切换重试；清单 `mirrors.gitee`；大小与 SHA-256 校验不因换源而跳过。
-- **双语**：跟随系统 / 简体中文 / English；界面、对话框、错误、帮助、隐私/许可页、目录与数据包可选英文资料。
-- **更新与日志**：检查更新提醒、冷启动静默检查、绿点提示、内置更新日志、数据包更新日志，以及 Flash 操作说明中的手势提示。
-- **分享**：双链接文字、1080×1080 双二维码图片；FileProvider 缓存分享，不新增存储权限。
-- **我的游戏**：帮助/导入为 32dp 图标（48dp 热区）；卡片首行显示已安装数量并删除旧底部状态行；标题上下留白收紧；大字体与多选状态已验证。
+- **Flash**：Ruffle 本地 HTTPS 宿主、原版 SWF 等比完整舞台、Flash 存档；SnowCraft、黄金矿工数据包可经 GitHub/Gitee 下载或本地导入。通用`touch-gestures.js`按数据包声明将轻点/短滑映射为原版方向键。
+- **SnowCraft 专项兼容**：输入坐标夹取与右侧系统手势排除仍由`gameId`门控，仅对SnowCraft生效；这是已记录的代码层技术例外，不包含游戏介绍、翻译、封面或版本历史。用户已明确0.1.24将把此类专用兼容处理迁回其数据包，本版尚未迁移。
+- **数据源与镜像**：自动（Gitee 优先）/ Gitee / GitHub；连接/读取超时；自动回退与手动切换重试；大小与 SHA-256 校验不因换源而跳过。
+- **双语、分享、更新**：中英界面与数据包资料；1080×1080双二维码分享；检查更新、冷启动静默检查、内置与在线更新日志。
 
 ## 历史过程记录（以下为当时开发/发布留档，不是当前基线）
 
@@ -57,17 +57,18 @@
 - TalkBack 实播未做；读屏名称、状态和 48dp 触控语义已用 UI 层级核对。
 - UI 自动化/CI 工作流未运行；本地 `.github/workflows` 未推送，远端无 CI 结果。
 - Gitee 是文件与清单镜像，没有单独的 Release 页面。
-- 0.1.22正式签名包已完成干净安装、正式线上目录刷新、从目录下载安装扫雷并启动；本轮没有直接实测正式0.1.21通过应用内更新到0.1.22，也不把调试签名覆盖安装当成正式升级验收。
-- 0.1.22的GitHub Release API服务端摘要和gh下载APK哈希与本地一致；Gitee raw三份附件匿名整文件下载哈希一致。GitHub Release大APK在当前网络的匿名curl直连多次超时，未把它写成匿名整文件下载通过；记录在[VERIFICATION-GITHUB-0.1.22.md](VERIFICATION-GITHUB-0.1.22.md)。
+- 0.1.23正式签名包在Pixel_6 Android14模拟器验证；没有把模拟器结果写成所有实体机/厂商WebView通过。实体手势返回路径、TalkBack实播、第三方应用实际接收分享仍属未验证边界。
+- 0.1.23本轮更新日志只增加启动器内容；游戏页面的浏览器/Android页面自动化用于本地开发验收，不改变本次没有游戏数据包或正式目录发布这一范围。0.1.22匿名下载的历史网络超时边界保留在[VERIFICATION-GITHUB-0.1.22.md](VERIFICATION-GITHUB-0.1.22.md)；0.1.23实际线上结果见本轮验证文档。
 - `0.1.16-test`、`0.1.17-test` 的封面实验已作废，仅保留在历史档案。
 
 ## 已确认但尚未实施的架构方向
 
-后续游戏增多后，环境依赖不要求全部打进启动器：小而常用的环境可以内置（当前 SnowCraft 的 Flash/Ruffle 继续内置），体积较大或需要独立更新的环境可按情况放进游戏数据包或作为单独环境包按需下载。详见 [RUNTIME-STRATEGY.md](RUNTIME-STRATEGY.md)。这是后续方向，当前版本不拆分 Ruffle、不新增环境下载框架；具体实施前另行确认方案。
+- **0.1.24 已确认方向**：把打雪仗部分专用兼容处理迁到打雪仗自己的数据包，让启动器更通用；当前0.1.23尚未迁移，SnowCraft专用门控例外仍在。
+- 后续游戏增多后，环境依赖不要求全部打进启动器：小而常用的环境可以内置（当前 SnowCraft 的 Flash/Ruffle 继续内置），体积较大或需要独立更新的环境可按情况放进游戏数据包或作为单独环境包按需下载。详见 [RUNTIME-STRATEGY.md](RUNTIME-STRATEGY.md)。具体实施前另行确认方案。
 
 ## 下一步
 
-**0.1.22 / code23与《扫雷》1.0.0 / code10000已于2026-12-21正式发布，已发布范围与验证见[RELEASE-NOTES-0.1.22.md](RELEASE-NOTES-0.1.22.md)与[VERIFICATION-GITHUB-0.1.22.md](VERIFICATION-GITHUB-0.1.22.md)。** 下一款游戏尚未批准立项：Windows XP《纸牌》仅为候选建议，不代表用户已确认游戏、原版版本或开始编码；需先锁定原件与版本并提交方案等待批准。后续收到问题或需求时：
+**0.1.23 / code24已于2026-12-23正式发布，本次仅启动器，范围与验证见[RELEASE-NOTES-0.1.23.md](RELEASE-NOTES-0.1.23.md)与[VERIFICATION-GITHUB-0.1.23.md](VERIFICATION-GITHUB-0.1.23.md)。** 下一步已确认方向是0.1.24把打雪仗专用兼容处理移至其数据包；未开始前不把计划写成已实现。后续收到问题或需求时：
 
 1. 先按 [WORKING_RULES.md](WORKING_RULES.md) 给出方案，等待确认；
 2. 小问题集中为一个批次，不在每次小改后升版本或推送；各游戏数据包版本与启动器版本相互独立；

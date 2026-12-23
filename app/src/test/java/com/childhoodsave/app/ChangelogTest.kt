@@ -95,7 +95,15 @@ class ChangelogTest {
         val entries = Changelog.parseRoot(file.readText(Charsets.UTF_8))
         assertTrue(entries.size >= 2)
         assertEquals(entries.map { it.versionCode }.sortedDescending(), entries.map { it.versionCode })
-        assertEquals(23, entries.first().versionCode)
+        assertEquals(24, entries.first().versionCode)
+        assertEquals("0.1.23", entries.first().version)
+        val current = entries.first().changes
+        assertEquals(3, current["zh"]!!.size)
+        assertEquals(3, current["en"]!!.size)
+        assertTrue(current["zh"]!!.first().contains("空白处左右滑动"))
+        assertTrue(current["en"]!!.first().contains("swipe left or right on empty areas"))
+        assertTrue(current["zh"]!![1].contains("原有按钮占位"))
+        assertTrue(current["en"]!![1].contains("original button footprints"))
         assertTrue(entries.all { it.lines(AppLanguage.EN).isNotEmpty() && it.lines(AppLanguage.ZH).isNotEmpty() })
     }
 

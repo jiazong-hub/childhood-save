@@ -1,7 +1,6 @@
 package com.childhoodsave.app
 
 import android.content.res.ColorStateList
-import android.graphics.Color
 import android.graphics.Rect
 import android.view.Gravity
 import android.view.TouchDelegate
@@ -87,6 +86,7 @@ internal fun MainActivity.myGamesView(): View {
     }
 
     outer.addView(scroll, FrameLayout.LayoutParams(MATCH, MATCH))
+    scroll.setOnScrollChangeListener { _, _, _, _, _ -> closeInstalledSwipeRowsExcept() }
     if (myGamesSelecting) {
         outer.addView(
             selectionBar(),
@@ -172,18 +172,22 @@ private fun MainActivity.selectionBar(): View {
         background = rounded(Palette.CARD, 16f, Palette.DIVIDER)
     }
     val count = tv(trf("已选 {0} 项", myGamesSelected.size), 14f, Palette.TEXT, true)
-    val cancel = actionButton(tr("取消"), filled = false) { exitMyGamesSelection() }
-    val uninstall = actionButton(tr("卸载")) { confirmUninstallSelected() }
+    val cancel = actionIconButton(R.drawable.ic_action_cancel, tr("取消"), ActionIconTone.NEUTRAL) {
+        exitMyGamesSelection()
+    }
+    val uninstall = actionIconButton(R.drawable.ic_action_uninstall, tr("卸载"), ActionIconTone.DANGER) {
+        confirmUninstallSelected()
+    }
     if (largeFont) {
         bar.addView(count)
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
+            gravity = Gravity.END or Gravity.CENTER_VERTICAL
         }
-        row.addView(cancel, LinearLayout.LayoutParams(0, WRAP, 1f))
+        row.addView(cancel)
         row.addView(
             uninstall,
-            LinearLayout.LayoutParams(0, WRAP, 1f).apply { leftMargin = dp(10f) }
+            LinearLayout.LayoutParams(WRAP, WRAP).apply { leftMargin = dp(4f) }
         )
         bar.addView(row, LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(8f) })
     } else {
@@ -191,7 +195,7 @@ private fun MainActivity.selectionBar(): View {
         bar.addView(cancel)
         bar.addView(
             uninstall,
-            LinearLayout.LayoutParams(WRAP, WRAP).apply { leftMargin = dp(8f) }
+            LinearLayout.LayoutParams(WRAP, WRAP).apply { leftMargin = dp(4f) }
         )
     }
     return bar
@@ -209,7 +213,8 @@ private fun MainActivity.installedRow(game: GameInfo, selecting: Boolean, select
         row.isClickable = true
         row.isSelected = selected
         row.background = rippleBackground(
-            if (selected) Palette.CHIP else Color.TRANSPARENT,
+            // Opaque page colour: while the foreground slides it must cover the reveal layer.
+            if (selected) Palette.CHIP else Palette.BG,
             14f,
             null,
             withAlpha(Palette.TEXT, 0x1F)
@@ -246,7 +251,12 @@ private fun MainActivity.installedRow(game: GameInfo, selecting: Boolean, select
         return info
     }
 
-    if (resources.configuration.fontScale >= 1.5f) {
+    fun startAction(): View =
+        actionIconButton(R.drawable.ic_action_play, "${tr("开始游戏")} ${game.title}", ActionIconTone.PRIMARY) {
+            launchGame(game.id)
+        }
+
+    val foreground: View = if (resources.configuration.fontScale >= 1.5f) {
         val stacked = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(0, dp(10f), 0, dp(10f))
@@ -265,30 +275,62 @@ private fun MainActivity.installedRow(game: GameInfo, selecting: Boolean, select
         stacked.addView(top, LinearLayout.LayoutParams(MATCH, WRAP))
         if (!selecting) {
             stacked.addView(
-                actionButton(tr("开始游戏")) { launchGame(game.id) },
-                LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(10f) }
+                startAction(),
+                LinearLayout.LayoutParams(WRAP, WRAP).apply {
+                    topMargin = dp(2f)
+                    gravity = Gravity.END
+                }
             )
         }
-        return stacked
+        stacked
+    } else {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, dp(10f), 0, dp(10f))
+        }
+        styleRow(row)
+        addSelectionCheckbox(row)
+        row.addView(gameCoverView(game, 12f), LinearLayout.LayoutParams(dp(64f), dp(64f)))
+        val lp = LinearLayout.LayoutParams(0, WRAP, 1f)
+        lp.leftMargin = dp(12f)
+        lp.rightMargin = dp(10f)
+        row.addView(infoView(), lp)
+        if (!selecting) row.addView(startAction())
+        row
     }
+    if (selecting) return foreground
 
-    val row = LinearLayout(this).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
-        setPadding(0, dp(10f), 0, dp(10f))
+    // Swipe-only reveal: the foreground owns the drag, the trailing trash button only acts on tap.
+    // The reveal is exactly the compact action column: no decorative panel, and the
+    // uninstall icon lines up with the play buttons in the other rows.
+    val revealWidth = dp(INSTALLED_ROW_REVEAL_WIDTH_DP)
+    val delete = actionIconButton(
+        R.drawable.ic_action_uninstall,
+        "${tr("卸载")} ${game.title}",
+        ActionIconTone.DANGER
+    ) {
+        closeInstalledSwipeRowsExcept()
+        confirmUninstall(game)
     }
-    styleRow(row)
-    addSelectionCheckbox(row)
-    row.addView(gameCoverView(game, 12f), LinearLayout.LayoutParams(dp(64f), dp(64f)))
-    val lp = LinearLayout.LayoutParams(0, WRAP, 1f)
-    lp.leftMargin = dp(12f)
-    lp.rightMargin = dp(10f)
-    row.addView(infoView(), lp)
-    if (!selecting) {
-        // 默认只保留「开始游戏」，与游戏库的卡片一致；卸载收进长按多选。
-        row.addView(actionButton(tr("开始游戏")) { launchGame(game.id) })
+    val actionLayer = FrameLayout(this).apply {
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        addView(delete, FrameLayout.LayoutParams(dp(48f), dp(48f), Gravity.CENTER))
     }
-    return row
+    val reveal = SwipeRevealRow(this, foreground, actionLayer, revealWidth)
+    reveal.onWillInteract = { closeInstalledSwipeRowsExcept(it) }
+    reveal.onOpened = { openInstalledSwipeRow = it }
+    reveal.onClosed = { if (openInstalledSwipeRow === it) openInstalledSwipeRow = null }
+    return reveal
+}
+
+/** Collapse any revealed row when scrolling, touching another row, changing tab, or confirming uninstall. */
+internal fun MainActivity.closeInstalledSwipeRowsExcept(keep: SwipeRevealRow? = null) {
+    val open = openInstalledSwipeRow
+    if (open != null && open !== keep) {
+        open.close()
+        openInstalledSwipeRow = null
+    }
 }
 
 internal fun MainActivity.enterMyGamesSelection(id: String) {

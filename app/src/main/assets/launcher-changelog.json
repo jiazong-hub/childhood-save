@@ -2,6 +2,22 @@
   "schema": 1,
   "changelog": [
     {
+      "versionCode": 24,
+      "version": "0.1.23",
+      "changes": {
+        "zh": [
+          "页面切换更顺手：在顶层页面的空白处左右滑动即可切换游戏库、我的游戏、收藏和设置，页面跟随手势方向平滑进入；手机保持竖屏，平板宽屏提供左侧导航并可随屏幕旋转调整布局。",
+          "重做游戏操作按钮：游戏库、我的游戏与详情页改为更清晰的图标操作，同时保留原有按钮占位；在“我的游戏”向左滑动已安装游戏即可露出与开始按钮对齐的卸载按钮。",
+          "旋转屏幕或系统重建页面后保留当前游戏详情、帮助等子页面与返回位置，不会直接回到首页。"
+        ],
+        "en": [
+          "Easier navigation: swipe left or right on empty areas of a top-level page to move between Library, My games, Favorites and Settings, with transitions that follow the swipe. Phones stay in portrait; tablets get a left navigation rail and layouts that adapt when rotated.",
+          "Redesigned game actions: Library, My games and game details now use clearer icon buttons while keeping the original button footprints. Swipe left on an installed game in My games to reveal an Uninstall button aligned with the Play buttons.",
+          "After rotating the screen or system recreation, the open game details, Help and other subpages and their back history are preserved instead of returning to the home page."
+        ]
+      }
+    },
+    {
       "versionCode": 23,
       "version": "0.1.22",
       "changes": {

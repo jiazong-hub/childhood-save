@@ -131,6 +131,15 @@ internal fun MainActivity.gameRow(game: GameInfo): View {
     fun onAction() {
         if (installer.isInstalled(game.id)) launchGame(game.id) else install(game)
     }
+    fun actionButtonView(): View {
+        val icon = when {
+            installed -> R.drawable.ic_action_play
+            game.download != null -> R.drawable.ic_action_download
+            else -> R.drawable.ic_folder_open_line
+        }
+        val tone = if (installed) ActionIconTone.PRIMARY else ActionIconTone.SECONDARY
+        return actionIconButton(icon, "$actionLabel ${game.title}", tone) { onAction() }
+    }
     fun infoView(): LinearLayout {
         val info = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         info.addView(tv(game.title, 17f, Palette.TEXT, true))
@@ -164,8 +173,11 @@ internal fun MainActivity.gameRow(game: GameInfo): View {
         )
         stacked.addView(top, LinearLayout.LayoutParams(MATCH, WRAP))
         stacked.addView(
-            actionButton(actionLabel) { onAction() },
-            LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(10f) }
+            actionButtonView(),
+            LinearLayout.LayoutParams(WRAP, WRAP).apply {
+                topMargin = dp(2f)
+                gravity = Gravity.END
+            }
         )
         return stacked
     }
@@ -183,7 +195,7 @@ internal fun MainActivity.gameRow(game: GameInfo): View {
     lp.rightMargin = dp(10f)
     row.addView(infoView(), lp)
 
-    row.addView(actionButton(actionLabel) { onAction() })
+    row.addView(actionButtonView())
     return row
 }
 

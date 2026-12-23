@@ -1,9 +1,9 @@
 # 开发交接
 
-最后更新：2026-12-21
-当前正式版：**0.1.22 / versionCode 23**（2026-12-21双平台发布）
+最后更新：2026-12-23
+当前正式版：**0.1.23 / versionCode 24**（2026-12-23双平台发布，本次仅启动器）
 
-当前正式内容：启动器通用 `host-pause-v1` 暂停契约、详情安装状态与大封面比例修复、小棋盘／IME／帮助窗口适配，以及新游戏《扫雷》Windows XP版 `1.0.0 / code10000`。发布说明与验收见 [RELEASE-NOTES-0.1.22.md](RELEASE-NOTES-0.1.22.md)、[VERIFICATION-GITHUB-0.1.22.md](VERIFICATION-GITHUB-0.1.22.md)。早期 0.1.21/0.1.20 及更早资料保留为历史，不再代表当前基线。
+当前正式内容：顶层页面空白区左右滑动切换、平板宽屏导航与横竖屏适配、游戏操作图标化及“我的游戏”左滑卸载、旋转/系统重建保留子页面与返回历史。0.1.23不新增或升级游戏数据包，`catalog.json`保持四款已发布游戏。发布说明与验收见 [RELEASE-NOTES-0.1.23.md](RELEASE-NOTES-0.1.23.md)、[VERIFICATION-GITHUB-0.1.23.md](VERIFICATION-GITHUB-0.1.23.md)。早期0.1.22及更早资料保留为历史，不再代表当前基线。
 
 **默认只做本地工作。没有用户明确要求，不提交推送、不建 Tag/Release、不上传资产。修改前先给方案并等待用户确认。每次推送后必须同步受影响的当前文档（见 WORKING_RULES.md）。**
 
@@ -21,10 +21,10 @@
 
 - 源码仓库：`D:\童年存档\childhood-save`；分支 `main`；ASCII 构建路径 `S:\childhood-save`（AGP 拒绝非 ASCII 路径）。
 - Gitee 文件镜像：`D:\童年存档\gitee-mirror`，分支 `master`；只放 `catalog.json`、`launcher.json`、README 与 `files/` 当前核心附件，不放源码/测试候选/签名密钥。
-- GitHub Release `v0.1.22` 为 Latest；旧 `v0.1.21`、`v0.1.20`、`v0.1.19`、`v0.1.18`、`v0.1.15` 及资产保留。Gitee 镜像保留四款当前游戏附件；旧镜像 APK 已替换为 0.1.22。
-- 启动器正式 APK：`dist/childhood-save-0.1.22.apk`，**8,877,240字节**，SHA-256 `46fc5c0cd0ea7098300e9489b70a6a4970f88a41fe506928ce88d5180e3a4596`；非debuggable，v2发行签名，证书 SHA-256 `673409a9…ed286`。
-- 根 `launcher.json` 指向 `v0.1.22/childhood-save-0.1.22.apk`，bytes/sha256 与附件一致；`app/src/main/assets/launcher-changelog.json` 含0.1.22条目并与在线 `launcher.json` 同步，共6条历史。清单 SHA-256 `4bf5e2c143f8fd791b08d79045d27f370e76700a62c39e89a97e74f2c9f0fbf0`。
-- 根 `catalog.json` 当前4款：SnowCraft、北京浮生记、黄金矿工、扫雷。清单 SHA-256 `a082b70ca43f52ef9c43b6b0e2c94745b3be30f373b6fa07bb5b884e1dad8d5b`。`dist/`、素材源码、QA日志截图均在 `.gitignore` 中，只本地保留，不随源码仓库提交。
+- GitHub Release `v0.1.23` 为 Latest；旧 `v0.1.22`、`v0.1.21`、`v0.1.20`、`v0.1.19`、`v0.1.18`、`v0.1.15` 及资产保留。Gitee 镜像保留四款当前游戏附件；镜像 APK 已替换为 0.1.23。
+- 启动器正式 APK：`dist/childhood-save-0.1.23.apk`，**8,904,464字节**，SHA-256 `ade3af49824604b186102c281a55a6f3917a6991148eaabc6274a43d24a44b3c`；非debuggable，v2发行签名，证书 SHA-256 `673409a9…ed286`。
+- 根 `launcher.json` 指向 `v0.1.23/childhood-save-0.1.23.apk`，bytes/sha256 与附件一致；`app/src/main/assets/launcher-changelog.json` 含0.1.23条目（中英文各3条）并与在线 `launcher.json` 同步，共7条历史。清单 SHA-256 `3c29ee3746be2c5e5d4cc8330175fd79a8af5c2b46578adfb822f7cd1cca781b`。
+- 根 `catalog.json` 当前4款：SnowCraft、北京浮生记、黄金矿工、扫雷；0.1.23未修改它，SHA-256 仍为 `a082b70ca43f52ef9c43b6b0e2c94745b3be30f373b6fa07bb5b884e1dad8d5b`。`dist/`、素材源码、QA日志截图均在 `.gitignore` 中，只本地保留，不随源码仓库提交。
 
 | 游戏 | 正式版本 / code | 本地正式包 | 字节数 | SHA-256 |
 |---|---|---:|---:|---|
@@ -45,21 +45,21 @@
 | 游戏库、我的游戏、收藏、设置 | `LibraryScreen.kt`、`MyGamesScreen.kt`、`FavoritesScreen.kt`、`SettingsScreen.kt`、`SubPages.kt` |
 | 详情页、安装状态与版本信息 | `DetailScreen.kt`、`VersionInfo.kt`（`detailStats`）；未安装可下载显示“可下载版本”，已安装显示实际版本/占用 |
 | 封面加载与详情比例 | `GameCovers.kt`（`detailCoverDisplaySize`）、`Ui.kt`；大封面按原图比例，超280dp高时缩窄容器宽度并居中，小缩略图仍CENTER_CROP |
-| 公共 UI／主题／文案 | `Ui.kt`、`Motion.kt`、`theme/`、`EnText.kt`、`UiText.kt`、`LanguageManager.kt` |
+| 公共 UI／主题／文案 | `Ui.kt`、`Motion.kt`、`LauncherLayout.kt`、`SwipeGestures.kt`、`theme/`、`EnText.kt`、`UiText.kt`、`LanguageManager.kt`；顶层滑动仅空白区，已安装行左滑揭示卸载 |
 | 包校验、安装、卸载、存档 | `PackageValidator.kt`、`GameInstaller.kt`、`SaveBackup.kt` |
 | 通用 Web 宿主暂停 | `WebGameLifecycle.kt`、`GameActivity.kt`；清单声明 `runtime.lifecycle:"host-pause-v1"`，页面同步幂等 `window.__childhoodSetPaused(boolean)` |
 | Flash宿主与手势 | `GameActivity.kt`、`app/src/main/assets/ruffle/host.html`、`touch-gestures.js`；SnowCraft专属输入门控 `GameInputPolicy.kt`、`SnowCraftInput.kt` |
 | 在线目录、下载、更新 | `Catalog.kt`、`OnlineCatalog.kt`、`UpdateClient.kt`、`UpdateState.kt`、`VerifiedDownload.kt`、`DownloadSource.kt` |
 | 更新日志 | `Changelog.kt`、`app/src/main/assets/launcher-changelog.json`、根 `launcher.json`、`tools/prepare-launcher.py` |
 | 清单/镜像生成 | `tools/prepare-catalog.py`、`prepare-mirror.py`、`prepare-release.py`、`prepare-launcher.py` |
-| 当前规则与验收 | `WORKING_RULES.md`、`DEVELOPMENT_STATUS.md`、`RELEASE.md`、`RELEASE-NOTES-0.1.22.md`、`VERIFICATION-GITHUB-0.1.22.md` |
+| 当前规则与验收 | `WORKING_RULES.md`、`DEVELOPMENT_STATUS.md`、`RELEASE.md`、`RELEASE-NOTES-0.1.23.md`、`VERIFICATION-GITHUB-0.1.23.md` |
 | 扫雷实现（本地忽略源码） | `games-src/minesweeper-xp/game/{engine.js,storage.js,app.js,styles.css,index.html}`、`manifest.json`、`game/assets/`；规则/存读测试 `tests/minesweeper-xp/` |
 | 北京浮生记实现 | `games-src/beijing-fushengji/`；说明 [BEIJING-FUSHENGJI-PORT.md](BEIJING-FUSHENGJI-PORT.md) |
 | 黄金矿工/SnowCraft | 本地忽略源码加原版 SWF；说明 [GOLD-MINER.md](GOLD-MINER.md)、[SnowCraft.md](SnowCraft.md) |
 
 ## 当前验证摘要与限制
 
-- 0.1.22：JVM **70通过**；LintRelease **0 errors / 10项既有 warnings**；正式APK/数据包/覆盖哈希见上；`prepare-mirror.py`、`prepare-launcher.py --check`、`prepare-release.py`通过。完整发布后验收见 [VERIFICATION-GITHUB-0.1.22.md](VERIFICATION-GITHUB-0.1.22.md)。
+- 0.1.23：JVM **74/74通过**；lintDebug与lintRelease各 **0 errors / 8 warnings**；`prepare-mirror.py`、`prepare-launcher.py --check`（7条更新日志）、`prepare-release.py`通过。Android14/Pixel_6实测详情按钮恢复占位、我的游戏左滑48dp对齐无大底、宽/窄卸载按钮均打开正确确认框、开始按钮可启动与暂停。完整发布后验收见 [VERIFICATION-GITHUB-0.1.23.md](VERIFICATION-GITHUB-0.1.23.md)。0.1.22及更早验证保持历史档案。
 - 扫雷：规则/持久化Node **20通过**；桌面Chromium真实触摸 **75/75** 与 Android14 WebView **75/75**；覆盖三档/自定义、首击、计时、和弦、胜负、持久化、200ms标旗、单手双指、菜单、固定帮助/独立搜索、IME和小棋盘边界；音频调用验证 tick/lose/win，无人工听感验收。用户实际试玩确认200ms与成品验收；整套自动化仍是桌面+模拟器，不写成所有实体机矩阵通过。
 - `host-pause-v1`：计时探针Android模拟器 **25/25**，实际调试APK覆盖遮罩、HOME、遮罩中再HOME、熄屏/唤醒、重开、退出，未声明旧Web包不调用；正式APK已验证安装、线上目录、下载安装扫雷、启动。本轮未实测正式0.1.21应用内自更新到0.1.22，只验证了干净安装与在线下载安装游戏。
 - 详情修复：Android14模拟器实际截图与JVM算法测试验证；用户真机截图发现问题后修复；目前未在所有厂商/大字体情况下穷举。
@@ -68,7 +68,7 @@
 
 ## 下一步与工作方式
 
-- **下一款游戏尚未批准立项。** 已讨论的 Windows XP《纸牌》只是建议，不是用户确认的范围；不得开始编码或擅自下载/提交新原件。需用户先确认具体游戏与原版版本，再只读调查并提交候选/工作量/风险/测试/回滚方案，批准后实施。
+- **0.1.24已确认方向**：把打雪仗部分专用兼容处理移至打雪仗自己的数据包，使启动器更通用。0.1.23尚未迁移；实施前另行确认具体数据包变更。
 - 每款新游戏先锁定原件哈希、作者/年份/平台、原文/中文字体与素材来源；Web包复用 `web-js` 和已发布的暂停契约（目录声明最低启动器 code），不把游戏逻辑写进启动器。
 - 常规循环：只读调查 → 方案并等待确认 → 本地实现/验证 → 用户验收 → 明确授权后按 RELEASE.md 发布。每次推送后同步 README、INDEX、DEVELOPMENT_STATUS、本交接、对应游戏/契约文档与发布验收；旧档案保留历史标记，不把候选表述留到已发布状态。
 - 常用验证：`python -X utf8 tools/prepare-minesweeper-xp.py`；`node --test tests/minesweeper-xp/*.test.mjs`；Gradle用 ASCII `S:\childhood-save` 和JDK17+Android SDK36，正式构建参数见 [RELEASE.md](RELEASE.md)。
