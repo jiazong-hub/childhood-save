@@ -48,8 +48,13 @@ def main() -> None:
                 raise ValueError("manifest title is required")
             if "base" in manifest:
                 validate_base(manifest["base"])
-            if "giteeMirror" in manifest and not isinstance(manifest["giteeMirror"], bool):
-                raise ValueError("giteeMirror must be a boolean")
+            mirror_policy = manifest.get("giteeMirror")
+            if "giteeMirror" in manifest and not isinstance(mirror_policy, bool):
+                # A custom HTTPS URL is for large packages hosted as a Gitee Release attachment.
+                parsed_mirror = urlsplit(mirror_policy) if isinstance(mirror_policy, str) else None
+                if (parsed_mirror is None or parsed_mirror.scheme != "https" or
+                        not parsed_mirror.hostname or parsed_mirror.username is not None):
+                    raise ValueError("giteeMirror must be a boolean or an HTTPS attachment URL")
 
             fields = ("subtitle", "platform", "year", "version", "versionCode",
                       "description", "author", "base", "controls", "hasSave", "giteeMirror")

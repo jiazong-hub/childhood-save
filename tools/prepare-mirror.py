@@ -7,6 +7,8 @@ GitHub asset, copied under files/ of the mirror repository.
 
 Games with `"giteeMirror": false` are GitHub-only releases: no Gitee mirror is
 added for their package or cover (existing mirror entries are removed).
+A string `"giteeMirror"` is an explicit HTTPS URL for the package when a large
+file must be hosted as a Gitee Release attachment; the cover still uses files/.
 """
 import argparse
 import json
@@ -40,7 +42,8 @@ def main() -> None:
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     count = 0
     for game in catalog.get("games", []):
-        if game.get("giteeMirror") is False:
+        mirror_policy = game.get("giteeMirror")
+        if mirror_policy is False:
             # GitHub-only release: never add (and remove stale) Gitee mirrors.
             for key in ("download", "coverAsset"):
                 asset = game.get(key)
@@ -51,6 +54,17 @@ def main() -> None:
                     mirrors.pop("gitee", None)
                     if not mirrors:
                         asset.pop("mirrors", None)
+            continue
+        if isinstance(mirror_policy, str) and mirror_policy:
+            download = game.get("download")
+            if isinstance(download, dict):
+                mirrors = download.setdefault("mirrors", {})
+                if not isinstance(mirrors, dict):
+                    raise ValueError("mirrors must be an object")
+                mirrors["gitee"] = mirror_policy
+                count += 1
+            if set_mirror(game.get("coverAsset"), base):
+                count += 1
             continue
         for key in ("download", "coverAsset"):
             if set_mirror(game.get(key), base):

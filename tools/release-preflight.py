@@ -159,9 +159,13 @@ def check_catalog(catalog_path: Path, assets_dir: Path, launcher_version: int) -
         gid = item.get("id") if isinstance(item, dict) else None
         require(isinstance(gid, str) and gid and gid not in seen, f"catalog game #{index}: invalid/duplicate id")
         seen.add(gid)
-        github_only = item.get("giteeMirror") is False
+        mirror_policy = item.get("giteeMirror")
+        github_only = mirror_policy is False
         if "giteeMirror" in item:
-            require(isinstance(item["giteeMirror"], bool), f"{gid}: giteeMirror must be boolean")
+            require(isinstance(mirror_policy, (bool, str)),
+                    f"{gid}: giteeMirror must be boolean or an HTTPS attachment URL")
+            if isinstance(mirror_policy, str):
+                validate_https(mirror_policy, f"{gid}.giteeMirror")
         if "base" in item:
             try:
                 validate_base(item["base"])
@@ -184,7 +188,9 @@ def check_catalog(catalog_path: Path, assets_dir: Path, launcher_version: int) -
                 require("gitee" not in mirrors,
                         f"{gid}.{label}: GitHub-only release must not declare a Gitee mirror")
             else:
-                require(mirrors.get("gitee") == MIRROR_BASE + basename(asset["url"]),
+                custom_download_mirror = isinstance(mirror_policy, str) and label == "download"
+                expected_mirror = mirror_policy if custom_download_mirror else MIRROR_BASE + basename(asset["url"])
+                require(mirrors.get("gitee") == expected_mirror,
                         f"{gid}.{label}: Gitee mirror URL is missing or wrong")
                 assets.append((f"{gid}.{label}.gitee", mirrors["gitee"], asset["bytes"], sha))
         minimum = download.get("minLauncherVersionCode")
