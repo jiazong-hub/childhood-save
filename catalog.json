@@ -7,8 +7,8 @@
       "subtitle": "打雪仗 · 3v3",
       "platform": "Flash",
       "year": 1999,
-      "version": "1.0.4",
-      "versionCode": 10004,
+      "version": "1.0.5",
+      "versionCode": 10005,
       "description": "Nicholson NY 1998/1999 年的经典雪球对战：3v3，拖拽蓄力、松手投掷。",
       "author": "Nicholson NY",
       "controls": "按住红队角色可拖动并蓄力，松手投掷雪球；击倒本关所有绿队角色即可过关。 屏幕右侧边缘留给游戏拖动；按返回键，或从屏幕左侧边缘向内滑动，打开暂停菜单。长按空白处不会弹出 Ruffle 菜单。",
@@ -37,6 +37,18 @@
         }
       },
       "changelog": [
+        {
+          "versionCode": 10005,
+          "version": "1.0.5",
+          "changes": {
+            "zh": [
+              "将打雪仗的触屏适配参数移入数据包（舞台内拖动限位、右侧返回手势排除由 manifest 的 hostInput 驱动）。"
+            ],
+            "en": [
+              "Moved SnowCraft touch adaptation parameters into the data package (stage pointer clamp and right-edge gesture exclusion are driven by manifest hostInput)."
+            ]
+          }
+        },
         {
           "versionCode": 10004,
           "version": "1.0.4",
@@ -99,12 +111,12 @@
         }
       ],
       "download": {
-        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.20/snowcraft-1.0.4.csgame",
-        "bytes": 795711,
-        "sha256": "38185e437bd48b19109712185d5c4575d2cb8142863eb4c8c9c5d84cd262b509",
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.23/snowcraft-1.0.5.csgame",
+        "bytes": 796011,
+        "sha256": "c2e82cbb1df6f64b202f2f19642e99e97eab57a464d21a80f8067f61d873376c",
         "minLauncherVersionCode": 1,
         "mirrors": {
-          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/snowcraft-1.0.4.csgame"
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/snowcraft-1.0.5.csgame"
         }
       },
       "coverAsset": {
