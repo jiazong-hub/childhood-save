@@ -7,6 +7,9 @@ import android.graphics.Rect
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
 import android.net.Uri
 import android.view.View
 import android.view.ViewGroup
@@ -25,6 +28,8 @@ import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.IOException
 
+private const val PLAYTIME_CHECKPOINT_MS = 30_000L
+
 /**
  * 游戏宿主：
  * - web-js：直接加载数据包内的 HTML
@@ -42,6 +47,18 @@ class GameActivity : Activity() {
     private var pauseGeneration = 0
     private var webLifecycle = false
     private var webLifecycleReady = false
+    private var playtimeGameId: String? = null
+    private var playtimeStore: PlaytimeStore? = null
+    private var playtimePageReady = false
+    private var playtimeSessionStartedAt = 0L
+    private val playtimeHandler = Handler(Looper.getMainLooper())
+    private val playtimeCheckpoint = object : Runnable {
+        override fun run() {
+            if (playtimeSessionStartedAt == 0L) return
+            flushPlaytimeSession(resetTimer = true)
+            playtimeHandler.postDelayed(this, PLAYTIME_CHECKPOINT_MS)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,6 +70,8 @@ class GameActivity : Activity() {
             finish()
             return
         }
+        playtimeGameId = gameId
+        playtimeStore = PlaytimeStore(applicationContext)
 
         val installer = GameInstaller(this)
         val manifest = installer.manifest(gameId)
@@ -72,8 +91,8 @@ class GameActivity : Activity() {
         applyOrientation(manifest)
         configureWindow(isFlash)
 
-        val snowCraftInput = needsSnowCraftRightEdgeExclusion(gameId, isFlash)
-        web = if (snowCraftInput) SnowCraftWebView(this) else WebView(this)
+        val hostInput = HostInputPolicy.parse(manifest)
+        web = hostInput?.stagePointerClamp?.let { StageBoundedWebView(this, it) } ?: WebView(this)
         web.setFitsSystemWindows(false)
         with(web.settings) {
             javaScriptEnabled = true
@@ -88,7 +107,7 @@ class GameActivity : Activity() {
         }
         web.setBackgroundColor(if (isFlash) 0xFF000000.toInt() else Palette.BG)
 
-        // SnowCraft's Flash origin is used by its LocalConnection domain checks.
+        // Keep a stable Flash origin for legacy LocalConnection domain checks in Flash packages.
         val host = if (isFlash) "iconnicholson.com" else "$gameId.childhood.invalid"
         val loader = WebViewAssetLoader.Builder().setDomain(host)
         if (isFlash) {
@@ -116,6 +135,8 @@ class GameActivity : Activity() {
         web.webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView, url: String) {
                 if (webLifecycle) webLifecycleReady = true
+                playtimePageReady = true
+                startPlaytimeSessionIfReady()
                 if (isFlash || webLifecycle) updateGamePlayback()
             }
 
@@ -161,26 +182,23 @@ class GameActivity : Activity() {
             }
             setContentView(stageContainer)
             stageContainer.requestApplyInsets()
-            if (snowCraftInput) {
-                excludeRightEdgeFromBackGesture()
-            }
         } else {
             setContentView(web, fillWindow)
         }
+        hostInput?.rightEdgeGestureExclusion?.let { excludeRightEdgeFromBackGesture(it) }
     }
 
     /**
-     * 仅原版 SnowCraft 使用的特例：红队在我方右侧，拖到屏幕右边缘时 Android 手势导航可能把这次拖动
-     * 识别为返回并截走触摸（WebView 收到 pointercancel），Flash 里得不到 mouse-up，角色就会
-     * 停在「拖动中」：人被拖到舞台外消失，下一次点按还会跟过去。
-     *
-     * 游戏进行中只把屏幕右侧边缘排除在系统返回手势之外；左侧边缘仍可滑动返回，
-     * 继续用作打开启动器暂停菜单的入口。Android 10（API 29）起支持，单侧上限 200dp。
+     * Generic host-input capability enabled only when the current data package declares
+     * hostInput.rightEdgeGestureExclusion. On API 29+ it reserves the manifest-defined width
+     * of the right edge from the system back gesture; the left edge remains untouched.
+     * No game id or game-specific width lives in the launcher.
      */
-    private fun excludeRightEdgeFromBackGesture() {
+    private fun excludeRightEdgeFromBackGesture(policy: RightEdgeGestureExclusion) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
+        if (Build.VERSION.SDK_INT < policy.minApi) return
         val root = window.decorView
-        val maxEdge = (200f * resources.displayMetrics.density).toInt()
+        val maxEdge = (policy.widthDp * resources.displayMetrics.density).toInt()
         val update = View.OnLayoutChangeListener { view, _, _, _, _, _, _, _, _ ->
             val width = view.width
             val height = view.height
@@ -228,6 +246,7 @@ class GameActivity : Activity() {
 
     override fun onPause() {
         super.onPause()
+        endPlaytimeSession()
         foreground = false
         if (!::web.isInitialized) return
         updateGamePlayback()
@@ -241,15 +260,42 @@ class GameActivity : Activity() {
         goFullscreen()
         if (::web.isInitialized && !paused) web.onResume()
         updateGamePlayback()
+        startPlaytimeSessionIfReady()
     }
 
     override fun onDestroy() {
+        endPlaytimeSession()
         if (::web.isInitialized) {
             web.stopLoading()
             (web.parent as? ViewGroup)?.removeView(web)
             web.destroy()
         }
         super.onDestroy()
+    }
+
+    private fun startPlaytimeSessionIfReady() {
+        if (!foreground || !playtimePageReady || playtimeSessionStartedAt != 0L) return
+        if (playtimeStore == null || playtimeGameId.isNullOrBlank()) return
+        playtimeSessionStartedAt = SystemClock.elapsedRealtime()
+        playtimeHandler.removeCallbacks(playtimeCheckpoint)
+        playtimeHandler.postDelayed(playtimeCheckpoint, PLAYTIME_CHECKPOINT_MS)
+    }
+
+    /** Flush the current foreground session; resetTimer=true keeps it running for the next checkpoint. */
+    private fun flushPlaytimeSession(resetTimer: Boolean) {
+        val started = playtimeSessionStartedAt
+        if (started == 0L) return
+        val now = SystemClock.elapsedRealtime()
+        val elapsed = (now - started).coerceAtLeast(0L)
+        if (elapsed > 0L) {
+            playtimeStore?.add(playtimeGameId.orEmpty(), elapsed)
+        }
+        playtimeSessionStartedAt = if (resetTimer) now else 0L
+    }
+
+    private fun endPlaytimeSession() {
+        playtimeHandler.removeCallbacks(playtimeCheckpoint)
+        flushPlaytimeSession(resetTimer = false)
     }
 
     /**

@@ -2,6 +2,28 @@
   "schema": 1,
   "changelog": [
     {
+      "versionCode": 25,
+      "version": "0.1.24",
+      "changes": {
+        "zh": [
+          "新增游玩时长",
+          "我的游戏更顺手",
+          "中英文排版更整齐",
+          "下载更可靠",
+          "新增参考底座署名与更多平台分类",
+          "SnowCraft 触控适配迁入数据包"
+        ],
+        "en": [
+          "Playtime tracking",
+          "Easier My games controls",
+          "More consistent Chinese and English layout",
+          "More reliable downloads",
+          "Reference base credit and more platform categories",
+          "SnowCraft touch support moved into its data pack"
+        ]
+      }
+    },
+    {
       "versionCode": 24,
       "version": "0.1.23",
       "changes": {

@@ -1,7 +1,11 @@
 package com.childhoodsave.app
 
 import android.content.res.ColorStateList
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Paint
 import android.graphics.Rect
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.TouchDelegate
 import android.view.View
@@ -9,9 +13,18 @@ import android.widget.CheckBox
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 
 internal fun MainActivity.myGamesView(): View {
     val installed = catalog.filter { installer.isInstalled(it.id) }
+    myGamesPlaytimeTotalView = null
+    myGamesStorageValueView = null
+    myGamesPlaytimeRowViews.clear()
+    myGamesSelectionHeaderView = null
+    myGamesSelectionBarCountView = null
+    myGamesSelectAllView = null
+    myGamesSelectionRows.clear()
+    myGamesSelectionChecks.clear()
     if (myGamesSelecting) {
         myGamesSelected.retainAll(installed.map { it.id }.toSet())
         if (myGamesSelected.isEmpty()) myGamesSelecting = false
@@ -27,10 +40,9 @@ internal fun MainActivity.myGamesView(): View {
         orientation = LinearLayout.VERTICAL
     }
     if (myGamesSelecting) {
-        section.addView(
-            tv(trf("已选择 {0} 款", myGamesSelected.size), 18f, Palette.TEXT, true),
-            LinearLayout.LayoutParams(MATCH, WRAP)
-        )
+        myGamesSelectionHeaderView =
+            tv(trf("已选择 {0} 款", myGamesSelected.size), 18f, Palette.TEXT, true)
+        section.addView(myGamesSelectionHeaderView, LinearLayout.LayoutParams(MATCH, WRAP))
     } else {
         val titleRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -100,30 +112,147 @@ internal fun MainActivity.myGamesView(): View {
     return outer
 }
 
+private const val CARD_VALUE_MAX_SP = 20f
+private const val CARD_VALUE_MIN_SP = 12f
+private const val CARD_LABEL_MIN_HEIGHT_SP = 19f
+private const val CARD_VALUE_MIN_HEIGHT_SP = 33f
+
 private fun MainActivity.storageCard(): View {
     val installed = catalog.count { installer.isInstalled(it.id) }
     val card = LinearLayout(this).apply {
-        orientation = LinearLayout.VERTICAL
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.TOP
         setPadding(dp(18f), dp(16f), dp(18f), dp(16f))
         background = rippleBackground(Palette.CARD, 16f, null, withAlpha(Palette.TEXT, 0x1F))
         isClickable = true
         setOnClickListener { showStorageUsage() }
     }
-    val head = LinearLayout(this).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
+
+    val left = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+    left.addView(
+        tv(trf("已安装占用（{0}款）", installed), 13f, Palette.TEXT).apply {
+            setMinHeight(
+                TypedValue.applyDimension(
+                    TypedValue.COMPLEX_UNIT_SP, CARD_LABEL_MIN_HEIGHT_SP, resources.displayMetrics
+                ).toInt()
+            )
+        }
+    )
+    val storageValue = tv(formatSizeOrZero(installer.totalInstalledBytes()), CARD_VALUE_MAX_SP, Palette.TEXT, true)
+        .apply {
+            setPadding(0, dp(4f), 0, 0)
+            maxLines = 1
+            setMinHeight(
+                TypedValue.applyDimension(
+                    TypedValue.COMPLEX_UNIT_SP, CARD_VALUE_MIN_HEIGHT_SP, resources.displayMetrics
+                ).toInt()
+            )
+        }
+    left.addView(storageValue, LinearLayout.LayoutParams(MATCH, WRAP))
+    myGamesStorageValueView = storageValue
+
+    val divider = View(this).apply { setBackgroundColor(Palette.DIVIDER) }
+    val right = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(14f), 0, 0, 0)
     }
-    head.addView(
-        tv(trf("已安装游戏占用（{0}款）", installed), 13f, Palette.TEXT),
-        LinearLayout.LayoutParams(0, WRAP, 1f)
+    right.addView(
+        tv(tr("已游玩时间"), 13f, Palette.TEXT).apply {
+            setMinHeight(
+                TypedValue.applyDimension(
+                    TypedValue.COMPLEX_UNIT_SP, CARD_LABEL_MIN_HEIGHT_SP, resources.displayMetrics
+                ).toInt()
+            )
+        }
     )
-    head.addView(tv(tr("查看用量  ›"), 12f, Palette.TEXT2))
-    card.addView(head)
+    val playedValue = tv(playtimeValueText(playtimeStore.totalMilliseconds()), CARD_VALUE_MAX_SP, Palette.TEXT, true)
+        .apply {
+            setPadding(0, dp(4f), 0, 0)
+            maxLines = 1
+            setMinHeight(
+                TypedValue.applyDimension(
+                    TypedValue.COMPLEX_UNIT_SP, CARD_VALUE_MIN_HEIGHT_SP, resources.displayMetrics
+                ).toInt()
+            )
+        }
+    right.addView(playedValue, LinearLayout.LayoutParams(MATCH, WRAP))
+    myGamesPlaytimeTotalView = playedValue
+    val alignValueBaselines = View.OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+        alignCardValueBaselines(storageValue, playedValue)
+    }
+    storageValue.addOnLayoutChangeListener(alignValueBaselines)
+    playedValue.addOnLayoutChangeListener(alignValueBaselines)
+
+    // 42:58 columns give the longer time value room without wrapping the short left label.
+    card.addView(left, LinearLayout.LayoutParams(0, WRAP, 42f))
     card.addView(
-        tv(formatSizeOrZero(installer.totalInstalledBytes()), 30f, Palette.TEXT, true)
-            .apply { setPadding(0, dp(4f), 0, 0) }
+        divider,
+        LinearLayout.LayoutParams(dp(1f), dp(48f)).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            leftMargin = dp(8f)
+            rightMargin = dp(2f)
+        }
     )
+    card.addView(right, LinearLayout.LayoutParams(0, WRAP, 58f))
+    card.post { applySharedCardValueSize() }
     return card
+}
+
+/** Both value texts share one size: if either does not fit, both shrink together. */
+private fun MainActivity.applySharedCardValueSize() {
+    val left = myGamesStorageValueView ?: return
+    val right = myGamesPlaytimeTotalView ?: return
+    if (left.width <= 0 || right.width <= 0) return
+    val fitSlack = dp(4f)
+    val leftAvailable = (left.width - left.paddingLeft - left.paddingRight - fitSlack).coerceAtLeast(0)
+    val rightAvailable = (right.width - right.paddingLeft - right.paddingRight - fitSlack).coerceAtLeast(0)
+    // Measure with copies: mutating TextView.paint directly would make TextView.setTextSize()
+    // believe the size is already applied and skip the requested relayout.
+    val leftPaint = Paint(left.paint)
+    val rightPaint = Paint(right.paint)
+    var size = CARD_VALUE_MAX_SP
+    while (true) {
+        val px = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, size, resources.displayMetrics)
+        leftPaint.textSize = px
+        rightPaint.textSize = px
+        val leftFits = leftPaint.measureText(left.text?.toString().orEmpty()) <= leftAvailable
+        val rightFits = rightPaint.measureText(right.text?.toString().orEmpty()) <= rightAvailable
+        if ((leftFits && rightFits) || size <= CARD_VALUE_MIN_SP) break
+        size -= 1f
+    }
+    left.setTextSize(TypedValue.COMPLEX_UNIT_SP, size)
+    right.setTextSize(TypedValue.COMPLEX_UNIT_SP, size)
+    alignCardValueBaselines(left, right)
+}
+
+/**
+ * CJK fallback glyphs can give the right value a taller line box than Latin size text.
+ * Align the two value baselines by a tiny visual-only offset after layout, without
+ * changing label alignment or either column's font size.
+ */
+private fun alignCardValueBaselines(left: TextView, right: TextView) {
+    if (left.baseline <= 0 || right.baseline <= 0) return
+    val delta = (right.baseline - left.baseline).toFloat()
+    if (kotlin.math.abs(left.translationY - delta) > 0.5f) left.translationY = delta
+}
+
+private fun MainActivity.playtimeValueText(ms: Long): String {
+    val parts = paddedPlaytime(ms)
+    return trf("{0}天{1}小时{2}分钟", parts.days, parts.hours, parts.minutes)
+}
+
+private fun MainActivity.playtimeSummaryText(gameId: String): String {
+    val parts = paddedPlaytime(playtimeStore.millisecondsFor(gameId))
+    return trf("离线可玩·已游玩{0}天{1}小时{2}分钟", parts.days, parts.hours, parts.minutes)
+}
+
+/** Called from MainActivity.onResume: update only text views, never rebuild the page. */
+internal fun MainActivity.refreshMyGamesPlaytimeViews() {
+    myGamesPlaytimeTotalView?.text = playtimeValueText(playtimeStore.totalMilliseconds())
+    for ((id, view) in myGamesPlaytimeRowViews) {
+        view.text = playtimeSummaryText(id)
+    }
+    applySharedCardValueSize()
 }
 
 /**
@@ -165,13 +294,23 @@ private fun MainActivity.titleIconButton(
 
 private fun MainActivity.selectionBar(): View {
     val largeFont = resources.configuration.fontScale >= 1.5f
+    val rowIds = myGamesSelectionRows.keys
+    val allSelected = rowIds.isNotEmpty() && rowIds.all { it in myGamesSelected }
+    val mixed = myGamesSelected.isNotEmpty() && !allSelected
+    val selectAll = makeSelectionCheckBox(checked = allSelected, interactive = true, mixed = mixed)
+    selectAll.contentDescription = tr("全选")
+    selectAll.setOnClickListener { toggleAllMyGamesSelection() }
+    myGamesSelectAllView = selectAll
+    val pageSide = pageSidePaddingDp()
+    val barOuterMargin = 12f
     val bar = LinearLayout(this).apply {
         orientation = if (largeFont) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
-        gravity = if (largeFont) Gravity.CENTER_VERTICAL else Gravity.CENTER_VERTICAL
-        setPadding(dp(16f), dp(10f), dp(16f), dp(10f))
+        gravity = Gravity.CENTER_VERTICAL
+        setPadding(dp(maxOf(0f, pageSide - barOuterMargin)), dp(10f), dp(16f), dp(10f))
         background = rounded(Palette.CARD, 16f, Palette.DIVIDER)
     }
     val count = tv(trf("已选 {0} 项", myGamesSelected.size), 14f, Palette.TEXT, true)
+    myGamesSelectionBarCountView = count
     val cancel = actionIconButton(R.drawable.ic_action_cancel, tr("取消"), ActionIconTone.NEUTRAL) {
         exitMyGamesSelection()
     }
@@ -179,7 +318,13 @@ private fun MainActivity.selectionBar(): View {
         confirmUninstallSelected()
     }
     if (largeFont) {
-        bar.addView(count)
+        val first = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        first.addView(selectAll, LinearLayout.LayoutParams(dp(48f), dp(48f)))
+        first.addView(count, LinearLayout.LayoutParams(0, WRAP, 1f))
+        bar.addView(first, LinearLayout.LayoutParams(MATCH, WRAP))
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.END or Gravity.CENTER_VERTICAL
@@ -191,6 +336,7 @@ private fun MainActivity.selectionBar(): View {
         )
         bar.addView(row, LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(8f) })
     } else {
+        bar.addView(selectAll, LinearLayout.LayoutParams(dp(48f), dp(48f)))
         bar.addView(count, LinearLayout.LayoutParams(0, WRAP, 1f))
         bar.addView(cancel)
         bar.addView(
@@ -228,17 +374,12 @@ private fun MainActivity.installedRow(game: GameInfo, selecting: Boolean, select
     }
     fun addSelectionCheckbox(row: LinearLayout) {
         if (!selecting) return
-        val check = CheckBox(this).apply {
-            isChecked = selected
-            isClickable = false
-            isFocusable = false
-            buttonTintList = ColorStateList.valueOf(Palette.PRIMARY)
-            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        }
+        val check = makeSelectionCheckBox(checked = selected, interactive = false)
         row.addView(
             check,
             LinearLayout.LayoutParams(dp(48f), dp(48f)).apply { rightMargin = dp(4f) }
         )
+        myGamesSelectionChecks[game.id] = check
     }
     fun infoView(): LinearLayout {
         val info = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -247,7 +388,10 @@ private fun MainActivity.installedRow(game: GameInfo, selecting: Boolean, select
             tv(versionLine, 12f, Palette.TEXT2)
                 .apply { setPadding(0, dp(3f), 0, 0) }
         )
-        info.addView(tv(tr("离线可玩"), 12f, Palette.SUCCESS).apply { setPadding(0, dp(3f), 0, 0) })
+        val played = tv(playtimeSummaryText(game.id), 12f, Palette.SUCCESS)
+            .apply { setPadding(0, dp(3f), 0, 0) }
+        myGamesPlaytimeRowViews[game.id] = played
+        info.addView(played)
         return info
     }
 
@@ -299,7 +443,10 @@ private fun MainActivity.installedRow(game: GameInfo, selecting: Boolean, select
         if (!selecting) row.addView(startAction())
         row
     }
-    if (selecting) return foreground
+    if (selecting) {
+        myGamesSelectionRows[game.id] = foreground as LinearLayout
+        return foreground
+    }
 
     // Swipe-only reveal: the foreground owns the drag, the trailing trash button only acts on tap.
     // The reveal is exactly the compact action column: no decorative panel, and the
@@ -342,14 +489,97 @@ internal fun MainActivity.enterMyGamesSelection(id: String) {
 
 internal fun MainActivity.toggleMyGamesSelection(id: String) {
     if (!myGamesSelected.remove(id)) myGamesSelected.add(id)
-    if (myGamesSelected.isEmpty()) myGamesSelecting = false
-    setTab(1)
+    if (myGamesSelected.isEmpty()) {
+        myGamesSelecting = false
+        setTab(1)
+    } else {
+        refreshMyGamesSelectionViews()
+    }
+}
+
+internal fun MainActivity.toggleAllMyGamesSelection() {
+    val ids = myGamesSelectionRows.keys.toList()
+    if (ids.isEmpty()) return
+    if (ids.all { it in myGamesSelected }) {
+        myGamesSelected.clear()
+        myGamesSelecting = false
+        setTab(1)
+        return
+    }
+    myGamesSelected.addAll(ids)
+    refreshMyGamesSelectionViews()
+}
+
+/** Update the visible selection state in place: no page rebuild, no row re-inflation. */
+internal fun MainActivity.refreshMyGamesSelectionViews() {
+    val ids = myGamesSelectionRows.keys
+    val allSelected = ids.isNotEmpty() && ids.all { it in myGamesSelected }
+    val mixed = myGamesSelected.isNotEmpty() && !allSelected
+    for (id in ids) {
+        val row = myGamesSelectionRows[id] ?: continue
+        val selected = id in myGamesSelected
+        row.isSelected = selected
+        row.background = rippleBackground(
+            if (selected) Palette.CHIP else Palette.BG,
+            14f,
+            null,
+            withAlpha(Palette.TEXT, 0x1F)
+        )
+        myGamesSelectionChecks[id]?.isChecked = selected
+    }
+    myGamesSelectionHeaderView?.text = trf("已选择 {0} 款", myGamesSelected.size)
+    myGamesSelectionBarCountView?.text = trf("已选 {0} 项", myGamesSelected.size)
+    myGamesSelectAllView?.let { check ->
+        check.isChecked = allSelected
+        (check as? TriStateCheckBox)?.mixed = mixed
+    }
 }
 
 internal fun MainActivity.exitMyGamesSelection() {
     myGamesSelecting = false
     myGamesSelected.clear()
     setTab(1)
+}
+
+private fun MainActivity.makeSelectionCheckBox(
+    checked: Boolean,
+    interactive: Boolean,
+    mixed: Boolean = false
+): CheckBox = TriStateCheckBox(this).apply {
+    isChecked = checked
+    this.mixed = mixed
+    isClickable = interactive
+    isFocusable = interactive
+    buttonTintList = ColorStateList.valueOf(Palette.PRIMARY)
+    importantForAccessibility = if (interactive) {
+        View.IMPORTANT_FOR_ACCESSIBILITY_YES
+    } else {
+        View.IMPORTANT_FOR_ACCESSIBILITY_NO
+    }
+}
+
+/** A native CheckBox that can show a short horizontal bar for a partial "select all". */
+private class TriStateCheckBox(context: Context) : CheckBox(context) {
+    var mixed: Boolean = false
+        set(value) {
+            if (field != value) {
+                field = value
+                invalidate()
+            }
+        }
+    private val barPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        if (!mixed) return
+        barPaint.color = buttonTintList?.defaultColor ?: Palette.PRIMARY
+        val d = resources.displayMetrics.density
+        val cx = compoundPaddingLeft / 2f
+        val cy = height / 2f
+        val halfW = 6f * d
+        val halfH = 1.8f * d
+        canvas.drawRoundRect(cx - halfW, cy - halfH, cx + halfW, cy + halfH, 2f * d, 2f * d, barPaint)
+    }
 }
 
 private fun MainActivity.confirmUninstallSelected() {

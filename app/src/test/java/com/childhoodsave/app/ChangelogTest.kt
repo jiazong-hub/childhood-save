@@ -95,15 +95,17 @@ class ChangelogTest {
         val entries = Changelog.parseRoot(file.readText(Charsets.UTF_8))
         assertTrue(entries.size >= 2)
         assertEquals(entries.map { it.versionCode }.sortedDescending(), entries.map { it.versionCode })
-        assertEquals(24, entries.first().versionCode)
-        assertEquals("0.1.23", entries.first().version)
+        assertEquals(25, entries.first().versionCode)
+        assertEquals("0.1.24", entries.first().version)
         val current = entries.first().changes
-        assertEquals(3, current["zh"]!!.size)
-        assertEquals(3, current["en"]!!.size)
-        assertTrue(current["zh"]!!.first().contains("空白处左右滑动"))
-        assertTrue(current["en"]!!.first().contains("swipe left or right on empty areas"))
-        assertTrue(current["zh"]!![1].contains("原有按钮占位"))
-        assertTrue(current["en"]!![1].contains("original button footprints"))
+        assertEquals(
+            listOf("新增游玩时长", "我的游戏更顺手", "中英文排版更整齐", "下载更可靠", "新增参考底座署名与更多平台分类", "SnowCraft 触控适配迁入数据包"),
+            current["zh"]
+        )
+        assertEquals(
+            listOf("Playtime tracking", "Easier My games controls", "More consistent Chinese and English layout", "More reliable downloads", "Reference base credit and more platform categories", "SnowCraft touch support moved into its data pack"),
+            current["en"]
+        )
         assertTrue(entries.all { it.lines(AppLanguage.EN).isNotEmpty() && it.lines(AppLanguage.ZH).isNotEmpty() })
     }
 

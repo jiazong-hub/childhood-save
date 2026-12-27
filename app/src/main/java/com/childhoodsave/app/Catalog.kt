@@ -17,6 +17,8 @@ data class GameInfo(
     val controls: String = "",
     val hasSave: Boolean = false,
     val cover: String = "",
+    /** 详情页“参考底座”署名：GitHub owner/repo；空串表示无外部参考底座。 */
+    val base: String = "",
     val download: GameDownload? = null,
     val directoryCover: DirectoryCover? = null,
     /** 详情页的展开介绍（多段）；旧包/旧目录没有该字段时退回 description。 */
@@ -66,6 +68,7 @@ object Catalog {
                 description = localizedString(item, "description", language),
                 sizeLabel = download?.let { formatSize(it.bytes) }.orEmpty(),
                 author = item.optString("author"),
+                base = item.optString("base").trim(),
                 controls = localizedString(item, "controls", language),
                 hasSave = item.optBoolean("hasSave"),
                 download = download,
@@ -111,6 +114,7 @@ object Catalog {
                 description = localizedString(manifest, "description", language),
                 sizeLabel = "",
                 author = manifest.optString("author", ""),
+                base = manifest.optString("base", "").trim().ifBlank { listing?.base.orEmpty().trim() },
                 controls = localizedString(manifest, "controls", language),
                 hasSave = manifest.optBoolean("hasSave", false),
                 cover = manifest.optString("cover", ""),

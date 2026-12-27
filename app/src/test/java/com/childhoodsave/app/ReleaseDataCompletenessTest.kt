@@ -95,12 +95,27 @@ class ReleaseDataCompletenessTest {
             val catZh = gameArray(Catalog.parse(catalogText, language = AppLanguage.ZH))[id] ?: error("$id: missing from catalog")
             val catEn = gameArray(Catalog.parse(catalogText, language = AppLanguage.EN))[id] ?: error("$id: missing from catalog")
             assertEnglish(en, "manifest/$id")
-            for (field in listOf("id", "version", "versionCode", "platform", "year", "subtitle", "description", "intro", "controls", "highlights")) {
+            for (field in listOf("id", "version", "versionCode", "platform", "year", "subtitle", "description", "intro", "controls", "highlights", "base")) {
                 assertEquals("$id: catalog zh $field drifted from manifest", valueOf(zh, field), valueOf(catZh, field))
                 assertEquals("$id: catalog en $field drifted from manifest", valueOf(en, field), valueOf(catEn, field))
             }
             assertEquals("$id: catalog zh title drifted", zh.title, catZh.title)
             assertEquals("$id: catalog en title drifted", en.title, catEn.title)
+        }
+    }
+
+    @Test
+    fun catalogBaseCreditsAreEmptyOrValidGithubSlugs() {
+        val root = repoRoot()
+        val catalog = Catalog.parse(
+            File(root, "catalog.json").readText(Charsets.UTF_8),
+            online = true
+        )
+        for (game in catalog) {
+            assertTrue(
+                "${game.id}: invalid base credit ${game.base}",
+                game.base.isEmpty() || BaseCredit.isValid(game.base)
+            )
         }
     }
 
@@ -144,6 +159,7 @@ class ReleaseDataCompletenessTest {
         "intro" -> game.intro
         "controls" -> game.controls
         "highlights" -> game.highlights
+        "base" -> game.base
         else -> error("unknown field $field")
     }
 }

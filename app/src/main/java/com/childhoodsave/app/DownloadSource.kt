@@ -26,6 +26,37 @@ enum class DownloadSource(val key: String) {
     }
 }
 
+/**
+ * How one concrete download should use the selected source.
+ * attempts is empty when the selected manual source is not available for this file;
+ * switchTo then names the available source to offer before starting.
+ */
+internal data class DownloadSourcePlan(
+    val attempts: List<DownloadSource>,
+    val switchTo: DownloadSource? = null
+)
+
+internal fun planDownloadSources(
+    selected: DownloadSource,
+    available: Set<DownloadSource>
+): DownloadSourcePlan {
+    val attempts = selected.orderedChoices().filter { it in available }
+    if (attempts.isNotEmpty()) return DownloadSourcePlan(attempts)
+    val switchTo = if (selected == DownloadSource.AUTO) null else {
+        DownloadSourceSettings.alternate(selected)?.takeIf { it in available }
+    }
+    return DownloadSourcePlan(emptyList(), switchTo)
+}
+
+/** After a failed manual-source attempt, the source to offer switching to (never in AUTO). */
+internal fun alternativeDownloadSource(
+    selected: DownloadSource,
+    available: Set<DownloadSource>
+): DownloadSource? {
+    if (selected == DownloadSource.AUTO) return null
+    return DownloadSourceSettings.alternate(selected)?.takeIf { it in available }
+}
+
 internal object DownloadSourceSettings {
     private const val PREFS = "childhood_save"
     private const val KEY = "download_source"

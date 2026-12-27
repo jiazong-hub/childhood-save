@@ -189,6 +189,13 @@ internal fun MainActivity.showDetail(game: GameInfo) {
             )
         )
     })
+    val baseProject = game.base.trim()
+    val baseUrl = BaseCredit.githubUrl(baseProject)
+    if (baseUrl != null) {
+        add(col, infoRow(tr("参考底座"), baseProject) { openExternalUrl(baseUrl) })
+    } else {
+        add(col, infoRow(tr("参考底座"), baseProject.ifBlank { tr("无") }))
+    }
     add(col, infoRow(tr("版本信息"), "v${game.version}") {
         showThemedDialog(
             tr("版本信息"),

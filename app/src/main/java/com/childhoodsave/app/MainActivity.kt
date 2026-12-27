@@ -21,12 +21,17 @@ import android.os.Build
 import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
+import android.widget.CheckBox
 import com.childhoodsave.app.theme.ThemeManager
 import com.childhoodsave.app.theme.ThemePalette
 import java.io.File
 import java.util.concurrent.CancellationException
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
+
+// Top-level page headings: shared line-box heights for CJK and Latin fallback metrics.
+private const val HEADER_TITLE_MIN_HEIGHT_SP = 43f
+private const val HEADER_SUBTITLE_MIN_HEIGHT_SP = 23f
 
 class MainActivity : Activity() {
 
@@ -65,12 +70,21 @@ class MainActivity : Activity() {
     internal var libraryPlatform = ""
     internal var myGamesSelecting = false
     internal val myGamesSelected = LinkedHashSet<String>()
+    internal var myGamesPlaytimeTotalView: TextView? = null
+    internal var myGamesStorageValueView: TextView? = null
+    internal val myGamesPlaytimeRowViews = HashMap<String, TextView>()
+    internal var myGamesSelectionHeaderView: TextView? = null
+    internal var myGamesSelectionBarCountView: TextView? = null
+    internal var myGamesSelectAllView: CheckBox? = null
+    internal val myGamesSelectionRows = HashMap<String, LinearLayout>()
+    internal val myGamesSelectionChecks = HashMap<String, CheckBox>()
     internal var openInstalledSwipeRow: SwipeRevealRow? = null
     private var usingNavRail = false
 
     internal lateinit var catalog: List<GameInfo>
     internal lateinit var installer: GameInstaller
     internal lateinit var prefs: SharedPreferences
+    internal lateinit var playtimeStore: PlaytimeStore
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -88,6 +102,7 @@ class MainActivity : Activity() {
         catalog = Catalog.load(this, installer)
         refreshGameUpdateState()
         prefs = getSharedPreferences("childhood_save", MODE_PRIVATE)
+        playtimeStore = PlaytimeStore(applicationContext)
         // Let the themed launcher background continue behind a landscape cut-out;
         // the root inset padding still keeps every control out of the unsafe area.
         window.attributes = window.attributes.apply {
@@ -127,6 +142,13 @@ class MainActivity : Activity() {
                 }
             }
             if (OnlineCatalog.configured) refreshCatalog(manual = false)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (currentTab == 1 && currentDetail == null && subPage == null) {
+            refreshMyGamesPlaytimeViews()
         }
     }
 
@@ -444,6 +466,9 @@ class MainActivity : Activity() {
         return (widthPx / resources.displayMetrics.density).toInt()
     }
 
+    internal fun pageSidePaddingDp(): Float =
+        launcherPageSidePaddingDp(windowWidthDp(), usingNavRail)
+
     internal fun add(col: LinearLayout, v: View, top: Float = 0f, bottom: Float = 0f) {
         val lp = LinearLayout.LayoutParams(MATCH, WRAP)
         lp.topMargin = dp(top)
@@ -461,8 +486,19 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
         }
         val texts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        texts.addView(tv(title, 30f, Palette.TEXT, true))
-        texts.addView(tv(subtitle, 13f, Palette.TEXT2).apply { setPadding(0, dp(4f), 0, 0) })
+        val titleView = tv(title, 30f, Palette.TEXT, true).apply {
+            setMinHeight(android.util.TypedValue.applyDimension(
+                android.util.TypedValue.COMPLEX_UNIT_SP, HEADER_TITLE_MIN_HEIGHT_SP, resources.displayMetrics
+            ).toInt())
+        }
+        val subtitleView = tv(subtitle, 13f, Palette.TEXT2).apply {
+            setPadding(0, dp(4f), 0, 0)
+            setMinHeight(android.util.TypedValue.applyDimension(
+                android.util.TypedValue.COMPLEX_UNIT_SP, HEADER_SUBTITLE_MIN_HEIGHT_SP, resources.displayMetrics
+            ).toInt())
+        }
+        texts.addView(titleView)
+        texts.addView(subtitleView)
         row.addView(texts, LinearLayout.LayoutParams(0, WRAP, 1f))
         val logo = ImageView(this).apply {
             setImageResource(R.drawable.logo)
@@ -475,11 +511,14 @@ class MainActivity : Activity() {
     // ---------------- 安装 / 启动 / 卸载 ----------------
 
     internal fun install(game: GameInfo) {
-        if (game.download == null) {
+        val download = game.download
+        if (download == null) {
             pickFile()
             return
         }
         if (installing) return toast(tr("已有游戏正在安装"))
+        // Before showing progress: a manual source without a mirror must ask first.
+        if (handleGameSourcePreflight(download.file) { install(game) }) return
         installing = true
         val cancelled = AtomicBoolean(false)
         val phase = AtomicReference(InstallPhase.DOWNLOAD)
@@ -533,14 +572,16 @@ class MainActivity : Activity() {
                     if (currentDetail?.id == game.id && installedGame != null) showDetail(installedGame)
                     else setTab(currentTab)
                     // 数据包安装/更新成功后，再静默刷新一次目录，确认线上版本与更新状态。
-                    if (OnlineCatalog.configured) refreshCatalog(manual = false)
+                    if (OnlineCatalog.configured) refreshCatalog(manual = false, rebuildUiOnSuccess = false)
                 }.onFailure { error ->
                     if (error is CancellationException) {
                         toast(
                             if (installer.isInstalled(game.id)) tr("已取消下载，已安装版本保持不变")
                             else tr("已取消下载")
                         )
-                    } else if (showSourceSwitchPrompt(error) { install(game) }) {
+                    } else if (phase.get() == InstallPhase.DOWNLOAD &&
+                        handleGameDownloadFailure(error, download.file) { install(game) }
+                    ) {
                         // 提示框会切换数据源并重试同一安装任务。
                     } else {
                         val kept = if (installer.isInstalled(game.id)) {
@@ -631,7 +672,7 @@ class MainActivity : Activity() {
                         else trf("已导入 {0} {1}", it.gameId, it.version)
                     )
                     setTab(1)
-                    if (OnlineCatalog.configured) refreshCatalog(manual = false)
+                    if (OnlineCatalog.configured) refreshCatalog(manual = false, rebuildUiOnSuccess = false)
                 }.onFailure { error ->
                     if (error is CancellationException) {
                         toast(tr("已取消导入，现有游戏未受影响"))
@@ -782,7 +823,7 @@ class MainActivity : Activity() {
         }.start()
     }
 
-    internal fun refreshCatalog(manual: Boolean = true) {
+    internal fun refreshCatalog(manual: Boolean = true, rebuildUiOnSuccess: Boolean = true) {
         if (refreshingCatalog) {
             if (manual) toast(tr("正在刷新游戏目录"))
             return
@@ -803,12 +844,14 @@ class MainActivity : Activity() {
                     prefs.edit().putLong("catalogRefreshedAt", System.currentTimeMillis()).apply()
                     catalog = Catalog.load(this, installer)
                     refreshGameUpdateState()
-                    val detail = currentDetail
-                    if (detail != null) {
-                        val updated = catalog.firstOrNull { it.id == detail.id }
-                        if (updated != null) showDetail(updated)
-                    } else if (manual || (currentTab == 0 && currentFocus !is android.widget.EditText)) {
-                        setTab(currentTab)
+                    if (rebuildUiOnSuccess) {
+                        val detail = currentDetail
+                        if (detail != null) {
+                            val updated = catalog.firstOrNull { it.id == detail.id }
+                            if (updated != null) showDetail(updated)
+                        } else if (manual || (currentTab == 0 && currentFocus !is android.widget.EditText)) {
+                            setTab(currentTab)
+                        }
                     }
                     if (manual) toast(trf("目录已刷新，共 {0} 款在线条目", count))
                 }.onFailure { error ->

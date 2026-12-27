@@ -8,6 +8,8 @@ import zipfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from base_credit import validate_base
+
 
 def https_url(value: str) -> str:
     url = urlsplit(value)
@@ -44,9 +46,13 @@ def main() -> None:
             )
             if not title.strip():
                 raise ValueError("manifest title is required")
+            if "base" in manifest:
+                validate_base(manifest["base"])
+            if "giteeMirror" in manifest and not isinstance(manifest["giteeMirror"], bool):
+                raise ValueError("giteeMirror must be a boolean")
 
             fields = ("subtitle", "platform", "year", "version", "versionCode",
-                      "description", "author", "controls", "hasSave")
+                      "description", "author", "base", "controls", "hasSave", "giteeMirror")
             item = {"id": manifest["gameId"], "title": title}
             item.update((key, manifest[key]) for key in fields if key in manifest)
             if isinstance(manifest.get("intro"), str) and manifest["intro"].strip():

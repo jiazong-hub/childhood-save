@@ -55,10 +55,12 @@ object LegalContent {
                 t(
                     "为提供启动器功能，本应用会在你的设备本地保存：设置（如主题等偏好）、已安装游戏清单及版本、收藏、" +
                         "目录缓存、下载或导入的游戏包及封面、游戏存档（Flash 存档文件，以及 Web 游戏在 WebView 中的本地存储）。" +
+                        "每款游戏的游玩时长及总时长也仅保存在本机，用于在「我的游戏」中显示；卸载启动器后随应用私有数据删除。" +
                         "上述信息保存在应用私有目录或系统 WebView 数据中，本应用不会将其上传给开发者。",
                     "To provide the launcher's functions, this app stores the following locally on your device: settings (such as theme " +
                         "preferences), the list and versions of installed games, favorites, the catalog cache, downloaded or imported game " +
                         "packages and covers, and game saves (Flash save files and the local storage of Web games inside WebView). " +
+                        "Per-game and total play time is also stored only on this device for the My Games screen and is removed when the launcher is uninstalled. " +
                         "This information is stored in the app's private directories or in system WebView data and is not uploaded to the developer."
                 )
             ),
@@ -81,11 +83,13 @@ object LegalContent {
                 t("四、权限与文件访问", "4. Permissions and file access"),
                 t(
                     "INTERNET 权限：用于上述联网功能。\n" +
+                        "VIBRATE 权限：仅用于游戏内震动反馈（WebView 的 navigator.vibrate()）；不读取或上传任何信息。\n" +
                         "REQUEST_INSTALL_PACKAGES 权限：仅在你确认启动器更新后，将经过校验的 APK 交给 Android 系统安装器，" +
                         "由你在系统界面确认安装；本应用不会静默安装。\n" +
                         "导入、恢复与备份通过系统文件选择器进行，本应用仅能读取你明确选择并授权的文件。" +
                         "本应用不申请存储、相机、麦克风、位置、通讯录等权限。",
                     "INTERNET: used for the online features described above.\n" +
+                        "VIBRATE: used only for in-game vibration feedback (WebView navigator.vibrate()); it reads or uploads no information.\n" +
                         "REQUEST_INSTALL_PACKAGES: only after you confirm a launcher update does the app hand a verified APK to the Android " +
                         "system installer; you confirm installation in the system UI. The app never installs updates silently.\n" +
                         "Imports, restores and backups use the system file picker; the app can read only files you explicitly select and " +

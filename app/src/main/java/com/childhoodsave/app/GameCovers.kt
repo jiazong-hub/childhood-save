@@ -83,7 +83,12 @@ internal object GameCovers {
         val downloaded = runCatching {
             val temp = File.createTempFile("cover-", ".tmp", dir)
             try {
-                remote.writeTo(temp, progress = {}, order = DownloadSourceSettings.order(context))
+                val available = remote.availableSources()
+                val order = planDownloadSources(DownloadSourceSettings.selected(context), available)
+                    .attempts
+                    .ifEmpty { DownloadSource.AUTO.orderedChoices().filter { it in available } }
+                // Covers are cosmetic: a manual source without this asset may use GitHub silently.
+                remote.writeTo(temp, progress = {}, order = order)
                 val image = decode(temp) ?: error(tr("封面图片无效"))
                 if (temp.renameTo(target)) trim(dir, target)
                 image

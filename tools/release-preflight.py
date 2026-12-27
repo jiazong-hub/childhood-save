@@ -24,6 +24,8 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+from base_credit import validate_base
+
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "jiazong-hub/childhood-save"
 MIRROR_BASE = "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/"
@@ -157,6 +159,14 @@ def check_catalog(catalog_path: Path, assets_dir: Path, launcher_version: int) -
         gid = item.get("id") if isinstance(item, dict) else None
         require(isinstance(gid, str) and gid and gid not in seen, f"catalog game #{index}: invalid/duplicate id")
         seen.add(gid)
+        github_only = item.get("giteeMirror") is False
+        if "giteeMirror" in item:
+            require(isinstance(item["giteeMirror"], bool), f"{gid}: giteeMirror must be boolean")
+        if "base" in item:
+            try:
+                validate_base(item["base"])
+            except ValueError as error:
+                raise PreflightError(f"{gid}: {error}") from error
         for field in ("version", "versionCode", "download", "coverAsset", "highlights", "intro", "description"):
             require(field in item, f"{gid}: missing {field}")
         download, cover = item["download"], item["coverAsset"]
@@ -167,10 +177,16 @@ def check_catalog(catalog_path: Path, assets_dir: Path, launcher_version: int) -
         for label, asset in (("download", download), ("coverAsset", cover)):
             sha = asset.get("sha256")
             require(isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{64}", sha), f"{gid}.{label}: invalid sha256")
-            require(asset.get("mirrors", {}).get("gitee") == MIRROR_BASE + basename(asset["url"]),
-                    f"{gid}.{label}: Gitee mirror URL is missing or wrong")
+            mirrors = asset.get("mirrors", {})
+            require(isinstance(mirrors, dict), f"{gid}.{label}: mirrors must be an object")
             assets.append((f"{gid}.{label}", asset["url"], asset["bytes"], sha))
-            assets.append((f"{gid}.{label}.gitee", asset["mirrors"]["gitee"], asset["bytes"], sha))
+            if github_only:
+                require("gitee" not in mirrors,
+                        f"{gid}.{label}: GitHub-only release must not declare a Gitee mirror")
+            else:
+                require(mirrors.get("gitee") == MIRROR_BASE + basename(asset["url"]),
+                        f"{gid}.{label}: Gitee mirror URL is missing or wrong")
+                assets.append((f"{gid}.{label}.gitee", mirrors["gitee"], asset["bytes"], sha))
         minimum = download.get("minLauncherVersionCode")
         require(type(minimum) is int and minimum > 0, f"{gid}: invalid minLauncherVersionCode")
         require(minimum <= launcher_version,

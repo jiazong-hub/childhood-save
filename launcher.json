@@ -1,17 +1,39 @@
 {
   "launcher": {
-    "versionCode": 24,
-    "versionName": "0.1.23",
-    "releaseUrl": "https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.23",
+    "versionCode": 25,
+    "versionName": "0.1.24",
+    "releaseUrl": "https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.24",
     "download": {
-      "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.23/childhood-save-0.1.23.apk",
-      "bytes": 8904464,
-      "sha256": "ade3af49824604b186102c281a55a6f3917a6991148eaabc6274a43d24a44b3c",
+      "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.24/childhood-save-0.1.24.apk",
+      "bytes": 8940320,
+      "sha256": "3fe693cb32b13bd4d1f5d9db8a49864d0154c35318fce00f1ec147f43e5eb97d",
       "mirrors": {
-        "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/childhood-save-0.1.23.apk"
+        "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/childhood-save-0.1.24.apk"
       }
     },
     "changelog": [
+      {
+        "versionCode": 25,
+        "version": "0.1.24",
+        "changes": {
+          "zh": [
+            "新增游玩时长",
+            "我的游戏更顺手",
+            "中英文排版更整齐",
+            "下载更可靠",
+            "新增参考底座署名与更多平台分类",
+            "SnowCraft 触控适配迁入数据包"
+          ],
+          "en": [
+            "Playtime tracking",
+            "Easier My games controls",
+            "More consistent Chinese and English layout",
+            "More reliable downloads",
+            "Reference base credit and more platform categories",
+            "SnowCraft touch support moved into its data pack"
+          ]
+        }
+      },
       {
         "versionCode": 24,
         "version": "0.1.23",

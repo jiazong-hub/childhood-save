@@ -270,7 +270,7 @@ private fun MainActivity.openEmail() {
     }
 }
 
-private fun MainActivity.openExternalUrl(url: String) {
+internal fun MainActivity.openExternalUrl(url: String) {
     try {
         startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
     } catch (_: ActivityNotFoundException) {

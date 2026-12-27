@@ -15,6 +15,16 @@ import com.childhoodsave.app.theme.ThemePalette
  * 独立文件，避免 MainActivity 继续膨胀。
  */
 
+private const val SETTINGS_INFO_ROW_MIN_HEIGHT_DP = 52f
+private const val SETTINGS_SECTION_LABEL_MIN_HEIGHT_SP = 21f
+
+private fun MainActivity.settingsInfoRow(
+    title: String,
+    value: String,
+    showUpdateDot: Boolean = false,
+    onClick: () -> Unit
+): View = infoRow(title, value, showUpdateDot, SETTINGS_INFO_ROW_MIN_HEIGHT_DP, onClick)
+
 internal fun MainActivity.applyTheme(theme: ThemePalette) {
     ThemeManager.select(this, theme)
     recreate()
@@ -27,7 +37,7 @@ internal fun MainActivity.settingsView(): View {
     addHeader(col, tr("设置"), tr("外观与应用信息"))
 
     add(col, sectionLabel(tr("外观")), 2f, 2f)
-    add(col, infoRow(tr("主题"), themeDisplayName(ThemeManager.current.id)) {
+    add(col, settingsInfoRow(tr("主题"), themeDisplayName(ThemeManager.current.id)) {
         showThemePicker { applyTheme(it) }
     })
     val languageSummary = when (LanguageManager.selected(this)) {
@@ -35,7 +45,7 @@ internal fun MainActivity.settingsView(): View {
         LanguageManager.ENGLISH -> "English"
         else -> tr("跟随系统")
     }
-    add(col, infoRow(tr("语言"), languageSummary) {
+    add(col, settingsInfoRow(tr("语言"), languageSummary) {
         showLanguagePicker { value ->
             LanguageManager.setSelected(this, value)
             recreate()
@@ -45,7 +55,7 @@ internal fun MainActivity.settingsView(): View {
     add(col, sectionLabel(tr("下载设置")), 12f, 2f)
     add(
         col,
-        infoRow(tr("数据源"), DownloadSourceSettings.selected(this).label()) {
+        settingsInfoRow(tr("数据源"), DownloadSourceSettings.selected(this).label()) {
             showDownloadSourcePicker { value ->
                 DownloadSourceSettings.setSelected(this, value)
                 recreate()
@@ -59,7 +69,7 @@ internal fun MainActivity.settingsView(): View {
     if (UpdateClient.isConfigured) {
         add(
             col,
-            infoRow(
+            settingsInfoRow(
                 tr("检查更新"),
                 if (pendingUpdate != null) trf("发现新版本 {0}", pendingUpdate.name) else trf("当前版本 {0}", version),
                 showUpdateDot = pendingUpdate != null
@@ -70,12 +80,12 @@ internal fun MainActivity.settingsView(): View {
         .filter { it.versionCode <= BuildConfig.VERSION_CODE }
     val launcherHistory = Changelog.merge(localHistory, pendingUpdate?.changelog.orEmpty())
     if (launcherHistory.isNotEmpty()) {
-        add(col, infoRow(tr("更新日志"), tr("查看")) {
+        add(col, settingsInfoRow(tr("更新日志"), tr("查看")) {
             showThemedDialog(tr("更新日志"), Changelog.format(launcherHistory), compact = true)
         })
     }
-    add(col, infoRow(tr("分享"), tr("分享链接或二维码")) { showShareDialog() })
-    add(col, infoRow(tr("关于"), version) { openSubPage(SubPage.ABOUT) })
+    add(col, settingsInfoRow(tr("分享"), tr("分享链接或二维码")) { showShareDialog() })
+    add(col, settingsInfoRow(tr("关于"), version) { openSubPage(SubPage.ABOUT) })
     return scroll
 }
 
@@ -125,7 +135,16 @@ private fun MainActivity.confirmCoverCleanup() {
 }
 
 internal fun MainActivity.sectionLabel(text: String): View =
-    tv(text, 12f, Palette.TEXT2, true).apply { setPadding(0, dp(4f), 0, 0) }
+    tv(text, 12f, Palette.TEXT2, true).apply {
+        setPadding(0, dp(4f), 0, 0)
+        setMinHeight(
+            android.util.TypedValue.applyDimension(
+                android.util.TypedValue.COMPLEX_UNIT_SP,
+                SETTINGS_SECTION_LABEL_MIN_HEIGHT_SP,
+                resources.displayMetrics
+            ).toInt()
+        )
+    }
 
 internal fun themeDisplayName(themeId: String): String = tr(
     when (themeId) {

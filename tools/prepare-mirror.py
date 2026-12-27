@@ -4,6 +4,9 @@
 The canonical `url` stays pointing at GitHub.  `mirrors.gitee` is used by new launchers
 according to the download-source setting.  File names on Gitee are the basename of the
 GitHub asset, copied under files/ of the mirror repository.
+
+Games with `"giteeMirror": false` are GitHub-only releases: no Gitee mirror is
+added for their package or cover (existing mirror entries are removed).
 """
 import argparse
 import json
@@ -37,6 +40,18 @@ def main() -> None:
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     count = 0
     for game in catalog.get("games", []):
+        if game.get("giteeMirror") is False:
+            # GitHub-only release: never add (and remove stale) Gitee mirrors.
+            for key in ("download", "coverAsset"):
+                asset = game.get(key)
+                if not isinstance(asset, dict):
+                    continue
+                mirrors = asset.get("mirrors")
+                if isinstance(mirrors, dict):
+                    mirrors.pop("gitee", None)
+                    if not mirrors:
+                        asset.pop("mirrors", None)
+            continue
         for key in ("download", "coverAsset"):
             if set_mirror(game.get(key), base):
                 count += 1

@@ -298,15 +298,41 @@ fun formatSizeOrZero(bytes: Long): String = if (bytes <= 0) "0 B" else formatSiz
 fun File.treeSize(): Long =
     if (isDirectory) walkTopDown().filter { it.isFile }.sumOf { it.length() } else 0L
 
-/** 空状态块：标题 + 说明 */
-fun Context.emptyBlock(title: String, sub: String): View {
+/** 空状态块：标题 + 说明（可选最小行高用于跨语言对齐） */
+fun Context.emptyBlock(
+    title: String,
+    sub: String,
+    titleMinHeightSp: Float? = null,
+    subMinHeightSp: Float? = null
+): View {
     val v = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         gravity = Gravity.CENTER
         setPadding(dp(16f), dp(36f), dp(16f), dp(36f))
     }
-    v.addView(tv(title, 16f, Palette.TEXT, true).apply { gravity = Gravity.CENTER })
-    v.addView(tv(sub, 12.5f, Palette.TEXT2).apply { gravity = Gravity.CENTER; setPadding(0, dp(8f), 0, 0) })
+    val titleView = tv(title, 16f, Palette.TEXT, true).apply {
+        gravity = Gravity.CENTER
+        titleMinHeightSp?.let {
+            setMinHeight(
+                android.util.TypedValue.applyDimension(
+                    android.util.TypedValue.COMPLEX_UNIT_SP, it, resources.displayMetrics
+                ).toInt()
+            )
+        }
+    }
+    val subView = tv(sub, 12.5f, Palette.TEXT2).apply {
+        gravity = Gravity.CENTER
+        setPadding(0, dp(8f), 0, 0)
+        subMinHeightSp?.let {
+            setMinHeight(
+                android.util.TypedValue.applyDimension(
+                    android.util.TypedValue.COMPLEX_UNIT_SP, it, resources.displayMetrics
+                ).toInt()
+            )
+        }
+    }
+    v.addView(titleView)
+    v.addView(subView)
     return v
 }
 
@@ -369,22 +395,26 @@ internal fun MainActivity.gameCoverView(
     return container
 }
 
-/** 设置/详情通用行：标题 + [绿色圆点] + 值 + ›，底部带分割线 */
+/** 设置/详情通用行：标题 + [绿色圆点] + 值 + ›，底部带分割线；onClick 为空时不可点击且无箭头。 */
 fun Context.infoRow(
     title: String,
     value: String,
     showUpdateDot: Boolean = false,
-    onClick: () -> Unit
+    minHeightDp: Float = 48f,
+    onClick: (() -> Unit)? = null
 ): View {
     val stacked = resources.configuration.fontScale >= 1.5f
+    val clickable = onClick != null
     val row = LinearLayout(this).apply {
         orientation = if (stacked) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
         if (!stacked) gravity = Gravity.CENTER_VERTICAL
         setPadding(0, dp(14f), 0, dp(14f))
-        minimumHeight = dp(48f)
-        background = rippleBackground(Color.TRANSPARENT, 12f, null, withAlpha(Palette.TEXT, 0x1F))
-        isClickable = true
-        setOnClickListener { onClick() }
+        minimumHeight = dp(minHeightDp)
+        if (clickable) {
+            background = rippleBackground(Color.TRANSPARENT, 12f, null, withAlpha(Palette.TEXT, 0x1F))
+            isClickable = true
+            setOnClickListener { onClick?.invoke() }
+        }
     }
     fun updateDot(): View = View(this).apply {
         background = rounded(Palette.SUCCESS, 4f)
@@ -404,7 +434,7 @@ fun Context.infoRow(
             )
         }
         titleLine.addView(View(this), LinearLayout.LayoutParams(0, dp(1f), 1f))
-        titleLine.addView(tv("  ›", 16f, Palette.TEXT2))
+        if (clickable) titleLine.addView(tv("  ›", 16f, Palette.TEXT2))
         row.addView(titleLine, LinearLayout.LayoutParams(MATCH, WRAP))
         row.addView(
             tv(value, 13f, Palette.TEXT2).apply { setPadding(0, dp(4f), 0, 0) },
@@ -419,7 +449,7 @@ fun Context.infoRow(
             )
         }
         row.addView(tv(value, 13f, Palette.TEXT2))
-        row.addView(tv("  ›", 16f, Palette.TEXT2))
+        if (clickable) row.addView(tv("  ›", 16f, Palette.TEXT2))
     }
     val wrap = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     wrap.addView(row, LinearLayout.LayoutParams(MATCH, WRAP))

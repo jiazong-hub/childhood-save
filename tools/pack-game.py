@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """将指定游戏源码打包为独立 .csgame，输出到工作区的 local 目录，不写入应用资源。"""
+import json
 import sys
 import zipfile
 from pathlib import Path
+
+from base_credit import validate_base
 
 
 def main() -> None:
@@ -13,6 +16,16 @@ def main() -> None:
     src = root / "games-src" / game_id
     if not src.is_dir():
         sys.exit(f"missing source dir: {src}")
+    manifest_path = src / "manifest.json"
+    if not manifest_path.is_file():
+        sys.exit(f"missing manifest: {manifest_path}")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if "base" not in manifest:
+        sys.exit("manifest.json must explicitly contain base (empty string means no external base)")
+    try:
+        validate_base(manifest["base"])
+    except ValueError as error:
+        sys.exit(str(error))
 
     output_dir = root.parent / "local"
     out = output_dir / f"{game_id}.csgame"

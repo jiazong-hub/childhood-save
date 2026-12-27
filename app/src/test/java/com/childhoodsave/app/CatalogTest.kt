@@ -27,6 +27,16 @@ class CatalogTest {
     }
 
     @Test
+    fun baseCreditIsOptionalAndDefaultsToEmpty() {
+        val oldGame = Catalog.parse(directory(entry), online = true).single()
+        assertEquals("", oldGame.base)
+
+        val credited = entry.dropLast(1) + ""","base":"arkits/road-rash"}"""
+        val game = Catalog.parse(directory(credited), online = true).single()
+        assertEquals("arkits/road-rash", game.base)
+    }
+
+    @Test
     fun rejectsDuplicateIdsAndInvalidDownloadMetadata() {
         assertThrows(IllegalArgumentException::class.java) {
             Catalog.parse(directory("$entry,$entry"), online = true)

@@ -27,6 +27,9 @@ internal class VerifiedDownload(
 
     fun sourceUrl(source: DownloadSource): String? = addresses[source]
 
+    /** Sources that actually have an address for this specific asset. */
+    fun availableSources(): Set<DownloadSource> = addresses.keys.toSet()
+
     fun writeTo(
         target: File,
         progress: (Int) -> Unit,
