@@ -533,15 +533,15 @@
       "subtitle": "太空军校生 · 触屏弹球",
       "platform": "PC",
       "year": 1995,
-      "version": "1.0.0",
-      "versionCode": 10000,
-      "description": "Cinematronics、Maxis 与 Microsoft 打造的经典桌面弹球《三维弹球·太空军校生》：操纵左右挡板、发射杆和三种桌台推撞，完成军校任务、累积分数，争取本地最高分。",
+      "version": "1.0.1",
+      "versionCode": 10001,
+      "description": "Cinematronics 开发、Maxis 于 1995 年发行的《Full Tilt! Pinball》中的“太空军校生”球桌，经微软获得授权后单独移植为 Windows 版《三维弹球·太空军校生》，最初随 Microsoft Plus! for Windows 95 捆绑发行，后来内置到 Windows XP 等系统。操纵左右挡板、发射杆和三种桌台推撞，完成军校任务、累积分数，争取本地最高分。",
       "author": "Cinematronics / Maxis / Microsoft",
       "base": "HanClinto/SpaceCadetPinball",
       "controls": "红色 L / R 圆钮：按住挡板，松开落下。按住发射键蓄力，松手发球。横竖屏均可用三个琥珀色箭头推撞桌台。打开菜单会暂停游戏，菜单内可切换音效、音乐、语言和开屏动画。",
       "hasSave": false,
-      "giteeMirror": "https://gitee.com/jiazong-hub/childhood-save-mirror/releases/download/pinball-xp-1.0.0/pinball-xp-1.0.0.csgame",
-      "intro": "《三维弹球·太空军校生》是随 Windows XP 发行的经典桌面弹球游戏，由 Cinematronics、Maxis 与 Microsoft 创作。操纵左右挡板把弹球击回球台，用发射杆把球送入轨道，完成军校任务来累积分数，并争取刷新本地最高分。游戏采用三球玩法，提供左、右、底三种桌台推撞，并配有音效与本地高分榜。",
+      "giteeMirror": "https://gitee.com/jiazong-hub/childhood-save-mirror/releases/download/pinball-xp-1.0.1/pinball-xp-1.0.1.csgame",
+      "intro": "《三维弹球·太空军校生》的“太空军校生”球桌由 Cinematronics 开发，原版《Full Tilt! Pinball》于 1995 年由 Maxis 发行。微软获得授权后，将该球桌单独移植为 Windows 版《三维弹球·太空军校生》，最初随 Microsoft Plus! for Windows 95 捆绑发行，后来内置到 Windows XP 等系统。\n\n玩家操纵左右挡板把弹球击回球台，用发射杆把球送入轨道，完成军校任务来累积分数，并争取刷新本地最高分。游戏采用三球玩法，提供左、右、底三种桌台推撞，并配有音效与本地高分榜。",
       "highlights": [
         "童年存档基于 HanClinto/SpaceCadetPinball 重制：4× SDR 球台、银色反射钢球；画面素材来自 Abzac / Space Cadet HD Remastered。",
         "保留经典规则、碰撞手感、声音与本地高分榜，支持左右挡板、发射杆和三种桌台推撞。",
@@ -551,8 +551,8 @@
         "en": {
           "title": "3D Pinball(Remastered)",
           "subtitle": "Space Cadet · Touch Pinball",
-          "description": "A classic desktop pinball game created by Cinematronics, Maxis and Microsoft: control the flippers, plunger and three table bumps to complete Space Cadet missions, build your score and chase your local high score.",
-          "intro": "3D Pinball – Space Cadet is the classic desktop pinball game bundled with Windows XP, created by Cinematronics, Maxis and Microsoft. Use the flippers to send the ball back onto the playfield and the plunger to launch it up the lane. Complete Space Cadet missions to build your score and beat your local high score. The game features three-ball play, left, right and bottom table bumps, sound effects and a local high-score list.",
+          "description": "The Space Cadet table was developed by Cinematronics for Full Tilt! Pinball, published by Maxis in 1995. Microsoft licensed the table and adapted it as the standalone Windows game 3D Pinball for Windows – Space Cadet. It was first bundled with Microsoft Plus! for Windows 95 and later included with Windows XP and other Windows versions. Use the flippers, plunger and three table bumps to complete Space Cadet missions, build your score and chase your local high score.",
+          "intro": "The Space Cadet table was developed by Cinematronics and appeared in Full Tilt! Pinball, published by Maxis in 1995. Microsoft licensed the table and adapted it as the standalone Windows game 3D Pinball for Windows – Space Cadet. It was first bundled with Microsoft Plus! for Windows 95 and later included with Windows XP and other Windows versions.\n\nUse the flippers to send the ball back onto the playfield and the plunger to launch it up the lane. Complete Space Cadet missions to build your score and beat your local high score. The game features three-ball play, left, right and bottom table bumps, sound effects and a local high-score list.",
           "controls": "Hold the red L / R buttons for the flippers. Hold PLUNGER to charge, then release to launch. Use the three amber arrows to bump the table in either orientation. Opening the menu pauses play. Use it to change sound, music, language and the startup screen setting.",
           "highlights": [
             "Remastered by Childhood Save on the HanClinto/SpaceCadetPinball base: a 4× SDR playfield with a reflective steel ball, using artwork from Abzac / Space Cadet HD Remastered.",
@@ -565,6 +565,18 @@
         }
       },
       "changelog": [
+        {
+          "versionCode": 10001,
+          "version": "1.0.1",
+          "changes": {
+            "zh": [
+              "修正游戏简介与开发者署名表述。"
+            ],
+            "en": [
+              "Corrected the game description and developer attribution."
+            ]
+          }
+        },
         {
           "versionCode": 10000,
           "version": "1.0.0",
@@ -579,16 +591,16 @@
         }
       ],
       "download": {
-        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/pinball-xp-1.0.0/pinball-xp-1.0.0.csgame",
-        "bytes": 65942551,
-        "sha256": "1fb2fd7faa4829439824d0ff76f4dc9b37c5281dc55b7237b6de717f0a5ebfe1",
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/pinball-xp-1.0.1/pinball-xp-1.0.1.csgame",
+        "bytes": 65942847,
+        "sha256": "8a7a8dc359ff7db43f2e8c79d11876e12f50027fc12e1531014a4496fbbac0c6",
         "minLauncherVersionCode": 25,
         "mirrors": {
-          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/releases/download/pinball-xp-1.0.0/pinball-xp-1.0.0.csgame"
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/releases/download/pinball-xp-1.0.1/pinball-xp-1.0.1.csgame"
         }
       },
       "coverAsset": {
-        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/pinball-xp-1.0.0/pinball-xp-cover.png",
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/pinball-xp-1.0.1/pinball-xp-cover.png",
         "bytes": 2025277,
         "sha256": "f0b761a727bb301eec5014ba775228ed148764a497b9e0c064942bfbef08dd62",
         "mirrors": {
