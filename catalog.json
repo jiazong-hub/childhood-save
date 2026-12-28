@@ -533,14 +533,14 @@
       "subtitle": "太空军校生 · 触屏弹球",
       "platform": "PC",
       "year": 1995,
-      "version": "1.0.2",
-      "versionCode": 10002,
+      "version": "1.0.3",
+      "versionCode": 10003,
       "description": "Cinematronics 开发、Maxis 于 1995 年发行的《Full Tilt! Pinball》中的“太空军校生”球桌，经微软获得授权后单独移植为 Windows 版《三维弹球·太空军校生》，最初随 Microsoft Plus! for Windows 95 捆绑发行，后来内置到 Windows XP 等系统。操纵左右挡板、发射杆和三种桌台推撞，完成军校任务、累积分数，争取本地最高分。",
       "author": "Cinematronics / Maxis / Microsoft",
       "base": "HanClinto/SpaceCadetPinball",
       "controls": "红色 L / R 圆钮：按住挡板，松开落下。按住发射键蓄力，松手发球。横竖屏均可用三个琥珀色箭头推撞桌台。打开菜单会暂停游戏，菜单内可切换音效、音乐、语言和开屏动画。",
       "hasSave": false,
-      "giteeMirror": "https://gitee.com/jiazong-hub/childhood-save-mirror/releases/download/pinball-xp-1.0.2/pinball-xp-1.0.2.csgame",
+      "giteeMirror": "https://gitee.com/jiazong-hub/childhood-save-mirror/releases/download/pinball-xp-1.0.3/pinball-xp-1.0.3.csgame",
       "intro": "《三维弹球·太空军校生》的“太空军校生”球桌由 Cinematronics 开发，原版《Full Tilt! Pinball》于 1995 年由 Maxis 发行。微软获得授权后，将该球桌单独移植为 Windows 版《三维弹球·太空军校生》，最初随 Microsoft Plus! for Windows 95 捆绑发行，后来内置到 Windows XP 等系统。\n\n玩家操纵左右挡板把弹球击回球台，用发射杆把球送入轨道，完成军校任务来累积分数，并争取刷新本地最高分。游戏采用三球玩法，提供左、右、底三种桌台推撞，并配有音效与本地高分榜。",
       "highlights": [
         "童年存档基于 HanClinto/SpaceCadetPinball 重制：4× SDR 球台、银色反射钢球；画面素材来自 Abzac / Space Cadet HD Remastered。",
@@ -566,14 +566,14 @@
       },
       "changelog": [
         {
-          "versionCode": 10002,
-          "version": "1.0.2",
+          "versionCode": 10003,
+          "version": "1.0.3",
           "changes": {
             "zh": [
-              "修复横屏发射区右上角的边框缺口。"
+              "修复横屏发射区右上角的边框缺口和阴影过渡。"
             ],
             "en": [
-              "Fixed the border gap at the upper right of the launch area in landscape."
+              "Fixed the border gap and shadow transition at the upper right of the launch area in landscape."
             ]
           }
         },
@@ -603,16 +603,16 @@
         }
       ],
       "download": {
-        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/pinball-xp-1.0.2/pinball-xp-1.0.2.csgame",
-        "bytes": 65838313,
-        "sha256": "b5fbe75b202afa75cc396add16cc0c60637f1130ebbbaf6c691e05a1576e3487",
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/pinball-xp-1.0.3/pinball-xp-1.0.3.csgame",
+        "bytes": 65838353,
+        "sha256": "5916ae1665828cabd662d3bc0214e145d1c981880962b627e8520b09d4b3bcd9",
         "minLauncherVersionCode": 25,
         "mirrors": {
-          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/releases/download/pinball-xp-1.0.2/pinball-xp-1.0.2.csgame"
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/releases/download/pinball-xp-1.0.3/pinball-xp-1.0.3.csgame"
         }
       },
       "coverAsset": {
-        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/pinball-xp-1.0.2/pinball-xp-cover.png",
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/pinball-xp-1.0.3/pinball-xp-cover.png",
         "bytes": 2025277,
         "sha256": "f0b761a727bb301eec5014ba775228ed148764a497b9e0c064942bfbef08dd62",
         "mirrors": {
