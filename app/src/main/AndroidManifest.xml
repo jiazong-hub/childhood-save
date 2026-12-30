@@ -23,6 +23,13 @@
                 android:resource="@xml/update_paths" />
         </provider>
 
+        <!-- Main-process receiver for playtime reported by native runtime processes.
+             Not exported: only this app's own processes can call it. -->
+        <provider
+            android:name=".PlaytimeProvider"
+            android:authorities="${applicationId}.playtime"
+            android:exported="false" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -40,11 +47,15 @@
             android:theme="@android:style/Theme.Material.Light.NoActionBar" />
 
         <!-- Embedded native runtimes have no MAIN/LAUNCHER filter, so they do not add
-             home-screen icons. NativeRuntimeRegistry owns their internal launch routes. -->
+             home-screen icons. NativeRuntimeRegistry owns their internal launch routes.
+             Each native runtime gets its own process: SDL allows only one main loop per
+             process, so sharing the launcher process would let the game's lifecycle and
+             native state kill or disturb the launcher. -->
         <activity
             android:name=".RoadRashGameActivity"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|uiMode|navigation|density"
             android:exported="false"
+            android:process=":runtime_roadrash"
             android:resizeableActivity="true"
             android:screenOrientation="sensorLandscape"
             android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" />

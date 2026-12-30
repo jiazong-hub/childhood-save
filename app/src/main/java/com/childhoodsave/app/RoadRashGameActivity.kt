@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.util.Log
 import org.libsdl.app.SDLActivity
 import java.io.File
+import kotlin.system.exitProcess
 
 /**
  * Embedded Road Rash native runtime. The library and the three .so dependencies live in
@@ -65,6 +66,12 @@ class RoadRashGameActivity : SDLActivity() {
     override fun onDestroy() {
         playtime?.stop()
         super.onDestroy()
+        if (isFinishing && !isChangingConfigurations) {
+            // SDLActivity supports one main loop per process. Retire this isolated
+            // runtime process after a normal finish so the next launch starts clean;
+            // the launcher's MainActivity lives in the main process and is unaffected.
+            exitProcess(0)
+        }
     }
 
     companion object {

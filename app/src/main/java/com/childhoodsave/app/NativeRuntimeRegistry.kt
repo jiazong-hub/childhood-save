@@ -6,11 +6,17 @@ import org.json.JSONObject
 import java.io.File
 
 /**
- * Extension point for native engines embedded in the launcher APK. A future runtime adds:
- *   1. its native libraries under jniLibs/<abi> and Activity below,
+ * Extension point for native engines embedded in the launcher APK. Each native runtime
+ * runs in its own process (for example `:runtime_roadrash`): SDL allows only one main
+ * loop per process, and native static state or crashes must not reach the launcher or
+ * another runtime. The main process owns UI, catalog, installs and the playtime store.
+ * A future runtime adds:
+ *   1. its native libraries under jniLibs/<abi> and an Activity declared with its own
+ *      android:process, for example `:runtime_roadrash`,
  *   2. an implementation of [NativeRuntime],
  *   3. one entry in [NativeRuntimeRegistry.runtimes],
- *   4. its id in [GameRuntimes.native] and any entry-extension rule in PackageValidator.
+ *   4. its id in [GameRuntimes.native] and any entry-extension rule in PackageValidator,
+ *   5. playtime reporting from its Activity to the main process through [PlaytimeIpc].
  * No main navigation or installer code needs engine-specific branches.
  */
 internal interface NativeRuntime {

@@ -102,7 +102,8 @@ class ChangelogTest {
             listOf(
                 "新增原生运行时支持，首款游戏为暴力摩托；数据包只包含游戏数据与控件素材",
                 "数据包解压上限提高到 1 GiB",
-                "原生游戏记录游玩时长，设置与存档保存在游戏独立目录"
+                "原生游戏记录游玩时长，设置与存档保存在游戏独立目录",
+                "原生游戏改用独立进程运行，退出后返回启动器更稳定"
             ),
             current["zh"]
         )
@@ -110,7 +111,8 @@ class ChangelogTest {
             listOf(
                 "Native runtime support, starting with Road Rash; data packages carry only game data and touch-control artwork",
                 "Raised the .csgame uncompressed size limit to 1 GiB",
-                "Native games now record playtime, with settings and saves kept in per-game folders"
+                "Native games now record playtime, with settings and saves kept in per-game folders",
+                "Native games now run in their own process, so returning to the launcher after a game stays reliable"
             ),
             current["en"]
         )
