@@ -47,7 +47,7 @@ def build_manifest() -> dict:
             "针对触屏重新设计控制：左手掌控方向与油门刹车，右手出拳、踢腿和后击，并带有按压、锁定动画与震动反馈。",
             "原生 Android 版本保留原版画面、音乐与过场动画，横屏全屏即可开始游玩。",
         ],
-        "controls": "左下虚拟方向控制：上加速、下刹车、左右转向；右下按键：出拳、踢腿、后击。左上角 ESC 打开游戏菜单，手机图标开关震动反馈；右上角暂停键暂停或恢复，回车键确认，Android 返回键同样可暂停。",
+        "controls": "左下方向盘：按住上方加速、下方刹车，按住左侧或右侧转向。在加速区域向上滑动可锁定油门，松开手指后仍保持加速；在加速区域向下滑动或按下刹车可解除锁定。右下角三个图标按键分别对应出拳、踢腿和后击。左上角 ESC 键打开游戏菜单，手机振动图标开关震动反馈；右上角暂停键暂停或恢复，回车键确认。菜单选项可直接点按。",
         "locales": {
             "en": {
                 "title": "Road Rash",
@@ -60,7 +60,7 @@ def build_manifest() -> dict:
                     "Redesigned touch controls put steering, throttle and brakes on the left and punch, kick and backhand on the right, with press and lock animations and vibration feedback.",
                     "A native Android release that keeps the original visuals, music and cutscenes, ready to play in landscape fullscreen.",
                 ],
-                "controls": "Use the virtual driver pad at lower left: up to accelerate, down to brake and left/right to steer. The lower-right buttons throw punches, kicks and backhands. Use ESC at upper left for the game menu and the phone button to toggle vibration. Pause at upper right pauses or resumes, Enter confirms, and Android Back also pauses.",
+                "controls": "Use the driver pad at lower left: hold the top area to accelerate, the bottom area to brake, and the left or right area to steer. Swipe up on the accelerator to lock the throttle; you keep accelerating after lifting your finger. Swipe down on the accelerator or press the brake to release the lock. The three icon buttons at lower right are punch, kick and backhand. Use ESC at upper left to open the game menu and the phone vibration icon to toggle vibration feedback. The Pause button at upper right pauses or resumes, and Enter confirms. Menu options can be tapped directly.",
             }
         },
         "changelog": [
