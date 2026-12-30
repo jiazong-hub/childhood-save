@@ -2,7 +2,7 @@
 """Release preflight for Childhood Save.
 
 Default (offline): validate the signed launcher APK, embedded online settings,
-declared APK and all six catalog entries against the final on-disk assets.
+declared APK and all catalog entries against the final on-disk assets.
 
 --online additionally fetches both public manifests and every declared asset
 URL anonymously and compares bytes/SHA-256. Exit 0 only when every check passes.
@@ -29,6 +29,7 @@ from base_credit import validate_base
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "jiazong-hub/childhood-save"
 MIRROR_BASE = "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/"
+MIRROR_RELEASE_BASE = MIRROR_BASE.split("/raw/", 1)[0] + "/releases/download/"
 RELEASE_CERT = "673409a9935f9cd2e47944a42b5f1ea6d6c3c21ebfad9def14110af1467ed286"
 CATALOG_URL = "https://raw.githubusercontent.com/jiazong-hub/childhood-save/main/catalog.json"
 LAUNCHER_UPDATE_URL = "https://raw.githubusercontent.com/jiazong-hub/childhood-save/main/launcher.json"
@@ -112,7 +113,8 @@ def check_launcher(apk: Path, launcher_path: Path, args: argparse.Namespace) -> 
     require(basename(launcher["download"]["url"]) == apk.name,
             f"launcher.json download filename != {apk.name}")
     mirror = launcher["download"].get("mirrors", {}).get("gitee")
-    require(mirror == MIRROR_BASE + apk.name, f"launcher.json gitee mirror must be {MIRROR_BASE + apk.name}")
+    expected_mirror = MIRROR_RELEASE_BASE + tag + "/" + apk.name
+    require(mirror == expected_mirror, f"launcher.json gitee mirror must be {expected_mirror}")
     require(sha256(apk) == launcher["download"]["sha256"], "APK SHA-256 != launcher.json")
     require(apk.stat().st_size == launcher["download"]["bytes"], "APK bytes != launcher.json")
 

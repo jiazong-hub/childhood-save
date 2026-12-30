@@ -9,6 +9,11 @@ Games with `"giteeMirror": false` are GitHub-only releases: no Gitee mirror is
 added for their package or cover (existing mirror entries are removed).
 A string `"giteeMirror"` is an explicit HTTPS URL for the package when a large
 file must be hosted as a Gitee Release attachment; the cover still uses files/.
+
+Launcher APKs use a Gitee Release attachment at
+`releases/download/<launcher tag>/<apk name>` instead of `files/`: Gitee now requires
+login for anonymous raw downloads of large files, while Release attachments remain
+publicly downloadable. Small game packages keep the existing files/ mirror rule.
 """
 import argparse
 import json
@@ -29,6 +34,29 @@ def set_mirror(asset: dict, base: str) -> bool:
     if not isinstance(mirrors, dict):
         raise ValueError("mirrors must be an object")
     mirrors["gitee"] = base + name
+    return True
+
+
+def set_launcher_release_mirror(launcher: dict, raw_base: str) -> bool:
+    download = launcher.get("download")
+    if not isinstance(download, dict) or not isinstance(download.get("url"), str):
+        return False
+    release_url = launcher.get("releaseUrl")
+    if not isinstance(release_url, str):
+        raise ValueError("launcher releaseUrl is required for the Gitee release mirror")
+    parsed = urlsplit(release_url)
+    parts = [part for part in parsed.path.split("/") if part]
+    if parsed.hostname != "github.com" or len(parts) < 3 or parts[-2] != "tag":
+        raise ValueError("launcher releaseUrl must end with /releases/tag/<tag>")
+    tag = parts[-1]
+    name = Path(unquote(urlsplit(download["url"]).path)).name
+    if not name:
+        raise ValueError("cannot derive launcher APK name from its download URL")
+    mirror_root = raw_base.split("/raw/", 1)[0]
+    mirrors = download.setdefault("mirrors", {})
+    if not isinstance(mirrors, dict):
+        raise ValueError("launcher download mirrors must be an object")
+    mirrors["gitee"] = f"{mirror_root}/releases/download/{tag}/{name}"
     return True
 
 
@@ -74,7 +102,7 @@ def main() -> None:
     launcher_path = ROOT / "launcher.json"
     launcher_doc = json.loads(launcher_path.read_text(encoding="utf-8"))
     launcher = launcher_doc.get("launcher", {})
-    if set_mirror(launcher.get("download"), base):
+    if set_launcher_release_mirror(launcher, base):
         count += 1
     launcher_path.write_text(json.dumps(launcher_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"set {count} Gitee mirror URLs (base: {base})")
