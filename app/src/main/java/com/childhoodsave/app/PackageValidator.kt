@@ -10,7 +10,7 @@ import java.util.zip.ZipFile
 object PackageValidator {
 
     const val MAX_ENTRIES = 5000
-    const val MAX_UNCOMPRESSED_BYTES = 512L * 1024 * 1024
+    const val MAX_UNCOMPRESSED_BYTES = 1024L * 1024 * 1024
 
     private val GAME_ID = Regex("[a-z0-9][a-z0-9-]{1,63}")
 
@@ -34,6 +34,11 @@ object PackageValidator {
             require(!name.startsWith("/")) { trf("非法绝对路径: {0}", name) }
             require(!name.contains("..")) { trf("非法相对路径: {0}", name) }
             require(!name.contains("\\")) { trf("非法路径分隔符: {0}", name) }
+            // Native dependencies ship inside the trusted launcher APK. A data package
+            // is never an ELF delivery channel, regardless of which runtime reads it.
+            require(!name.endsWith(".so", ignoreCase = true)) {
+                trf("数据包不能包含原生库: {0}", name)
+            }
             require(names.add(name)) { trf("重复条目: {0}", name) }
             declaredBytes += if (entry.size > 0) entry.size else 0
             require(declaredBytes <= MAX_UNCOMPRESSED_BYTES) { tr("解压后体积超过限制") }
@@ -59,20 +64,28 @@ object PackageValidator {
         }
         val runtime = manifest.optJSONObject("runtime")
         require(runtime != null || !manifest.has("runtime")) { tr("runtime 格式不正确") }
-        val runtimeId = runtime?.optString("id") ?: "web-js"
-        require(runtimeId == "web-js" || runtimeId == "flash-ruffle") {
+        val runtimeId = runtime?.optString("id") ?: GameRuntimes.WEB_JS
+        require(runtimeId in GameRuntimes.supported) {
             trf("不支持的运行时: {0}", runtimeId)
         }
         val entry = runtime?.optString("entry") ?: "game/index.html"
         require(entry.isNotBlank()) { tr("缺少入口文件") }
         require(zip.getEntry(entry)?.isDirectory == false) { trf("缺少入口文件: {0}", entry) }
         require(
-            if (runtimeId == "flash-ruffle") entry.endsWith(".swf", ignoreCase = true)
-            else entry.endsWith(".html", ignoreCase = true) || entry.endsWith(".htm", ignoreCase = true)
+            when (runtimeId) {
+                GameRuntimes.FLASH_RUFFLE -> entry.endsWith(".swf", ignoreCase = true)
+                GameRuntimes.WEB_JS -> entry.endsWith(".html", ignoreCase = true) ||
+                    entry.endsWith(".htm", ignoreCase = true)
+                // Native entries are the game-data marker consumed by the embedded
+                // runtime; no executable is extracted from the ZIP. The registry reads
+                // this exact directory, so validation and launch use one constant.
+                GameRuntimes.NATIVE_ROADRASH_V1 -> entry == GameRuntimes.NATIVE_ROADRASH_ENTRY
+                else -> false
+            }
         ) { trf("入口文件与运行时不匹配: {0}", entry) }
         if (runtime != null && runtime.has("lifecycle")) {
             val lifecycle = runtime.opt("lifecycle")
-            require(runtimeId == "web-js" && lifecycle == WEB_LIFECYCLE_HOST_PAUSE_V1) {
+            require(runtimeId == GameRuntimes.WEB_JS && lifecycle == WEB_LIFECYCLE_HOST_PAUSE_V1) {
                 trf("不支持的宿主生命周期: {0}", lifecycle?.toString() ?: "null")
             }
         }

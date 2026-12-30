@@ -990,7 +990,18 @@ class MainActivity : Activity() {
     }
 
     internal fun launchGame(id: String) {
-        startActivity(Intent(this, GameActivity::class.java).putExtra("gameId", id))
+        val manifest = GameInstaller(this).manifest(id)
+        val runtimeId = manifest?.optJSONObject("runtime")?.optString("id") ?: GameRuntimes.WEB_JS
+        val native = NativeRuntimeRegistry.find(runtimeId)
+        if (native != null && manifest != null) {
+            try {
+                native.start(this, id, manifest)
+            } catch (error: Exception) {
+                toast(friendlyErrorMessage(error))
+            }
+        } else {
+            startActivity(Intent(this, GameActivity::class.java).putExtra("gameId", id))
+        }
     }
 
     @Deprecated("Deprecated in Java")

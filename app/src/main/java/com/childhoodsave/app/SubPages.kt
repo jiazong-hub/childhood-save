@@ -13,7 +13,10 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 
 /** 设置之外、仍在启动器内部展示的说明页面。 */
-enum class SubPage { ABOUT, PRIVACY, LICENSE, HELP, GPL3, APACHE2, RUFFLE_MIT, THIRD_PARTY }
+enum class SubPage {
+    ABOUT, PRIVACY, LICENSE, HELP, GPL3, APACHE2, RUFFLE_MIT,
+    ROADRASH_RUNTIME_LICENSES, THIRD_PARTY
+}
 
 internal fun MainActivity.openSubPage(page: SubPage) {
     rememberTabScroll()
@@ -42,6 +45,8 @@ private fun MainActivity.renderSubPage(back: Boolean) {
         SubPage.GPL3 -> documentPageView("GNU GPL v3.0", "legal/GPL-3.0.txt")
         SubPage.APACHE2 -> documentPageView("Apache License 2.0", "legal/APACHE-2.0.txt")
         SubPage.RUFFLE_MIT -> documentPageView("Ruffle MIT License", "legal/RUFFLE-MIT.txt")
+        SubPage.ROADRASH_RUNTIME_LICENSES ->
+            documentPageView(tr("内嵌原生运行时许可"), "legal/ROADRASH-RUNTIME-LICENSES.txt")
         SubPage.THIRD_PARTY -> documentPageView(tr("第三方组件说明"), "legal/THIRD_PARTY.md")
     }
     content.removeAllViews()
@@ -216,6 +221,13 @@ private fun MainActivity.licensePageView(): View = subPageScaffold(tr("版权与
     add(
         col,
         actionButton(tr("Ruffle MIT License 全文"), filled = false) { openSubPage(SubPage.RUFFLE_MIT) },
+        8f, 0f
+    )
+    add(
+        col,
+        actionButton(tr("内嵌原生运行时许可全文"), filled = false) {
+            openSubPage(SubPage.ROADRASH_RUNTIME_LICENSES)
+        },
         8f, 0f
     )
     add(

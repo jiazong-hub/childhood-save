@@ -38,6 +38,10 @@ android {
         targetSdk 35
         versionCode providers.gradleProperty("childhoodVersionCode").getOrElse("1").toInteger()
         versionName providers.gradleProperty("childhoodVersionName").getOrElse("0.1.0")
+        // The embedded Road Rash runtime is currently built for ARM64 only. Filter the
+        // packaged SDL/native libraries to the same ABI so devices cannot pick a
+        // mismatched SDL library without libroadrash.
+        ndk { abiFilters 'arm64-v8a' }
     }
 
     signingConfigs {
@@ -67,6 +71,9 @@ android {
 
 dependencies {
     implementation 'androidx.webkit:webkit:1.12.1'
+    // Java classes for SDLActivity. The stripped libSDL3.so and the two Road Rash
+    // native libraries are under src/main/jniLibs/arm64-v8a (see docs/RUNTIME-DEPENDENCIES.md).
+    implementation files('libs/SDL3-3.4.8.aar')
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.json:json:20231013'
 }

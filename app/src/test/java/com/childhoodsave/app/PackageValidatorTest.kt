@@ -48,6 +48,54 @@ class PackageValidatorTest {
         assertEquals("demo", v.gameId)
         assertEquals("1.0.0", v.version)
         assertEquals("game/index.html", v.entry)
+        assertEquals(1024L * 1024 * 1024, PackageValidator.MAX_UNCOMPRESSED_BYTES)
+    }
+
+    @Test
+    fun `embedded native runtime accepts its data marker entry`() {
+        val nativeManifest = """
+            {
+              "schemaVersion": 1,
+              "gameId": "demo",
+              "version": "1.0.0",
+              "versionCode": 10000,
+              "runtime": {
+                "id": "native-roadrash-v1",
+                "entry": "game/ROADRASH/ROADRASH.EXE"
+              }
+            }
+        """.trimIndent()
+        val file = pkg(
+            "manifest.json" to nativeManifest.toByteArray(),
+            "game/ROADRASH/ROADRASH.EXE" to byteArrayOf(1, 2, 3)
+        )
+        val v = validate(file)
+        assertEquals("game/ROADRASH/ROADRASH.EXE", v.entry)
+
+        val wrongEntry = nativeManifest.replace("ROADRASH.EXE", "ROADRASH.txt")
+        val bad = pkg(
+            "manifest.json" to wrongEntry.toByteArray(),
+            "game/ROADRASH/ROADRASH.txt" to byteArrayOf(1)
+        )
+        assertThrows(IllegalArgumentException::class.java) { validate(bad) }
+
+        val wrongPathManifest = nativeManifest.replace("game/ROADRASH/ROADRASH.EXE", "game/ROADRASH/RASH.EXE")
+        val wrongPath = pkg(
+            "manifest.json" to wrongPathManifest.toByteArray(),
+            "game/ROADRASH/RASH.EXE" to byteArrayOf(1)
+        )
+        assertThrows(IllegalArgumentException::class.java) { validate(wrongPath) }
+    }
+
+    @Test
+    fun `native libraries are never accepted as package data`() {
+        val file = pkg(
+            "manifest.json" to manifest.toByteArray(),
+            "game/index.html" to "<html></html>".toByteArray(),
+            "game/libroadrash.so" to byteArrayOf(0x7f, 0x45, 0x4c, 0x46)
+        )
+        val error = assertThrows(IllegalArgumentException::class.java) { validate(file) }
+        assertEquals(true, error.message!!.contains("libroadrash.so"))
     }
 
     @Test

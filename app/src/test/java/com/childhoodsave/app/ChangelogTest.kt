@@ -95,15 +95,23 @@ class ChangelogTest {
         val entries = Changelog.parseRoot(file.readText(Charsets.UTF_8))
         assertTrue(entries.size >= 2)
         assertEquals(entries.map { it.versionCode }.sortedDescending(), entries.map { it.versionCode })
-        assertEquals(25, entries.first().versionCode)
-        assertEquals("0.1.24", entries.first().version)
+        assertEquals(26, entries.first().versionCode)
+        assertEquals("0.1.25", entries.first().version)
         val current = entries.first().changes
         assertEquals(
-            listOf("新增游玩时长", "我的游戏更顺手", "中英文排版更整齐", "下载更可靠", "新增参考底座署名与更多平台分类", "SnowCraft 触控适配迁入数据包"),
+            listOf(
+                "新增原生运行时支持，首款游戏为暴力摩托；数据包只包含游戏数据与控件素材",
+                "数据包解压上限提高到 1 GiB",
+                "原生游戏记录游玩时长，设置与存档保存在游戏独立目录"
+            ),
             current["zh"]
         )
         assertEquals(
-            listOf("Playtime tracking", "Easier My games controls", "More consistent Chinese and English layout", "More reliable downloads", "Reference base credit and more platform categories", "SnowCraft touch support moved into its data pack"),
+            listOf(
+                "Native runtime support, starting with Road Rash; data packages carry only game data and touch-control artwork",
+                "Raised the .csgame uncompressed size limit to 1 GiB",
+                "Native games now record playtime, with settings and saves kept in per-game folders"
+            ),
             current["en"]
         )
         assertTrue(entries.all { it.lines(AppLanguage.EN).isNotEmpty() && it.lines(AppLanguage.ZH).isNotEmpty() })

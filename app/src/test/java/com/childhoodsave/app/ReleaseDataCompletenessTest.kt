@@ -148,6 +148,33 @@ class ReleaseDataCompletenessTest {
         }
     }
 
+    @Test
+    fun embeddedRuntimeNoticesListTheShippedNativeDependenciesAndLicences() {
+        val root = repoRoot()
+        val notices = listOf(
+            "in-app" to File(root, "app/src/main/assets/legal/THIRD_PARTY.md").readText(Charsets.UTF_8),
+            "root" to File(root, "THIRD_PARTY.md").readText(Charsets.UTF_8)
+        )
+        for ((where, text) in notices) {
+            for (component in listOf("SDL3", "libc++", "FreeType", "libjpeg-turbo", "stb", "Wingdings")) {
+                assertTrue("$where notice does not mention $component", text.contains(component))
+            }
+        }
+        val licences = File(
+            root, "app/src/main/assets/legal/ROADRASH-RUNTIME-LICENSES.txt"
+        ).readText(Charsets.UTF_8)
+        for (marker in listOf(
+            "SDL 3.4.8",
+            "LLVM Project NOTICE",
+            "The FreeType Project LICENSE",
+            "Independent JPEG Group",
+            "GNU LESSER GENERAL PUBLIC LICENSE",
+            "Public Domain"
+        )) {
+            assertTrue("embedded runtime licence file is missing $marker", licences.contains(marker))
+        }
+    }
+
     private fun valueOf(game: GameInfo, field: String): Any = when (field) {
         "id" -> game.id
         "version" -> game.version

@@ -88,7 +88,7 @@ class GameInstaller(private val ctx: Context) {
                         if (count < 0) break
                         copied += count
                         require(copied <= PackageValidator.MAX_UNCOMPRESSED_BYTES) {
-                            tr("数据包过大（上限 512 MB）")
+                            tr("数据包过大（上限 1 GB）")
                         }
                         output.write(buffer, 0, count)
                         if (copied - reported >= 128 * 1024 || (total > 0 && copied == total)) {

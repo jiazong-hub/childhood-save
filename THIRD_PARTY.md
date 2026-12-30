@@ -26,11 +26,21 @@
 - Kotlin Standard Library `2.2.10`：Apache License 2.0，随release运行时打包。
 - JetBrains Annotations `13.0`：Apache License 2.0，Kotlin标准库的传递依赖。
 
+### 内嵌 Road Rash 原生运行时
+
+- 位置：`app/src/main/jniLibs/arm64-v8a/libroadrash.so`（Road Rash 原生移植引擎；构建与更新流程见内部开发记录，不随公开仓库分发）；`libSDL3.so` 与 SDLActivity 类由 `app/libs/SDL3-3.4.8.aar` 提供；`libc++_shared.so` 来自 Android NDK `28.2.13676358`。
+- SDL3 `3.4.8`：zlib 许可。
+- LLVM libc++：Apache License 2.0 with LLVM Exceptions；完整 LLVM NOTICE 随许可文本一并分发。
+- `libroadrash.so` 静态链接：stb v1.26（MIT 或 Public Domain）、FreeType `2.13.3`（FTL）、libjpeg-turbo `3.1.4.1`（IJG / BSD-3-Clause）、Wine Wingdings（LGPL-2.1-or-later）。Wine Wingdings 的字体源文件位于 Road Rash 移植仓库的 `third_party/wine-fonts/`。
+- Android 构建不启用 `RR_NET_TRANSPORT`，因此 libdatachannel、libjuice、usrsctp、plog、OpenSSL 不随启动器分发。
+- 许可全文：`app/src/main/assets/legal/ROADRASH-RUNTIME-LICENSES.txt`，以及应用内“内嵌原生运行时许可”页。
+
 ### 许可文本位置
 
 - Apache License 2.0：`app/src/main/assets/legal/APACHE-2.0.txt`，APK内同路径及Ruffle的`LICENSE_APACHE`。
 - Ruffle MIT：`app/src/main/assets/legal/RUFFLE-MIT.txt`及`assets/ruffle/LICENSE_MIT`。
 - 项目GPL-3.0：`LICENSE`及`app/src/main/assets/legal/GPL-3.0.txt`。
+- 内嵌原生运行时第三方许可：`app/src/main/assets/legal/ROADRASH-RUNTIME-LICENSES.txt`（包含 SDL3、LLVM libc++、stb、FreeType、libjpeg-turbo、Wine Wingdings 的完整许可文本）。
 
 ## 开发与测试工具（不随APK分发）
 
