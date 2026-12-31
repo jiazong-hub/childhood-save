@@ -684,6 +684,294 @@
         "bytes": 527802,
         "sha256": "eee789cc766b7578f8320855488dae9d270fe5d5c308f1645b376de78c19a13d"
       }
+    },
+    {
+      "id": "nokia-3310-snake-ii",
+      "title": "Snake II",
+      "subtitle": "贪吃蛇 II · 吃豆成长",
+      "platform": "Nokia DCT3",
+      "year": 1998,
+      "version": "1.0.0",
+      "versionCode": 1,
+      "description": "Nokia 于 1998 年在 7110 上推出的贪吃蛇续作，后来也随 3310、3410 等机型内置提供。玩家操控不断变长的蛇吃食成长，在速度与迷宫中争取更高分。",
+      "author": "Nokia",
+      "base": "lukesau/nokia-gb-games",
+      "controls": "手机壳模式：2/4/6/8 转向，1/3/7/9 角向转向，# 或翻页↓ 顺时针，* 或翻页↑ 逆时针，Navi 或 C 暂停。通用模式：方向键转向，OK 顺时针，返回逆时针，暂停键暂停。",
+      "hasSave": false,
+      "intro": "《Snake II》是 Nokia 开发的贪吃蛇续作，1998 年在 7110 上首次推出，随后又随 3310（2000）、6310（2001）和 3410（2002）等机型内置提供。\n\n3310 版中，玩家操控一条不断变长的蛇，在 20×9 的棋盘上吃掉食物与限时出现的奖励生物。九档速度与五种迷宫会改变行进节奏；奖励生物只在短时间内出现，越早吃掉得分越高。不设迷宫时，蛇可以从棋盘一边穿到另一边；撞上障碍或自己的身体都会结束本局。成绩会刷新最高分，所选的等级与迷宫也会一并保留。",
+      "highlights": [
+        "3310 版的 20×9 棋盘、九档速度与五种迷宫；不设迷宫时，蛇可以从一侧穿到另一侧。",
+        "限时奖励生物提供额外分数，越早吃掉，奖励越高。",
+        "吃到食物或撞上障碍时有震动反馈，按屏幕按键时也有短震，可在画面中开关。",
+        "加入 3310 手机壳风格界面与简化触控布局；两套竖屏操作都可直接点按屏幕上的按键游玩。",
+        "离线可玩，最高分、等级与迷宫选择会保存在本机。"
+      ],
+      "locales": {
+        "en": {
+          "title": "Snake II",
+          "subtitle": "Snake II · Eat and grow",
+          "description": "Nokia's snake sequel, first released on the 7110 in 1998 and later built into the 3310, 3410 and other models. Guide a growing snake around the board, eat food, and chase a higher score across different speeds and mazes.",
+          "intro": "Snake II is Nokia's sequel to Snake. It first appeared on the 7110 in 1998, then was built into the 3310 (2000), 6310 (2001) and 3410 (2002), among other models.\n\nIn the 3310 version, the player guides a growing snake around a 20×9 board, eating food and timed bonus creatures. Nine speeds and five mazes change how the board plays. Bonus creatures stay only briefly and are worth more the sooner they are caught. With no maze selected, the snake can slip through one edge and reappear on the opposite side; hitting an obstacle or the snake's own body ends the run. A new best score is kept along with the chosen level and maze.",
+          "controls": "Phone-shell mode: 2/4/6/8 steer, 1/3/7/9 make corner turns, # or Scroll Down turns clockwise, * or Scroll Up turns counterclockwise, and Navi or C pauses. Simplified controls: the direction pad steers, OK turns clockwise, Back turns counterclockwise, and Pause pauses the game.",
+          "highlights": [
+            "The 3310 version's 20×9 board, nine speeds and five mazes, with wrap-around edges when no maze is selected.",
+            "Timed bonus creatures are worth extra points: the sooner you catch one, the bigger the reward.",
+            "Vibration feedback when you eat or hit an obstacle, with short vibration on on-screen key presses; a switch turns it off.",
+            "Added a 3310 phone-shell-style interface and a simplified touch layout; both portrait controls are played by tapping the on-screen keys.",
+            "Playable offline, with your high score, level and maze choice kept on this device."
+          ]
+        },
+        "zh-CN": {
+          "title": "Snake II"
+        }
+      },
+      "changelog": [
+        {
+          "versionCode": 1,
+          "version": "1.0.0",
+          "changes": {
+            "zh": [
+              "首个正式版本：完整原版 3310 版 Snake II，含 20×9 棋盘、九档速度、五种迷宫、限时奖励生物与最高分记录。"
+            ],
+            "en": [
+              "First stable release: the complete original 3310 version of Snake II, with its 20×9 board, nine speeds, five mazes, timed bonus creatures and high-score record."
+            ]
+          }
+        }
+      ],
+      "download": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/nokia-3310-games-1.0.0/nokia-3310-snake-ii-1.0.0.csgame",
+        "bytes": 2669825,
+        "sha256": "c1b5c2ded52ce13146925871b368acea1c5ae22323fd992a872f272125f57243",
+        "minLauncherVersionCode": 23,
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/nokia-3310-snake-ii-1.0.0.csgame"
+        }
+      },
+      "coverAsset": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/nokia-3310-games-1.0.0/nokia-3310-snake-ii-cover.png",
+        "bytes": 5822,
+        "sha256": "2775ee449c17584ed2607c27eadab784c3eed3ff330872c976deb9a581bfd2a4",
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/nokia-3310-snake-ii-cover.png"
+        }
+      }
+    },
+    {
+      "id": "nokia-3310-space-impact",
+      "title": "Space Impact",
+      "subtitle": "空间大战 · 横版射击",
+      "platform": "Nokia DCT3",
+      "year": 2000,
+      "version": "1.0.0",
+      "versionCode": 1,
+      "description": "Nokia 于 2000 年在 3310 上推出的横版卷轴射击游戏，后来也随 6310、3410 等机型内置提供。驾驶飞船穿越关卡，用三种特殊武器突破弹幕并击败各关首领。",
+      "author": "Nokia",
+      "base": "lukesau/nokia-gb-games",
+      "controls": "手机壳模式：8/0 上/下，*/# 左/右，1/3 开火，4/6 特殊武器，Navi 或 C 暂停。通用模式：方向键移动，OK 开火，返回特殊武器，暂停键暂停。",
+      "hasSave": false,
+      "intro": "《Space Impact》是 Nokia 开发的横版卷轴射击游戏，2000 年随 3310 首次推出，后来也随 6310、3410、5210、5510 等机型提供。\n\n玩家驾驶飞船穿越八个滚动关卡，在敌机编队与密集弹幕之间穿行，拾取补给并用三种特殊武器一路突破。护盾能替飞船挡下攻击，额外的生命与续关让挑战可以继续。每个关卡末尾都有首领把守，打通全部八关即可迎来终局。击毁敌机会累积分数，结束时刷新最高分。",
+      "highlights": [
+        "原版八个横版关卡，每一关都有首领把守，一直打到通关。",
+        "护盾、三种特殊武器、补给、额外生命与续关，组成完整的街机式空战。",
+        "飞船受击与首领爆炸时有震动反馈，按屏幕按键时也有短震，可在画面中开关。",
+        "加入 3310 手机壳风格界面与简化触控布局；两套竖屏操作都可直接点按屏幕上的按键游玩。",
+        "离线可玩，最高分、声音与震动等设置会保存在本机。"
+      ],
+      "locales": {
+        "en": {
+          "title": "Space Impact",
+          "subtitle": "Space Impact · Side-scrolling shooter",
+          "description": "A side-scrolling shooter developed by Nokia, first released on the 3310 in 2000 and later built into the 6310, 3410 and other models. Pilot a ship through the stages, use three special weapons to break through enemy fire, and defeat each stage's boss.",
+          "intro": "Space Impact is a side-scrolling shooter developed by Nokia. It first appeared on the 3310 in 2000, and was later built into models including the 6310, 3410, 5210 and 5510.\n\nThe player pilots a ship through eight scrolling stages, weaving through enemy formations and heavy fire, collecting supplies and putting three special weapons to use. A shield protects the ship from hits, while extra lives and continues keep a run going. Every stage ends with its own boss, and clearing all eight brings the game to its finale. Destroying enemies builds the score, and a new high score is recorded when the run ends.",
+          "controls": "Phone-shell mode: 8/0 moves up/down, */# moves left/right, 1/3 fires, 4/6 uses the special weapon, and Navi or C pauses. Simplified controls: the direction pad moves, OK fires, Back uses the special weapon, and Pause pauses the game.",
+          "highlights": [
+            "The original eight side-scrolling stages, each with its own boss, through to the finale.",
+            "A shield, three special weapons, pickups, extra lives and continues make up the complete arcade-style campaign.",
+            "Vibration feedback when the ship is hit or a boss explodes, with short vibration on on-screen key presses; a switch turns it off.",
+            "Added a 3310 phone-shell-style interface and a simplified touch layout; both portrait controls are played by tapping the on-screen keys.",
+            "Playable offline, with the high score, sound and vibration settings kept on this device."
+          ]
+        },
+        "zh-CN": {
+          "title": "Space Impact"
+        }
+      },
+      "changelog": [
+        {
+          "versionCode": 1,
+          "version": "1.0.0",
+          "changes": {
+            "zh": [
+              "首个正式版本：完整原版 Space Impact，含八个关卡及首领、护盾、三种特殊武器、补给与续关。"
+            ],
+            "en": [
+              "First stable release: the complete original Space Impact, with eight stages and bosses, a shield, three special weapons, pickups and continues."
+            ]
+          }
+        }
+      ],
+      "download": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/nokia-3310-games-1.0.0/nokia-3310-space-impact-1.0.0.csgame",
+        "bytes": 2675900,
+        "sha256": "d630d05807eee48420dd3cb5ce685d1c810a16f1cee1348a10eb478924eb5310",
+        "minLauncherVersionCode": 23,
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/nokia-3310-space-impact-1.0.0.csgame"
+        }
+      },
+      "coverAsset": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/nokia-3310-games-1.0.0/nokia-3310-space-impact-cover.png",
+        "bytes": 4948,
+        "sha256": "967b2cf9e55ccd9010d4ba8204d69d67a7943023b10a7833fabce5140f0dd057",
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/nokia-3310-space-impact-cover.png"
+        }
+      }
+    },
+    {
+      "id": "nokia-3310-bantumi",
+      "title": "Bantumi",
+      "subtitle": "捡金豆 · 播棋",
+      "platform": "Nokia DCT3",
+      "year": 2000,
+      "version": "1.0.0",
+      "versionCode": 1,
+      "description": "Nokia 于 2000 年在 3310 上推出的 Kalah 播棋游戏，后来也随 3410 提供。与电脑对手轮流播种、吃子并争取额外回合，看谁能收走更多豆子。",
+      "author": "Nokia",
+      "base": "lukesau/nokia-gb-games",
+      "controls": "手机壳模式：4 或翻页↓ 左选，6 或翻页↑ 右选，5 或 0 播种，* 提示（第 1 档），Navi 或 C 暂停。通用模式：←/↓ 左选，→/↑ 右选，OK 播种，返回提示（第 1 档），暂停键暂停。",
+      "hasSave": false,
+      "intro": "《Bantumi》是 Nokia 开发的 Kalah 播棋游戏，2000 年随 3310 首次推出，后来又随 3410 提供。棋盘分为两排，每排六个小坑，两端各有一个粮仓；玩家执一方，与电脑对手轮流走子。\n\n每回合从自己的一个小坑抓起全部豆子，沿棋盘逐坑播撒。最后一粒落入己方粮仓时可以继续行棋；若落入己方空坑，则把该子连同对面坑中的豆子一并收走。双方继续争夺，终局时粮仓中豆子较多的一方获胜。电脑对手设有五档等级，第 1 档可使用提示。",
+      "highlights": [
+        "原版 Kalah 播棋：两排各六个小坑和两端粮仓，轮流播种、吃子并争取额外回合。",
+        "五档电脑对手，第 1 档还可使用提示，新手也能边下边学。",
+        "按屏幕按键时有短震反馈，可在画面中开关。",
+        "加入 3310 手机壳风格界面与简化触控布局；两套竖屏操作都可直接点按屏幕上的按键游玩。",
+        "离线可玩，电脑等级与游戏设置会保存在本机。"
+      ],
+      "locales": {
+        "en": {
+          "title": "Bantumi",
+          "subtitle": "Bantumi · Sow and capture",
+          "description": "A Kalah mancala game developed by Nokia, first released on the 3310 in 2000 and later built into the 3410. Sow, capture and earn extra turns against a computer opponent, and finish with more beans in your store.",
+          "intro": "Bantumi is a Kalah mancala game developed by Nokia. It first appeared on the 3310 in 2000 and was later built into the 3410. The board has two rows of six small pits, with a store at either end; the player controls one side and takes turns against the computer.\n\nOn each turn, pick up every bean from one of your pits and sow them one by one around the board. If the last bean lands in your own store, you play again; if it lands in an empty pit on your side, you capture it together with all the beans in the opposite pit. At the end, the player with more beans in their store wins. The computer offers five difficulty levels, and a hint is available at level 1.",
+          "controls": "Phone-shell mode: 4 or the Down scroll key selects left, 6 or the Up scroll key selects right, 5 or 0 sows, * gives a hint at level 1, and Navi or C pauses. Simplified controls: ←/↓ select left, →/↑ select right, OK sows, Back gives a hint at level 1, and Pause pauses the game.",
+          "highlights": [
+            "The original Kalah rules: six pits per side and a store at each end, with sowing, captures and extra turns.",
+            "Five computer levels, with a hint available at level 1 for learning the game.",
+            "Short vibration feedback on on-screen key presses, with a switch to turn it off.",
+            "Added a 3310 phone-shell-style interface and a simplified touch layout; both portrait controls are played by tapping the on-screen keys.",
+            "Playable offline, with the computer level and game settings kept on this device."
+          ]
+        },
+        "zh-CN": {
+          "title": "Bantumi"
+        }
+      },
+      "changelog": [
+        {
+          "versionCode": 1,
+          "version": "1.0.0",
+          "changes": {
+            "zh": [
+              "首个正式版本：完整原版 Bantumi，含 Kalah 播棋规则、五档电脑对手与第 1 档提示。"
+            ],
+            "en": [
+              "First stable release: the complete original Bantumi, with its Kalah rules, five computer levels and a hint at level 1."
+            ]
+          }
+        }
+      ],
+      "download": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/nokia-3310-games-1.0.0/nokia-3310-bantumi-1.0.0.csgame",
+        "bytes": 2668679,
+        "sha256": "60b977a503fa62d9d7bb8c9ce2a54b7edc84dbc14d795ed73c172cec8f861b4f",
+        "minLauncherVersionCode": 23,
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/nokia-3310-bantumi-1.0.0.csgame"
+        }
+      },
+      "coverAsset": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/nokia-3310-games-1.0.0/nokia-3310-bantumi-cover.png",
+        "bytes": 5293,
+        "sha256": "8366096807c3bfa67333c676fd27370f66009422d73b09dbfe1043fb16ae0f19",
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/nokia-3310-bantumi-cover.png"
+        }
+      }
+    },
+    {
+      "id": "nokia-3310-pairs-ii",
+      "title": "Pairs II",
+      "subtitle": "配对猜图 II · 翻牌配对",
+      "platform": "Nokia DCT3",
+      "year": 2000,
+      "version": "1.0.0",
+      "versionCode": 1,
+      "description": "Nokia 于 2000 年在 3310、6210 等机型上推出的翻牌配对游戏，后来也内置在 6310 上。在限时模式与拼图模式中记住图案、找出成对卡片，刷新每个模式的最高分。",
+      "author": "Nokia",
+      "base": "lukesau/nokia-gb-games",
+      "controls": "手机壳模式：2/4/6/8 移动光标，5 翻牌，Navi 或 C 暂停。通用模式：方向键移动光标，OK 翻牌，暂停键暂停；返回键仅在菜单中有效。",
+      "hasSave": false,
+      "intro": "《Pairs II》是 Nokia 开发的翻牌配对游戏，2000 年在 3310、6210 等机型上首次推出，后来又内置在 6310 上。\n\n游戏分为限时模式与拼图模式，各设七档等级。限时模式有九种牌桌布局，玩家必须在引线烧尽前找出全部配对，过关时剩余时间会折算成奖励分；拼图模式则每找到一对就移走两张牌，让藏在牌后的图画逐渐显露。每个模式分别记录最高分与所选等级。",
+      "highlights": [
+        "原版两种玩法：限时模式要赶在引线烧尽前配对，拼图模式每找到一对就揭开画面的一部分。",
+        "限时模式有九种牌桌布局，两种模式各设七档等级。",
+        "按屏幕按键时有短震反馈，可在画面中开关。",
+        "加入 3310 手机壳风格界面与简化触控布局；两套竖屏操作都可直接点按屏幕上的按键游玩。",
+        "离线可玩，两种模式的最高分与所选等级会分别保存在本机。"
+      ],
+      "locales": {
+        "en": {
+          "title": "Pairs II",
+          "subtitle": "Pairs II · Flip and match",
+          "description": "A card-matching memory game developed by Nokia, first released in 2000 on models including the 3310 and 6210 and later built into the 6310. Remember the pictures and find pairs in Time trial and Puzzle mode, chasing a high score in each mode.",
+          "intro": "Pairs II is a card-matching memory game developed by Nokia. It first appeared in 2000 on models including the 3310 and 6210, and was later built into the 6310.\n\nThe game has two modes, Time trial and Puzzle, each with seven levels. Time trial offers nine board layouts and challenges you to find every pair before the fuse burns out; remaining time at the end of a board becomes bonus points. In Puzzle, each pair found removes two cards and gradually reveals the picture underneath. Each mode keeps its own high score and selected level.",
+          "controls": "Phone-shell mode: 2/4/6/8 move the cursor, 5 flips a card, and Navi or C pauses. Simplified controls: the direction pad moves the cursor, OK flips a card, and Pause pauses; Back works only in menus.",
+          "highlights": [
+            "Two original modes: race the fuse in Time trial, or uncover the picture pair by pair in Puzzle.",
+            "Nine Time trial board layouts and seven levels in each mode.",
+            "Short vibration feedback on on-screen key presses, with a switch to turn it off.",
+            "Added a 3310 phone-shell-style interface and a simplified touch layout; both portrait controls are played by tapping the on-screen keys.",
+            "Playable offline, with the high score and selected level for each mode kept on this device."
+          ]
+        },
+        "zh-CN": {
+          "title": "Pairs II"
+        }
+      },
+      "changelog": [
+        {
+          "versionCode": 1,
+          "version": "1.0.0",
+          "changes": {
+            "zh": [
+              "首个正式版本：完整原版 Pairs II，含限时模式、拼图模式、九种限时牌桌布局与七档等级。"
+            ],
+            "en": [
+              "First stable release: the complete original Pairs II, with Time trial and Puzzle, nine Time trial board layouts and seven levels."
+            ]
+          }
+        }
+      ],
+      "download": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/nokia-3310-games-1.0.0/nokia-3310-pairs-ii-1.0.0.csgame",
+        "bytes": 2669185,
+        "sha256": "126137cf68b5c0b0494497349f6413849ec159cf0fa33f25c9304fba17f96adb",
+        "minLauncherVersionCode": 23,
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/nokia-3310-pairs-ii-1.0.0.csgame"
+        }
+      },
+      "coverAsset": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/nokia-3310-games-1.0.0/nokia-3310-pairs-ii-cover.png",
+        "bytes": 5063,
+        "sha256": "23b8857dc0d116383e8658dab2462f28174a416e489cc89395e57fbe25927e0b",
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/nokia-3310-pairs-ii-cover.png"
+        }
+      }
     }
   ]
 }
