@@ -17,6 +17,14 @@ class RuntimeProcessTest {
     }
 
     @Test
+    fun bounceRunsInItsOwnUnexportedPortraitProcess() {
+        val bounce = element(".BounceGameActivity", "activity")
+        assertEquals(":runtime_bounce", bounce.androidAttribute("process"))
+        assertEquals("false", bounce.androidAttribute("exported"))
+        assertEquals("portrait", bounce.androidAttribute("screenOrientation"))
+    }
+
+    @Test
     fun launcherAndWebGamesStayInTheMainProcess() {
         assertNull(element(".MainActivity", "activity").androidAttribute("process"))
         assertNull(element(".GameActivity", "activity").androidAttribute("process"))

@@ -183,6 +183,7 @@ object LegalContent {
                         "· AndroidX WebKit、Core、Annotation、Collection、Lifecycle 等运行时组件 — Apache License 2.0；\n" +
                         "· Kotlin Standard Library、JetBrains Annotations — Apache License 2.0；\n" +
                         "· SDL3（zlib）、LLVM libc++（Apache-2.0 with LLVM exception）、FreeType（FTL）、libjpeg-turbo（IJG/BSD-3-Clause）、stb（MIT/Public Domain）、Wine Wingdings（LGPL-2.1+）— 随内嵌原生运行时分发。\n" +
+                        "· Bounce RE（MIT，© 2026 Zacharias Xenakis）、Rust 标准库（MIT 或 Apache-2.0）及 Rust 依赖 — 随内嵌 Bounce 运行时分发。\n" +
                         "具体版本及完整清单见“第三方组件说明”；相关许可证全文可在本页查看。游戏原版素材和署名不在本软件清单中。",
                     "This app includes the following third-party open-source software, owned by their respective contributors and used " +
                         "under their respective licences:\n" +
@@ -190,6 +191,7 @@ object LegalContent {
                         "· AndroidX runtime components including WebKit, Core, Annotation, Collection and Lifecycle — Apache License 2.0;\n" +
                         "· Kotlin Standard Library and JetBrains Annotations — Apache License 2.0;\n" +
                         "· SDL3 (zlib), LLVM libc++ (Apache-2.0 with LLVM exception), FreeType (FTL), libjpeg-turbo (IJG/BSD-3-Clause), stb (MIT/Public Domain) and Wine Wingdings (LGPL-2.1+) — shipped with the embedded native runtime.\n" +
+                        "· Bounce RE (MIT, © 2026 Zacharias Xenakis), the Rust Standard Library (MIT or Apache-2.0) and Rust dependencies — shipped with the embedded Bounce runtime.\n" +
                         "See Third-party components for exact versions and the full inventory; licence texts are available from this page. Original game content and credits are not part of this software list."
                 )
             ),

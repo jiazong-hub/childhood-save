@@ -11,7 +11,9 @@ object GameRuntimes {
     const val FLASH_RUFFLE = "flash-ruffle"
     const val NATIVE_ROADRASH_V1 = "native-roadrash-v1"
     const val NATIVE_ROADRASH_ENTRY = "game/ROADRASH/ROADRASH.EXE"
+    const val NATIVE_BOUNCE_V1 = "native-bounce-v1"
+    const val NATIVE_BOUNCE_ENTRY = "game/bounce-runtime.json"
 
-    val native: Set<String> = setOf(NATIVE_ROADRASH_V1)
+    val native: Set<String> = setOf(NATIVE_ROADRASH_V1, NATIVE_BOUNCE_V1)
     val supported: Set<String> = setOf(WEB_JS, FLASH_RUFFLE) + native
 }

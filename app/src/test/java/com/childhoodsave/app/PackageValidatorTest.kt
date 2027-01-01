@@ -88,6 +88,35 @@ class PackageValidatorTest {
     }
 
     @Test
+    fun `bounce runtime accepts its shell marker and nothing else`() {
+        val bounceManifest = """
+            {
+              "schemaVersion": 1,
+              "gameId": "bounce",
+              "version": "1.0.0",
+              "versionCode": 10000,
+              "runtime": {
+                "id": "native-bounce-v1",
+                "entry": "game/bounce-runtime.json"
+              }
+            }
+        """.trimIndent()
+        val file = pkg(
+            "manifest.json" to bounceManifest.toByteArray(),
+            "game/bounce-runtime.json" to """{"runtime":"native-bounce-v1"}""".toByteArray()
+        )
+        val v = validate(file, "bounce")
+        assertEquals("game/bounce-runtime.json", v.entry)
+
+        val wrongEntry = bounceManifest.replace("bounce-runtime.json", "Bounce.jar")
+        val bad = pkg(
+            "manifest.json" to wrongEntry.toByteArray(),
+            "game/Bounce.jar" to byteArrayOf(1)
+        )
+        assertThrows(IllegalArgumentException::class.java) { validate(bad, "bounce") }
+    }
+
+    @Test
     fun `native libraries are never accepted as package data`() {
         val file = pkg(
             "manifest.json" to manifest.toByteArray(),

@@ -15,7 +15,7 @@ import android.widget.ScrollView
 /** 设置之外、仍在启动器内部展示的说明页面。 */
 enum class SubPage {
     ABOUT, PRIVACY, LICENSE, HELP, GPL3, APACHE2, RUFFLE_MIT,
-    ROADRASH_RUNTIME_LICENSES, THIRD_PARTY
+    ROADRASH_RUNTIME_LICENSES, BOUNCE_RUNTIME_LICENSES, THIRD_PARTY
 }
 
 internal fun MainActivity.openSubPage(page: SubPage) {
@@ -47,6 +47,8 @@ private fun MainActivity.renderSubPage(back: Boolean) {
         SubPage.RUFFLE_MIT -> documentPageView("Ruffle MIT License", "legal/RUFFLE-MIT.txt")
         SubPage.ROADRASH_RUNTIME_LICENSES ->
             documentPageView(tr("内嵌原生运行时许可"), "legal/ROADRASH-RUNTIME-LICENSES.txt")
+        SubPage.BOUNCE_RUNTIME_LICENSES ->
+            documentPageView(tr("Bounce RE 许可"), "legal/BOUNCE-RUNTIME-LICENSES.txt")
         SubPage.THIRD_PARTY -> documentPageView(tr("第三方组件说明"), "legal/THIRD_PARTY.md")
     }
     content.removeAllViews()
@@ -227,6 +229,13 @@ private fun MainActivity.licensePageView(): View = subPageScaffold(tr("版权与
         col,
         actionButton(tr("内嵌原生运行时许可全文"), filled = false) {
             openSubPage(SubPage.ROADRASH_RUNTIME_LICENSES)
+        },
+        8f, 0f
+    )
+    add(
+        col,
+        actionButton(tr("Bounce RE 许可"), filled = false) {
+            openSubPage(SubPage.BOUNCE_RUNTIME_LICENSES)
         },
         8f, 0f
     )

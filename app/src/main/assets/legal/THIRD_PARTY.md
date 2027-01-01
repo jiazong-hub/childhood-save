@@ -37,11 +37,19 @@
 - 引擎内静态链接：stb v1.26（MIT 或 Public Domain）、FreeType `2.13.3`（FTL）、libjpeg-turbo `3.1.4.1`（IJG / BSD-3-Clause）、Wine Wingdings（LGPL-2.1-or-later）。
 - 游戏数据与控件素材由独立 `.csgame` 数据包提供；数据包不包含任何 `.so` 原生库。
 
+## 内嵌原生运行时（Bounce RE）
+
+- 引擎库：`libbounce_android.so`（`lib/arm64-v8a/`），基于 `Xarishark/bounce-re` 提交 `0fddc60`；Bounce RE 源码为 MIT License（Copyright (c) 2026 Zacharias Xenakis）。
+- 平台依赖：复用上文 SDL3 `3.4.8`（`libSDL3.so`，zlib 许可）；不依赖 `libc++_shared.so`。
+- 原生库静态链接 Rust Standard Library（MIT 或 Apache-2.0）与 Rust crate 依赖；许可清单和全文见 `assets/legal/BOUNCE-RUNTIME-LICENSES.txt`。
+- 原版 `Bounce.jar` 由玩家自行导入，只保存在应用私有存储；启动器 APK 和 `.csgame` 外壳均不包含原版美术、音频、关卡或 JAR。
+
 ## 许可证全文
 
 - Apache License 2.0：应用内“Apache License 2.0”页，以及 `assets/legal/APACHE-2.0.txt`。
 - Ruffle 的 MIT 许可：应用内“Ruffle MIT License”页，以及 `assets/legal/RUFFLE-MIT.txt`。
 - GNU GPL v3.0：应用内“GNU General Public License v3.0”页，以及 `assets/legal/GPL-3.0.txt`。
 - 内嵌原生运行时第三方许可：应用内“内嵌原生运行时许可”页，以及 `assets/legal/ROADRASH-RUNTIME-LICENSES.txt`。
+- Bounce RE 许可：应用内“Bounce RE 许可”页，以及 `assets/legal/BOUNCE-RUNTIME-LICENSES.txt`。
 
 具体游戏中的原作者名称、游戏素材与作品权利见各自数据包及详情页署名，不列入本软件组件清单。

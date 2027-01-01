@@ -80,6 +80,9 @@ object PackageValidator {
                 // runtime; no executable is extracted from the ZIP. The registry reads
                 // this exact directory, so validation and launch use one constant.
                 GameRuntimes.NATIVE_ROADRASH_V1 -> entry == GameRuntimes.NATIVE_ROADRASH_ENTRY
+                // Bounce ships as a runtime shell only: the player imports their own
+                // Bounce.jar on first play, so the package just carries the marker.
+                GameRuntimes.NATIVE_BOUNCE_V1 -> entry == GameRuntimes.NATIVE_BOUNCE_ENTRY
                 else -> false
             }
         ) { trf("入口文件与运行时不匹配: {0}", entry) }

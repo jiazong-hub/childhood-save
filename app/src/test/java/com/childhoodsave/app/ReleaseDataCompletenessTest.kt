@@ -156,7 +156,7 @@ class ReleaseDataCompletenessTest {
             "root" to File(root, "THIRD_PARTY.md").readText(Charsets.UTF_8)
         )
         for ((where, text) in notices) {
-            for (component in listOf("SDL3", "libc++", "FreeType", "libjpeg-turbo", "stb", "Wingdings")) {
+            for (component in listOf("SDL3", "libc++", "FreeType", "libjpeg-turbo", "stb", "Wingdings", "Bounce")) {
                 assertTrue("$where notice does not mention $component", text.contains(component))
             }
         }
@@ -173,6 +173,29 @@ class ReleaseDataCompletenessTest {
         )) {
             assertTrue("embedded runtime licence file is missing $marker", licences.contains(marker))
         }
+    }
+
+    @Test
+    fun bounceRuntimeLicenceBundleCoversEngineRustAndCrates() {
+        val root = repoRoot()
+        val text = File(
+            root, "app/src/main/assets/legal/BOUNCE-RUNTIME-LICENSES.txt"
+        ).readText(Charsets.UTF_8)
+        for (marker in listOf(
+            "BOUNCE RE — MIT LICENSE",
+            "Copyright (c) 2026 Zacharias Xenakis",
+            "RUST STANDARD LIBRARY",
+            "RUST CRATES LINKED INTO OR USED TO BUILD THE RUNTIME",
+            "embedded-graphics-core 0.4.1",
+            "SDL3 — ZLIB LICENSE",
+            "Copyright (C) 1997-2026 Sam Lantinga"
+        )) {
+            assertTrue("Bounce runtime licence bundle is missing $marker", text.contains(marker))
+        }
+        val licenses = File(root, "app/src/main/assets/legal/THIRD_PARTY.md").readText(Charsets.UTF_8)
+        assertTrue("in-app software notice must mention the Bounce RE runtime", licenses.contains("Bounce RE"))
+        val rootDoc = File(root, "THIRD_PARTY.md").readText(Charsets.UTF_8)
+        assertTrue("root software notice must mention the Bounce RE runtime", rootDoc.contains("Bounce RE"))
     }
 
     private fun valueOf(game: GameInfo, field: String): Any = when (field) {

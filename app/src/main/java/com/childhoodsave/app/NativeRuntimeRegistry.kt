@@ -25,10 +25,30 @@ internal interface NativeRuntime {
 }
 
 internal object NativeRuntimeRegistry {
-    private val runtimes: List<NativeRuntime> = listOf(RoadRashNativeRuntime)
+    private val runtimes: List<NativeRuntime> = listOf(RoadRashNativeRuntime, BounceNativeRuntime)
 
     fun find(runtimeId: String?): NativeRuntime? =
         runtimes.firstOrNull { it.id == runtimeId }
+}
+
+private object BounceNativeRuntime : NativeRuntime {
+    override val id: String = GameRuntimes.NATIVE_BOUNCE_V1
+
+    override fun start(context: Context, gameId: String, manifest: JSONObject) {
+        val gameDir = GameInstaller(context).gameDir(gameId)
+        val marker = File(gameDir, GameRuntimes.NATIVE_BOUNCE_ENTRY)
+        require(marker.isFile) { "Bounce runtime marker is missing" }
+        val jar = BounceJar.file(context, gameId)
+        require(jar.isFile) { "Bounce.jar has not been imported" }
+        BounceJar.validate(jar)
+        val homeRoot = File(context.filesDir, "saves/$gameId").apply { mkdirs() }
+        context.startActivity(
+            Intent(context, BounceGameActivity::class.java)
+                .putExtra(BounceGameActivity.EXTRA_GAME_ID, gameId)
+                .putExtra(BounceGameActivity.EXTRA_HOME_ROOT, homeRoot.absolutePath)
+                .putExtra(BounceGameActivity.EXTRA_JAR_PATH, jar.absolutePath)
+        )
+    }
 }
 
 private object RoadRashNativeRuntime : NativeRuntime {
