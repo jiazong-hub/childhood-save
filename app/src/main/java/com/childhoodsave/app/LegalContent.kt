@@ -83,13 +83,13 @@ object LegalContent {
                 t("四、权限与文件访问", "4. Permissions and file access"),
                 t(
                     "INTERNET 权限：用于上述联网功能。\n" +
-                        "VIBRATE 权限：仅用于游戏内震动反馈（WebView 的 navigator.vibrate()）；不读取或上传任何信息。\n" +
+        "VIBRATE 权限：仅用于游戏内震动反馈（WebView 的 navigator.vibrate() 及内嵌 Bounce 的屏幕按键短震）；不读取或上传任何信息。\n" +
                         "REQUEST_INSTALL_PACKAGES 权限：仅在你确认启动器更新后，将经过校验的 APK 交给 Android 系统安装器，" +
                         "由你在系统界面确认安装；本应用不会静默安装。\n" +
                         "导入、恢复与备份通过系统文件选择器进行，本应用仅能读取你明确选择并授权的文件。" +
                         "本应用不申请存储、相机、麦克风、位置、通讯录等权限。",
                     "INTERNET: used for the online features described above.\n" +
-                        "VIBRATE: used only for in-game vibration feedback (WebView navigator.vibrate()); it reads or uploads no information.\n" +
+        "VIBRATE: used only for in-game vibration feedback (WebView navigator.vibrate() and short pulses for on-screen Bounce keys); it reads or uploads no information.\n" +
                         "REQUEST_INSTALL_PACKAGES: only after you confirm a launcher update does the app hand a verified APK to the Android " +
                         "system installer; you confirm installation in the system UI. The app never installs updates silently.\n" +
                         "Imports, restores and backups use the system file picker; the app can read only files you explicitly select and " +

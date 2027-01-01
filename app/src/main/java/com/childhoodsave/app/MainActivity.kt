@@ -63,7 +63,6 @@ class MainActivity : Activity() {
     private var preparingBackup = false
     private var pendingBackup: ByteArray? = null
     private var pendingUpdate: File? = null
-    private var pendingBounceGameId: String? = null
     private val taskDialogs = LinkedHashSet<TaskProgressDialog>()
     private val tabScrollOffsets = IntArray(4)
     private var refreshingCatalog = false
@@ -961,14 +960,6 @@ class MainActivity : Activity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == REQ_BOUNCE_JAR) {
-            val gameId = pendingBounceGameId
-            pendingBounceGameId = null
-            if (resultCode == RESULT_OK && gameId != null) {
-                data?.data?.let { importBounceJar(gameId, it) }
-            }
-            return
-        }
         if (requestCode == REQ_UPDATE_PERMISSION) {
             val apk = pendingUpdate
             pendingUpdate = null
@@ -1003,10 +994,6 @@ class MainActivity : Activity() {
         val runtimeId = manifest?.optJSONObject("runtime")?.optString("id") ?: GameRuntimes.WEB_JS
         val native = NativeRuntimeRegistry.find(runtimeId)
         if (native != null && manifest != null) {
-            if (runtimeId == GameRuntimes.NATIVE_BOUNCE_V1 && !BounceJar.isReady(this, id)) {
-                requestBounceJar(id)
-                return
-            }
             try {
                 native.start(this, id, manifest)
             } catch (error: Exception) {
@@ -1015,37 +1002,6 @@ class MainActivity : Activity() {
         } else {
             startActivity(Intent(this, GameActivity::class.java).putExtra("gameId", id))
         }
-    }
-
-    /** First play of Bounce: pick the player's own JAR, verify it and start the game. */
-    private fun requestBounceJar(id: String) {
-        pendingBounceGameId = id
-        toast(tr("请选择自己的 Bounce.jar（Nokia 128×128，Bounce 1.9）"))
-        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-            addCategory(Intent.CATEGORY_OPENABLE)
-            type = "*/*"
-        }
-        try {
-            startActivityForResult(intent, REQ_BOUNCE_JAR)
-        } catch (error: Exception) {
-            pendingBounceGameId = null
-            toast(friendlyErrorMessage(error))
-        }
-    }
-
-    private fun importBounceJar(gameId: String, uri: Uri) {
-        Thread {
-            val result = runCatching { BounceJar.importFromUri(this, gameId, uri) }
-            runOnUiThread {
-                if (isFinishing || isDestroyed) return@runOnUiThread
-                result.onSuccess {
-                    toast(tr("Bounce.jar 已导入"))
-                    launchGame(gameId)
-                }.onFailure { error ->
-                    showThemedDialog(tr("无法导入 Bounce.jar"), friendlyErrorMessage(error))
-                }
-            }
-        }.start()
     }
 
     @Deprecated("Deprecated in Java")
@@ -1100,6 +1056,5 @@ class MainActivity : Activity() {
         private const val REQ_BACKUP_EXPORT = 1002
         private const val REQ_BACKUP_IMPORT = 1003
         private const val REQ_UPDATE_PERMISSION = 1004
-        private const val REQ_BOUNCE_JAR = 1005
     }
 }

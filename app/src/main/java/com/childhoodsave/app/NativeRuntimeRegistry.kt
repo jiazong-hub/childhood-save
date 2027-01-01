@@ -36,17 +36,17 @@ private object BounceNativeRuntime : NativeRuntime {
 
     override fun start(context: Context, gameId: String, manifest: JSONObject) {
         val gameDir = GameInstaller(context).gameDir(gameId)
-        val marker = File(gameDir, GameRuntimes.NATIVE_BOUNCE_ENTRY)
-        require(marker.isFile) { "Bounce runtime marker is missing" }
-        val jar = BounceJar.file(context, gameId)
-        require(jar.isFile) { "Bounce.jar has not been imported" }
-        BounceJar.validate(jar)
+        val dataRoot = File(gameDir, GameRuntimes.NATIVE_BOUNCE_DATA_DIR)
+        require(File(gameDir, GameRuntimes.NATIVE_BOUNCE_ENTRY).isFile) {
+            "Bounce game data is incomplete"
+        }
+        require(dataRoot.isDirectory) { "Bounce game data is missing" }
         val homeRoot = File(context.filesDir, "saves/$gameId").apply { mkdirs() }
         context.startActivity(
             Intent(context, BounceGameActivity::class.java)
                 .putExtra(BounceGameActivity.EXTRA_GAME_ID, gameId)
                 .putExtra(BounceGameActivity.EXTRA_HOME_ROOT, homeRoot.absolutePath)
-                .putExtra(BounceGameActivity.EXTRA_JAR_PATH, jar.absolutePath)
+                .putExtra(BounceGameActivity.EXTRA_DATA_ROOT, dataRoot.absolutePath)
         )
     }
 }

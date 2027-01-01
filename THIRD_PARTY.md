@@ -39,7 +39,7 @@
 
 - 位置：`app/src/main/jniLibs/arm64-v8a/libbounce_android.so`（Bounce RE 原生移植引擎，基于 [Xarishark/bounce-re](https://github.com/Xarishark/bounce-re) 提交 `0fddc60`；本仓库使用的提交为本地开发分支）；SDL3 与 `libSDL3.so` 复用上文的 SDL3 `3.4.8` / `SDL3-3.4.8.aar`，不新增平台运行库。
 - Bounce RE 源码：MIT License，Copyright (c) 2026 Zacharias Xenakis。原生库静态链接 Rust Standard Library（MIT 或 Apache-2.0，Copyright 各 Rust 贡献者）及 Rust crate 依赖（Cargo.lock 锁定版本的 MIT / Apache-2.0 / BSD / zlib / Unicode 等许可）。
-- 游戏数据与 JAR：Bounce RE 本身不含任何原版资源；玩家在首次游玩时用系统文件选择器导入自己的 `Bounce.jar`，文件只保存在应用私有存储 `files/saves/<gameId>/`，不随 APK 或 `.csgame` 外壳分发。
+- 游戏数据：Bounce RE 本身不含任何原版资源；启动器 APK 与内嵌原生库也不包含原版资源。独立的 Bounce `.csgame` 数据包提供安装即玩的已解包游戏资源（画面、关卡、音效与文本），不再需要玩家导入 JAR。
 - 许可全文与 Rust 依赖清单：`app/src/main/assets/legal/BOUNCE-RUNTIME-LICENSES.txt`，以及应用内“Bounce RE 许可”页。
 
 ### 许可文本位置

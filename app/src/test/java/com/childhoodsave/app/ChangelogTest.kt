@@ -100,15 +100,17 @@ class ChangelogTest {
         val current = entries.first().changes
         assertEquals(
             listOf(
-                "新增 Bounce 原生游戏：首次游玩选择自己的 Bounce.jar，游戏在独立进程中运行",
-                "Bounce 支持竖屏触控条与后台自动保存，切到后台或退出后可继续上次进度"
+                "新增 Bounce 原生游戏：数据包直接包含解包后的游戏资源，安装后即可游玩，游戏在独立进程中运行",
+                "Bounce 改用通用模式触控：保留方向键与 OK，左上角返回、右上角震动与键盘开关；数字键盘可输入原版作弊码",
+                "主操作键按下触发 12ms 短震（左上与右上开关不触发），切到后台或退出时自动保存进度"
             ),
             current["zh"]
         )
         assertEquals(
             listOf(
-                "Added the native Bounce game: choose your own Bounce.jar on first play, with the game running in its own process",
-                "Bounce adds portrait touch controls and saves progress when sent to the background, so you can continue where you left off"
+                "Added the native Bounce game: its data package now carries the unpacked game directly, so it is ready to play after install and runs in its own process",
+                "Bounce now uses generic-mode controls: D-pad and OK, Back in the top-left, and vibration and keyboard switches in the top-right; the numeric keyboard enters the original cheat codes",
+                "Main keys give a 12ms short vibration (the top-left and top-right switches do not), and progress is saved automatically when sent to the background or closed"
             ),
             current["en"]
         )

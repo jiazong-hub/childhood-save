@@ -4,9 +4,11 @@ BOUNCE RE RUNTIME — LICENCE NOTICES
 This file covers the embedded Bounce RE native runtime library
 (libbounce_android.so) shipped with Childhood Save. It was built from
 https://github.com/Xarishark/bounce-re (local commit
-0fddc600dff0067836bb639f23bb45e0e541c1b1). The player-supplied
-Bounce.jar and the original Bounce game's art, levels, sounds and text
-are not part of the launcher APK or this native library.
+0fddc600dff0067836bb639f23bb45e0e541c1b1; a later local development
+branch adds Android touch controls and packaged-data loading). The
+original Bounce game's art, levels, sounds and text are distributed in
+the separate Bounce data package (.csgame), not in the launcher APK or
+this native library.
 
 1. BOUNCE RE — MIT LICENSE
 ------------------------------------------------------------------------
@@ -32,8 +34,9 @@ SOFTWARE.
 
 This licence covers the port's source code only. The original Bounce game
 (2002) and its art, music and text belong to their respective owners. This
-includes the original game icon displayed in the README. Players supply
-their own copy of the game.
+includes the original game icon displayed in the README. The game data
+distributed separately in the Bounce .csgame package remains subject to
+the original game's terms.
 
 2. RUST STANDARD LIBRARY AND RUST COMPILER RUNTIME
 ------------------------------------------------------------------------

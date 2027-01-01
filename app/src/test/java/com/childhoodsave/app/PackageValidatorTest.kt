@@ -88,7 +88,7 @@ class PackageValidatorTest {
     }
 
     @Test
-    fun `bounce runtime accepts its shell marker and nothing else`() {
+    fun `bounce runtime requires its unpacked data entry and accepts only that path`() {
         val bounceManifest = """
             {
               "schemaVersion": 1,
@@ -97,21 +97,21 @@ class PackageValidatorTest {
               "versionCode": 10000,
               "runtime": {
                 "id": "native-bounce-v1",
-                "entry": "game/bounce-runtime.json"
+                "entry": "game/data/levels/J2MElvl.001"
               }
             }
         """.trimIndent()
         val file = pkg(
             "manifest.json" to bounceManifest.toByteArray(),
-            "game/bounce-runtime.json" to """{"runtime":"native-bounce-v1"}""".toByteArray()
+            "game/data/levels/J2MElvl.001" to byteArrayOf(1, 2, 3)
         )
         val v = validate(file, "bounce")
-        assertEquals("game/bounce-runtime.json", v.entry)
+        assertEquals("game/data/levels/J2MElvl.001", v.entry)
 
-        val wrongEntry = bounceManifest.replace("bounce-runtime.json", "Bounce.jar")
+        val wrongEntry = bounceManifest.replace("J2MElvl.001", "Bounce.jar")
         val bad = pkg(
             "manifest.json" to wrongEntry.toByteArray(),
-            "game/Bounce.jar" to byteArrayOf(1)
+            "game/data/levels/Bounce.jar" to byteArrayOf(1)
         )
         assertThrows(IllegalArgumentException::class.java) { validate(bad, "bounce") }
     }

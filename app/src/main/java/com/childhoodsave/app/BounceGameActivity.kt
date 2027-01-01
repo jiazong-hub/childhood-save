@@ -9,36 +9,33 @@ import kotlin.system.exitProcess
 
 /**
  * Embedded Bounce RE runtime. The library (`libbounce_android.so`) and SDL3 live in
- * the launcher APK; the player's own Bounce.jar stays in `files/saves/<gameId>/`.
- * Paths are passed as SDL arguments because SDL_getenv reads a snapshot that
- * Java-side setenv calls do not reliably reach.
+ * the launcher APK. The unpacked game data comes from the installed Bounce package
+ * (`files/games/<gameId>/game/data`); the per-game home folder keeps saves, logs
+ * and settings. Paths are passed as SDL arguments because SDL_getenv reads a snapshot
+ * that Java-side setenv calls do not reliably reach.
  */
 class BounceGameActivity : SDLActivity() {
     private var homeRoot = ""
-    private var jarPath = ""
+    private var dataRoot = ""
     private var playtime: PlaytimeSession? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val gameId = intent.getStringExtra(EXTRA_GAME_ID)
         val home = intent.getStringExtra(EXTRA_HOME_ROOT)
-        val jar = intent.getStringExtra(EXTRA_JAR_PATH)
+        val data = intent.getStringExtra(EXTRA_DATA_ROOT)
         val homeDir = home?.let(::File)
-        val jarFile = jar?.let(::File)
-        if (gameId.isNullOrBlank() || homeDir == null || jarFile == null ||
-            !homeDir.isDirectory || !jarFile.isFile
+        val dataDir = data?.let(::File)
+        if (gameId.isNullOrBlank() || homeDir == null || dataDir == null ||
+            !homeDir.isDirectory || !dataDir.isDirectory
         ) {
             Log.e(TAG, "Missing Bounce runtime paths")
             finish()
             return
         }
-        if (runCatching { BounceJar.validate(jarFile) }.isFailure) {
-            Log.e(TAG, "Invalid Bounce.jar")
-            finish()
-            return
-        }
         homeRoot = homeDir.absolutePath
-        jarPath = jarFile.absolutePath
+        dataRoot = dataDir.absolutePath
         playtime = PlaytimeSession(gameId, applicationContext)
+        BounceHaptics.attach(applicationContext)
         super.onCreate(savedInstanceState)
     }
 
@@ -46,7 +43,7 @@ class BounceGameActivity : SDLActivity() {
 
     override fun getArguments(): Array<String> = arrayOf(
         "--home", homeRoot,
-        "--game", jarPath
+        "--data", dataRoot
     )
 
     override fun setOrientationBis(width: Int, height: Int, resizable: Boolean, hint: String?) {
@@ -76,7 +73,7 @@ class BounceGameActivity : SDLActivity() {
     companion object {
         const val EXTRA_GAME_ID = "gameId"
         const val EXTRA_HOME_ROOT = "bounce.homeRoot"
-        const val EXTRA_JAR_PATH = "bounce.jarPath"
+        const val EXTRA_DATA_ROOT = "bounce.dataRoot"
         private const val TAG = "BounceRuntime"
     }
 }
