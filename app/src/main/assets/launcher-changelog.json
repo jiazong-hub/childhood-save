@@ -2,6 +2,20 @@
   "schema": 1,
   "changelog": [
     {
+      "versionCode": 27,
+      "version": "0.1.26",
+      "changes": {
+        "zh": [
+          "新增 Bounce 原生游戏：首次游玩选择自己的 Bounce.jar，游戏在独立进程中运行",
+          "Bounce 支持竖屏触控条与后台自动保存，切到后台或退出后可继续上次进度"
+        ],
+        "en": [
+          "Added the native Bounce game: choose your own Bounce.jar on first play, with the game running in its own process",
+          "Bounce adds portrait touch controls and saves progress when sent to the background, so you can continue where you left off"
+        ]
+      }
+    },
+    {
       "versionCode": 26,
       "version": "0.1.25",
       "changes": {

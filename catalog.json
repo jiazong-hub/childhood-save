@@ -972,6 +972,78 @@
           "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/nokia-3310-pairs-ii-cover.png"
         }
       }
+    },
+    {
+      "id": "bounce",
+      "title": "Bounce",
+      "subtitle": "蹦球 · 11关",
+      "platform": "J2ME",
+      "year": 2002,
+      "version": "1.0.0",
+      "versionCode": 1,
+      "description": "Nokia 于 2002 年推出的 J2ME 平台动作游戏：操控有弹性的红色小球在 11 个关卡中滚动、跳跃，吃齐圆环打开出口。",
+      "author": "Nokia",
+      "base": "Xarishark/bounce-re",
+      "controls": "Android 触控：D-pad 左右滚动，上或 OK 跳跃，OK 确认，MENU 暂停/返回。键盘：方向键或 WASD 移动，上/空格/Enter 跳跃，Esc/Tab 菜单。手柄：方向键或左摇杆移动，A 跳跃/确认，B/Start 菜单。",
+      "hasSave": true,
+      "intro": "《Bounce》是 Nokia 于 2002 年推出的 J2ME 平台动作游戏。玩家操控一颗有弹性的红色小球，在由砖块、管道和水面组成的关卡中滚动、跳跃，避开尖刺并找到出口。\n\n每一关都散落着若干圆环，吃齐后出口才会打开。途中还有充气与放气装置，能让小球变大浮过水面或恢复原形；弹跳、加速和重力机关带来不同的通过方式。游戏共 11 个关卡，并记录最高分与最佳关卡。",
+      "highlights": [
+        "原版 11 个关卡：吃齐每关的圆环才会打开出口，砖墙、管道与水面组成不同的前进路线。",
+        "会变大变小的弹跳球：充气后足够大就能浮在水面，放气恢复原形；利用弹力、加速与重力机关通过障碍。",
+        "原版像素画面与三种经典铃声提示音，保留原版的视觉与声音风格。",
+        "Android 竖屏触控：画面下方有方向键、OK 与 MENU；键盘和手柄也可用。",
+        "原版 RMS 存档：进度、最佳关卡和最高分保存在本机；切到后台或退出时也会保存，下次可从 Continue 继续。"
+      ],
+      "locales": {
+        "en": {
+          "title": "Bounce",
+          "subtitle": "Bounce · 11 levels",
+          "description": "A J2ME platformer released by Nokia in 2002: guide a bouncy red ball through 11 levels, rolling and jumping to collect every ring and open the exit.",
+          "intro": "Bounce is a J2ME platformer released by Nokia in 2002. The player guides a bouncy red ball through levels built from bricks, pipes and water, rolling and jumping past spikes to find the exit.\n\nEach level contains several rings; collecting them all opens the exit. Inflator and deflator devices let the ball grow big enough to float across water or shrink back to normal, while bounce pads, speed boosts and gravity switches offer different ways through. The game has 11 levels and records a high score and best level.",
+          "controls": "Android touch: roll with the D-pad left/right, jump with Up or OK, confirm with OK, and pause or go back with MENU. Keyboard: arrows or WASD move, Up/Space/Enter jumps, Esc/Tab opens the menu. Gamepad: D-pad or left stick moves, A jumps or confirms, and B/Start opens the menu.",
+          "highlights": [
+            "All 11 original levels: collect every ring to open the exit, with routes built from bricks, pipes and water.",
+            "A ball that grows and shrinks: inflate it to float on water, deflate it back, and use bounce pads, speed boosts and gravity switches to get through.",
+            "Original pixel art and three classic ringtone-style sound cues, keeping the original look and sound.",
+            "Android portrait touch controls: a D-pad, OK and MENU below the picture, with keyboard and gamepad support too.",
+            "Original RMS saves: progress, best level and high score stay on the device; the game also saves when hidden or closed, so Continue picks it up next time."
+          ]
+        },
+        "zh-CN": {
+          "title": "Bounce"
+        }
+      },
+      "changelog": [
+        {
+          "versionCode": 1,
+          "version": "1.0.0",
+          "changes": {
+            "zh": [
+              "首个正式版本：完整初代 Bounce 的 11 个关卡与原版画面、音效，加入竖屏触控、后台存档与 Android 原生运行。"
+            ],
+            "en": [
+              "First stable release: the complete original 11-level Bounce with its original visuals and sounds, plus portrait touch controls, background saving and native Android support."
+            ]
+          }
+        }
+      ],
+      "download": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/bounce-1.0.0/bounce-1.0.0.csgame",
+        "bytes": 7974,
+        "sha256": "7258e2b2fd9ebf05e069e3d0f1e3dbd8b162362311d5418fc5732fcff90f49ee",
+        "minLauncherVersionCode": 27,
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/bounce-1.0.0.csgame"
+        }
+      },
+      "coverAsset": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/bounce-1.0.0/bounce-cover.png",
+        "bytes": 9213,
+        "sha256": "720b283cae664997c137808b63144dece6df00e68bbf4596406185a2dc5ab0cd",
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/bounce-cover.png"
+        }
+      }
     }
   ]
 }

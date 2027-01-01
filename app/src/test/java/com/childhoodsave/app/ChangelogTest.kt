@@ -95,24 +95,20 @@ class ChangelogTest {
         val entries = Changelog.parseRoot(file.readText(Charsets.UTF_8))
         assertTrue(entries.size >= 2)
         assertEquals(entries.map { it.versionCode }.sortedDescending(), entries.map { it.versionCode })
-        assertEquals(26, entries.first().versionCode)
-        assertEquals("0.1.25", entries.first().version)
+        assertEquals(27, entries.first().versionCode)
+        assertEquals("0.1.26", entries.first().version)
         val current = entries.first().changes
         assertEquals(
             listOf(
-                "新增原生运行时支持，首款游戏为暴力摩托；数据包只包含游戏数据与控件素材",
-                "数据包解压上限提高到 1 GiB",
-                "原生游戏记录游玩时长，设置与存档保存在游戏独立目录",
-                "原生游戏改用独立进程运行，退出后返回启动器更稳定"
+                "新增 Bounce 原生游戏：首次游玩选择自己的 Bounce.jar，游戏在独立进程中运行",
+                "Bounce 支持竖屏触控条与后台自动保存，切到后台或退出后可继续上次进度"
             ),
             current["zh"]
         )
         assertEquals(
             listOf(
-                "Native runtime support, starting with Road Rash; data packages carry only game data and touch-control artwork",
-                "Raised the .csgame uncompressed size limit to 1 GiB",
-                "Native games now record playtime, with settings and saves kept in per-game folders",
-                "Native games now run in their own process, so returning to the launcher after a game stays reliable"
+                "Added the native Bounce game: choose your own Bounce.jar on first play, with the game running in its own process",
+                "Bounce adds portrait touch controls and saves progress when sent to the background, so you can continue where you left off"
             ),
             current["en"]
         )
