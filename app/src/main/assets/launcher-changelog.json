@@ -6,20 +6,14 @@
       "version": "0.1.26",
       "changes": {
         "zh": [
-          "新增 Web 游戏通用退出桥：游戏自己的退出按钮可在完成确认和保存后直接返回启动器，不再需要先按系统返回键",
-          "系统返回键仍打开启动器暂停菜单；未接入退出桥的旧 Web 游戏及原生运行时的行为保持不变",
-          "Web 与 Flash 游戏运行期间保持屏幕常亮，不再因系统空闲自动熄屏；退出或切到后台后恢复正常休眠",
-          "新增 Bounce 原生游戏：数据包直接包含解包后的游戏资源，安装后即可游玩，游戏在独立进程中运行",
-          "Bounce 改用通用模式触控：保留方向键与 OK，左上角返回、右上角震动与键盘开关；数字键盘可输入原版作弊码",
-          "主操作键按下触发 12ms 短震（左上与右上开关不触发），切到后台或退出时自动保存进度"
+          "新增 Web 游戏通用退出桥",
+          "Web 与 Flash 游戏运行期间保持屏幕常亮，不再因系统空闲自动熄屏",
+          "新增 Bounce 原生运行时支持"
         ],
         "en": [
-          "Added a generic exit bridge for web games: a game's own Quit action can now return to the launcher after its normal confirmation and save flow, without going through the system Back button",
-          "System Back still opens the launcher pause menu; existing web games that do not call the bridge and all native runtimes keep their current behavior",
-          "Web and Flash games keep the screen on while running, preventing automatic idle sleep; normal sleep behavior returns after exiting or switching away",
-          "Added the native Bounce game: its data package now carries the unpacked game directly, so it is ready to play after install and runs in its own process",
-          "Bounce now uses generic-mode controls: D-pad and OK, Back in the top-left, and vibration and keyboard switches in the top-right; the numeric keyboard enters the original cheat codes",
-          "Main keys give a 12ms short vibration (the top-left and top-right switches do not), and progress is saved automatically when sent to the background or closed"
+          "Added a generic exit bridge for web games",
+          "Web and Flash games keep the screen on while running, preventing automatic idle sleep",
+          "Added native Bounce runtime support"
         ]
       }
     },
