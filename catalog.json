@@ -1042,6 +1042,217 @@
           "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/bounce-cover.png"
         }
       }
+    },
+    {
+      "id": "beach-head-2002",
+      "title": "抢滩登陆2002",
+      "subtitle": "经典固定炮台街机射击 · 2002",
+      "platform": "PC",
+      "year": 2002,
+      "version": "1.0.10",
+      "versionCode": 10010,
+      "description": "Digital Fusion 开发、Infogrames 于 2002 年发行的固定炮台街机射击游戏。玩家在滩头炮位上迎击步兵、装甲车辆、直升机与战机，守住海滩。",
+      "author": "Digital Fusion / Infogrames",
+      "base": "vitran96/open-beach-head-2002",
+      "controls": "触控瞄准与开火：在中央舞台空白处滑动瞄准，按住右下 FIRE 开火；右下角切换武器，左下角单排选择手枪、导弹、照明弹、飞机。\n\n侧边栏：左侧从上到下为无限弹药、无限护盾、直接通关；右侧从上到下为退出本局（原版 ESC）、暂停/继续、声音、震动。按钮显示真实状态，触觉反馈可关闭。",
+      "hasSave": true,
+      "giteeMirror": "https://gitee.com/jiazong-hub/childhood-save-mirror/releases/download/beach-head-2002-1.0.10/beach-head-2002-1.0.10.csgame",
+      "intro": "《抢滩登陆2002》（Beach Head 2002）是 Digital Fusion 开发、Infogrames 于 2002 年发行的固定炮台街机射击游戏，也是 1983 年《Beach Head》的现代重制。\n\n玩家守在海滩炮位上，迎击从海面、陆地与空中逼近的步兵、装甲车辆、直升机和战机。武器、弹药、护盾与敌军波次构成了紧凑的街机式攻防。",
+      "highlights": [
+        "原版关卡、武器、敌军波次与夜间战斗",
+        "保留原版画面、过场、音乐与音效",
+        "针对Android 触屏操控优化：滑动瞄准、按住 FIRE 开火、随时切换武器，侧栏可暂停、调节声音与震动并使用作弊功能",
+        "已开启Hor+ 适配宽屏，HiDPI 按设备像素渲染 3D 场景、准星与 HUD"
+      ],
+      "locales": {
+        "en": {
+          "title": "Beach Head 2002",
+          "subtitle": "Classic fixed-gun arcade shooter · 2002",
+          "description": "Developed by Digital Fusion and published by Infogrames in 2002, this fixed-gun arcade shooter puts you at a beach bunker against advancing infantry, armor, helicopters and aircraft.",
+          "intro": "Beach Head 2002 is a fixed-gun arcade shooter developed by Digital Fusion and published by Infogrames in 2002, and a modern remake of the 1983 game Beach Head.\n\nYou hold a beachfront gun position against waves of infantry, armored vehicles, helicopters and aircraft arriving by sea, land and air. Weapons, ammunition, shields and enemy waves form a tight arcade defence.",
+          "controls": "Touch aim and fire: slide on the empty central stage to aim and hold FIRE at the lower right to shoot. Switch weapons at the lower right; choose pistol, missile, flare or bomber from the single row at the lower left.\n\nSide bars: the left bar holds infinite ammo, infinite shield and clear enemies from top to bottom; the right bar holds end round (original ESC), pause/resume, sound and vibration. Buttons show their real state, and haptics can be turned off.",
+          "highlights": [
+            "Original levels, weapons, enemy waves and night battles",
+            "Original visuals, cutscenes, music and sound",
+            "Android touch-control optimisation: slide to aim, hold FIRE to shoot and switch weapons anytime; side bars give quick access to pause, sound, vibration and cheats",
+            "Hor+ widescreen support enabled; HiDPI renders the 3D scene, crosshair and HUD at device pixel resolution"
+          ]
+        },
+        "zh-CN": {
+          "title": "抢滩登陆2002"
+        }
+      },
+      "changelog": [
+        {
+          "versionCode": 10010,
+          "version": "1.0.10",
+          "changes": {
+            "zh": [
+              "调整游戏详情看点文案：明确 Android 触屏操控优化，以及 Hor+ 适配宽屏与 HiDPI 按设备像素渲染 3D 场景、准星和 HUD。"
+            ],
+            "en": [
+              "Refined the game-detail highlights: clearer wording for Android touch-control optimisation, Hor+ widescreen support and HiDPI device-pixel rendering of the 3D scene, crosshair and HUD."
+            ]
+          }
+        },
+        {
+          "versionCode": 10009,
+          "version": "1.0.9",
+          "changes": {
+            "zh": [
+              "更新游戏详情文案：看点精简为 4 条，更侧重游戏特色；操作说明按“触控瞄准与开火”“侧边栏”分段显示。",
+              "玩法、界面、版本功能与存档均未改变。"
+            ],
+            "en": [
+              "Refreshed the game details copy: four concise feature highlights, and controls split into separate Touch aim and fire and Side bars paragraphs.",
+              "Gameplay, UI behaviour, version features and saves are unchanged."
+            ]
+          }
+        },
+        {
+          "versionCode": 10008,
+          "version": "1.0.8",
+          "changes": {
+            "zh": [
+              "游戏内退出已接入启动器：在原版主菜单选择退出并播放完退出画面后，如果运行在支持通用退出桥的启动器中，会自动结束本游戏并返回启动器。",
+              "普通浏览器或不支持退出桥的旧启动器保持原行为；触控界面的“退出本局/ESC”仍只结束当前一局并回到原版主菜单。"
+            ],
+            "en": [
+              "Wired the game's own Quit to the launcher: after choosing Quit in the original main menu and playing the exit card, a supporting launcher host is asked to close this game and return to the launcher.",
+              "Plain browsers and older launchers without the bridge keep the old behaviour; the touch End round/ESC control still only ends the round and returns to the original menu."
+            ]
+          }
+        },
+        {
+          "versionCode": 10007,
+          "version": "1.0.7",
+          "changes": {
+            "zh": [
+              "补全初始 0° 视角的地面修复：对 TerrainClose10/11 的公共边也采用 4 texel 窄带融合，炮台附近低头可见的竖线已消除；四个方向的地面接缝现已全部处理。",
+              "地形边缘钳制保持不变；本次只调整贴图边缘过渡，不改变关卡、操作、布局和存档。"
+            ],
+            "en": [
+              "Completed the initial 0-degree ground fix: the TerrainClose10/11 shared edge now also gets a four-texel narrow blend, removing the vertical line visible near the gun emplacement when looking down; all four central ground seams are now treated.",
+              "Terrain edge clamping remains unchanged; only texture-edge transitions changed. Levels, controls, layout and saves are unchanged."
+            ]
+          }
+        },
+        {
+          "versionCode": 10006,
+          "version": "1.0.6",
+          "changes": {
+            "zh": [
+              "继续修复其余三个方向（90°、180°、270°）的地面拼接竖线：对中央地形相邻贴图的三条公共边做窄带融合，四个方向的中央地面接缝均已消除。",
+              "地形边缘钳制保持不变；本次只调整地形贴图边缘的过渡，不改变关卡、操作、布局和存档。"
+            ],
+            "en": [
+              "Fixed the remaining ground seams in the other three cardinal directions (90, 180 and 270 degrees): three shared edges of the central terrain pictures now get a narrow blend, so the central ground is clean in all four directions.",
+              "The terrain edge clamp remains; only the texture-edge transitions changed. Levels, controls, layout and saves are unchanged."
+            ]
+          }
+        },
+        {
+          "versionCode": 10005,
+          "version": "1.0.5",
+          "changes": {
+            "zh": [
+              "修复地形中央和天空左侧的拼接竖线：地形贴图改为在边缘钳制采样，天空侧壁贴图边界做了窄带融合，明显接缝已消除。",
+              "这是对原版已有接缝的有意修正，不改变关卡、操作、布局和存档。"
+            ],
+            "en": [
+              "Fixed the visible vertical seams in the centre terrain and the left sky: terrain textures now clamp at their edges and the sky-cylinder seam gets a narrow edge blend, so the seams are no longer visible.",
+              "This intentionally cleans up seams present in the original; levels, controls, layout and saves are unchanged."
+            ]
+          }
+        },
+        {
+          "versionCode": 10004,
+          "version": "1.0.4",
+          "changes": {
+            "zh": [
+              "左右黑条改为只按按钮加两侧各 8px 的最小等宽宽度；左右摄像头安全区不再计入栏宽。参考手机上两栏由 121px 缩到 72px，中央 Hor+ 舞台由 673×412 扩为居中的 771×412，HUD 仍留在舞台内。",
+              "按最终要求忽略侧边挖孔/摄像头安全区：左栏按钮会更靠近外缘，在存在侧边摄像头的实体设备上可能被遮挡或更难点击。13 键布局、A/R 移除、原版 Options、红框武器排、FIRE/切换键和游戏内退出语义不变。"
+            ],
+            "en": [
+              "The side bars now use only the common button size plus 8px margins on each side; left/right camera-safe insets no longer contribute to bar width. On the reference phone each bar narrows from 121px to 72px and the centred Hor+ stage widens from 673x412 to 771x412, with the HUD still inside it.",
+              "By final owner decision the side camera/cutout safe area is ignored: bar controls sit closer to the outer edges and may be obscured or harder to use on physical devices with a side camera cutout. The 13-button layout, A/R removal, original Options, red-box weapon row, FIRE/switch and in-game exit semantics are unchanged."
+            ]
+          }
+        },
+        {
+          "versionCode": 10003,
+          "version": "1.0.3",
+          "changes": {
+            "zh": [
+              "触控战斗界面改为左右等宽、刚好容纳按钮的黑条；游戏画面与 HUD 使用居中的 Hor+ 舞台并保持 HiDPI 设备像素渲染。",
+              "移除屏幕 A/R 按钮；两者继续由原版 Options → Controls 设置并可由触控操作。13 个可见按钮重新布局：左栏无限弹药/无限护盾/直接通关，右栏退出本局/暂停/声音/震动；舞台左下单排手枪/导弹/照明弹/飞机；开火与切换武器保留在舞台右下。",
+              "四颗武器键以中央舞台宽度的固定比例定位，并在不同 DPR 下自动上移以避开底部 HUD；游戏内退出仍结束本局并回原版主菜单。启动器、其版本和菜单 Quit 的宿主退出行为均未改动。"
+            ],
+            "en": [
+              "Touch gameplay now uses equal-width side bars just wide enough for the controls, with the Hor+ stage and HUD centred between them while keeping HiDPI device-pixel rendering.",
+              "The on-screen A/R buttons are removed; both settings remain available on the original touch-accessible Options → Controls page. The 13 visible controls are rearranged: cheats on the left bar, end round/pause/sound/vibration on the right, pistol/missile/flare/bomber in one lower-left stage row, and FIRE/switch stay inside the stage at lower right.",
+              "The weapon row keeps a fixed position relative to the central stage and lifts above the bottom HUD as DPR changes. The in-game exit still ends the round and returns to the original main menu; the launcher, its version and the menu Quit host exit are unchanged."
+            ]
+          }
+        },
+        {
+          "versionCode": 10002,
+          "version": "1.0.2",
+          "changes": {
+            "zh": [
+              "Android/触控打包版打开后自动加载并进入原版 intro，不再显示网页 Start 加载页；桌面浏览器和需要导入游戏文件的构建仍保留 Start。",
+              "触控首次运行默认改为 A 紧、鼠标正常；只对旧的默认组合做一次性迁移，保留其他用户选择。原版 Options → Controls 仍可修改。",
+              "封面改为原版 4:3 intro 的 BEACH HEAD 2002 标题画面。"
+            ],
+            "en": [
+              "Packaged Android/touch launches now load automatically into the original intro without the shell Start page; desktop browsers and no-assets import builds keep Start.",
+              "Fresh touch profiles now default to A tight and mouse normal. Only the legacy default combination migrates once; other user choices remain, and the original Options → Controls screen stays authoritative.",
+              "The cover now uses the original 4:3 BEACH HEAD 2002 intro title frame."
+            ]
+          }
+        },
+        {
+          "versionCode": 10001,
+          "version": "1.0.1",
+          "changes": {
+            "zh": [
+              "新增 HiDPI 渲染：Web/Android 按设备像素比绘制 3D 场景、准星和 HUD，提高高分辨率屏幕上的清晰度；CSS 触控布局、Hor+、安全区和原版菜单保持原样。"
+            ],
+            "en": [
+              "Added HiDPI rendering: Web/Android draw the 3D scene, crosshair and HUD at the device pixel ratio for sharper high-resolution displays; the CSS touch layout, Hor+, safe areas and original menus are unchanged."
+            ]
+          }
+        },
+        {
+          "versionCode": 10000,
+          "version": "1.0.0",
+          "changes": {
+            "zh": [
+              "首个 Android 数据包：完整整合原版内容，加入横屏触屏瞄准、15 个游戏内控件、原版菜单点按与名称输入，并在游戏运行时启用 Hor+ 宽屏视野。"
+            ],
+            "en": [
+              "First Android data package: complete original game content with landscape touch aiming, 15 in-game controls, tappable original menus and name entry, plus Hor+ widescreen play."
+            ]
+          }
+        }
+      ],
+      "download": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/beach-head-2002-1.0.10/beach-head-2002-1.0.10.csgame",
+        "bytes": 28314389,
+        "sha256": "76e6e3e34282cbd3cb91dc4d7e7ba09b42c070b447a0566c7e977958b91d236b",
+        "minLauncherVersionCode": 27,
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/releases/download/beach-head-2002-1.0.10/beach-head-2002-1.0.10.csgame"
+        }
+      },
+      "coverAsset": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/beach-head-2002-1.0.10/beach-head-2002-cover.png",
+        "bytes": 1497514,
+        "sha256": "1ba52370cd5ba8500c46ae224c7430a338b4b158785a788b64234a36fc11aa2c",
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/beach-head-2002-cover.png"
+        }
+      }
     }
   ]
 }
