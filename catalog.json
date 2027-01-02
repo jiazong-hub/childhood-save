@@ -984,15 +984,14 @@
       "description": "Nokia 于 2002 年推出的 J2ME 平台动作游戏：操控有弹性的红色小球在 11 个关卡中滚动、跳跃，吃齐圆环打开出口。",
       "author": "Nokia",
       "base": "Xarishark/bounce-re",
-      "controls": "Android 触控（竖屏通用模式）：方向键左右滚动，上或 OK 跳跃；OK 确认；左上角返回键打开主菜单或返回；右上角为震动开关与数字键盘开关。数字键盘用于输入原版作弊码：7-8-7-8-9-9 解锁选关，7-8-7-8-9-8 开启无敌，作弊开启后 1/3 切换上一关/下一关。主操作键按下带 12ms 短震。桌面键盘：方向键或 WASD 移动，上/空格/Enter 跳跃/确认，Esc 菜单或返回，数字键 0-9 输入作弊码。手柄：方向键或左摇杆移动，A 跳跃/确认，B/Start 菜单。",
+      "controls": "方向键左右滚动，上或 OK 跳跃，OK 确认；左上角返回键打开主菜单或返回；右上角是震动开关和数字键盘开关。打开数字键盘后可输入原版作弊码：7-8-7-8-9-9 解锁选关，7-8-7-8-9-8 开启无敌；作弊开启后按 1 或 3 切换上一关或下一关。",
       "hasSave": true,
       "intro": "《Bounce》是 Nokia 于 2002 年推出的 J2ME 平台动作游戏。玩家操控一颗有弹性的红色小球，在由砖块、管道和水面组成的关卡中滚动、跳跃，避开尖刺并找到出口。\n\n每一关都散落着若干圆环，吃齐后出口才会打开。途中还有充气与放气装置，能让小球变大浮过水面或恢复原形；弹跳、加速和重力机关带来不同的通过方式。游戏共 11 个关卡，并记录最高分与最佳关卡。",
       "highlights": [
-        "原版 11 个关卡：吃齐每关的圆环才会打开出口，砖墙、管道与水面组成不同的前进路线。",
-        "会变大变小的弹跳球：充气后足够大就能浮在水面，放气恢复原形；利用弹力、加速与重力机关通过障碍。",
-        "原版像素画面与三种经典铃声提示音，保留原版的视觉与声音风格。",
-        "Android 竖屏通用模式触控：方向键、OK、返回、震动开关与数字键盘开关；数字键盘可输入原版作弊码，主操作键带 12ms 短震；键盘和手柄也可用。",
-        "数据包直接包含已解包的游戏资源，安装后无需再导入文件即可离线游玩；原版 RMS 存档保存进度、最佳关卡和最高分，切到后台或退出时也会保存。"
+        "原版 11 个关卡：吃齐每关圆环才能打开出口。",
+        "会变大变小的弹跳球：充气可浮过水面，放气恢复原形。",
+        "原版像素画面与三种提示音。",
+        "安装即玩，支持触屏操作、数字键盘作弊码和自动保存。"
       ],
       "locales": {
         "en": {
@@ -1000,13 +999,12 @@
           "subtitle": "Bounce · 11 levels",
           "description": "A J2ME platformer released by Nokia in 2002: guide a bouncy red ball through 11 levels, rolling and jumping to collect every ring and open the exit.",
           "intro": "Bounce is a J2ME platformer released by Nokia in 2002. The player guides a bouncy red ball through levels built from bricks, pipes and water, rolling and jumping past spikes to find the exit.\n\nEach level contains several rings; collecting them all opens the exit. Inflator and deflator devices let the ball grow big enough to float across water or shrink back to normal, while bounce pads, speed boosts and gravity switches offer different ways through. The game has 11 levels and records a high score and best level.",
-          "controls": "Android touch (portrait generic mode): roll left/right with the D-pad; jump with Up or OK; OK confirms; Back in the top-left opens the main menu or goes back; the top-right corner has the vibration switch and the numeric-keyboard switch. Use the numeric keyboard for the original cheat codes: 7-8-7-8-9-9 unlocks level select, 7-8-7-8-9-8 enables invincibility, and after a cheat is active 1/3 chooses the previous/next level. Main keys give a 12ms short vibration. Keyboard: arrows or WASD move, Up/Space/Enter jumps or confirms, Esc opens the menu or goes back, number keys 0-9 enter cheat codes. Gamepad: D-pad or left stick moves, A jumps/confirms, B/Start opens the menu.",
+          "controls": "Roll left or right with the D-pad; jump with Up or OK, and confirm with OK. Back in the top-left opens the main menu or goes back. The top-right corner has the vibration switch and the numeric-keyboard switch. Open the numeric keyboard to enter the original cheat codes: 7-8-7-8-9-9 unlocks level select and 7-8-7-8-9-8 enables invincibility; with a cheat active, press 1 or 3 to switch to the previous or next level.",
           "highlights": [
-            "All 11 original levels: collect every ring to open the exit, with routes built from bricks, pipes and water.",
-            "A ball that grows and shrinks: inflate it to float on water, deflate it back, and use bounce pads, speed boosts and gravity switches to get through.",
-            "Original pixel art and three classic ringtone-style sound cues, keeping the original look and sound.",
-            "Android portrait generic-mode controls: D-pad, OK, Back, a vibration switch and a numeric-keyboard switch; the keyboard enters the original cheat codes and main keys give a 12ms short vibration. Keyboard and gamepad work too.",
-            "Ready to play after install: the package carries the unpacked game data, with no separate file import; original RMS saves keep progress, best level and high score, and also save when the app goes to the background or closes."
+            "All 11 original levels: collect every ring to open the exit.",
+            "A ball that grows and shrinks: inflate it to float across water, deflate it back to normal.",
+            "Original pixel art and three sound cues.",
+            "Ready to play after install, with touch controls, a numeric keyboard for the original cheat codes and automatic saving."
           ]
         },
         "zh-CN": {
@@ -1019,18 +1017,18 @@
           "version": "1.0.0",
           "changes": {
             "zh": [
-              "首个正式版本：完整初代 Bounce 的 11 个关卡与原版画面、音效，数据包安装即玩；加入通用模式触控、数字键盘作弊码、12ms 短震、后台存档与 Android 原生运行。"
+              "首个正式版本：完整初代 Bounce 的 11 个关卡与原版画面、音效，安装即玩；支持触屏操作、数字键盘作弊码、轻微震动反馈与后台自动保存。"
             ],
             "en": [
-              "First stable release: the complete original 11-level Bounce with its original visuals and sounds, included ready to play in the data package, plus generic-mode touch controls, numeric-key cheat entry, 12ms haptics, background saving and native Android support."
+              "First stable release: all 11 original Bounce levels with the original visuals and sound, ready to play after install; adds touch controls, numeric-key cheat entry, light haptic feedback and automatic background saving."
             ]
           }
         }
       ],
       "download": {
         "url": "https://github.com/jiazong-hub/childhood-save/releases/download/bounce-1.0.0/bounce-1.0.0.csgame",
-        "bytes": 342888,
-        "sha256": "9c21f88e5bff63354898bcdd63e53fc9ed97c073a7adf179e305005b12135aa9",
+        "bytes": 342164,
+        "sha256": "39ce99f3a331ca4ab776b03e24b61a649a9f467273ee9ad68b139683066f9ee9",
         "minLauncherVersionCode": 27,
         "mirrors": {
           "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/bounce-1.0.0.csgame"
