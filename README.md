@@ -30,7 +30,7 @@ if (window.__childhoodHost) {
 
 `window.__childhoodHost` 只在启动器支持且当前 WebView 支持 `WebMessageListener` 时存在，游戏必须先探测再调用；不存在时保持原行为。宿主只接受当前游戏虚拟源的主文档请求，其他来源、子框架、未知协议或未知动作都会被忽略。系统返回键打开的启动器暂停菜单不受影响。
 
-该接口从启动器 `0.1.27`（versionCode `28`）开始提供；依赖它的数据包应相应提高目录条目的 `minLauncherVersionCode`。
+该接口从启动器 `0.1.26`（versionCode `27`）开始提供；依赖它的数据包应相应提高目录条目的 `minLauncherVersionCode`。
 
 ## 许可
 
