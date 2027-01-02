@@ -2,73 +2,135 @@ package com.childhoodsave.app
 
 import android.content.Context
 import android.content.Intent
-import org.json.JSONObject
 import java.io.File
 
 /**
- * Extension point for native engines embedded in the launcher APK. Each native runtime
- * runs in its own process (for example `:runtime_roadrash`): SDL allows only one main
- * loop per process, and native static state or crashes must not reach the launcher or
- * another runtime. The main process owns UI, catalog, installs and the playtime store.
- * A future runtime adds:
- *   1. its native libraries under jniLibs/<abi> and an Activity declared with its own
- *      android:process, for example `:runtime_roadrash`,
- *   2. an implementation of [NativeRuntime],
- *   3. one entry in [NativeRuntimeRegistry.runtimes],
- *   4. its id in [GameRuntimes.native] and any entry-extension rule in PackageValidator,
- *   5. playtime reporting from its Activity to the main process through [PlaytimeIpc].
- * No main navigation or installer code needs engine-specific branches.
+ * A path argument supplied to a native runtime.
+ *
+ * The launcher builds these from trusted runtime descriptions and the installed
+ * game folder; the data package never chooses a class, library or command.
  */
-internal interface NativeRuntime {
-    val id: String
-    fun start(context: Context, gameId: String, manifest: JSONObject)
+internal sealed interface NativeArgumentValue {
+    object SaveDir : NativeArgumentValue
+    data class GameRelative(val path: String) : NativeArgumentValue
 }
 
-internal object NativeRuntimeRegistry {
-    private val runtimes: List<NativeRuntime> = listOf(RoadRashNativeRuntime, BounceNativeRuntime)
+internal data class NativeArgument(val option: String, val value: NativeArgumentValue)
 
-    fun find(runtimeId: String?): NativeRuntime? =
-        runtimes.firstOrNull { it.id == runtimeId }
-}
+/**
+ * Declarative description of one native runtime embedded in the launcher APK.
+ *
+ * Runtime-specific host knowledge lives here: stable runtime ID, entry marker,
+ * required installed paths, argument template, native libraries and process
+ * entry Activity. Gameplay, touch controls, haptics and saves stay in the
+ * runtime or the data package.
+ */
+internal data class NativeRuntimeSpec(
+    val id: String,
+    val displayName: String,
+    val activity: Class<out NativeSdlActivity>,
+    val libraries: List<String>,
+    val entry: String,
+    val requiredFiles: List<String>,
+    val requiredDirs: List<String>,
+    val arguments: List<NativeArgument>,
+) {
+    fun acceptsEntry(candidate: String): Boolean = candidate == entry
 
-private object BounceNativeRuntime : NativeRuntime {
-    override val id: String = GameRuntimes.NATIVE_BOUNCE_V1
-
-    override fun start(context: Context, gameId: String, manifest: JSONObject) {
-        val gameDir = GameInstaller(context).gameDir(gameId)
-        val dataRoot = File(gameDir, GameRuntimes.NATIVE_BOUNCE_DATA_DIR)
-        require(File(gameDir, GameRuntimes.NATIVE_BOUNCE_ENTRY).isFile) {
-            "Bounce game data is incomplete"
+    /** Check the installed layout that the runtime needs before launching. */
+    fun validate(gameDir: File) {
+        require(File(gameDir, entry).isFile) {
+            "$displayName runtime data is missing $entry"
         }
-        require(dataRoot.isDirectory) { "Bounce game data is missing" }
-        val homeRoot = File(context.filesDir, "saves/$gameId").apply { mkdirs() }
-        context.startActivity(
-            Intent(context, BounceGameActivity::class.java)
-                .putExtra(BounceGameActivity.EXTRA_GAME_ID, gameId)
-                .putExtra(BounceGameActivity.EXTRA_HOME_ROOT, homeRoot.absolutePath)
-                .putExtra(BounceGameActivity.EXTRA_DATA_ROOT, dataRoot.absolutePath)
-        )
+        for (path in requiredFiles) {
+            require(File(gameDir, path).isFile) {
+                "$displayName runtime data is missing $path"
+            }
+        }
+        for (path in requiredDirs) {
+            require(File(gameDir, path).isDirectory) {
+                "$displayName runtime data is missing directory $path"
+            }
+        }
+    }
+
+    /** Resolve the argument template for this instance of the game. */
+    fun launchArguments(gameDir: File, saveDir: File): List<String> {
+        val result = ArrayList<String>(arguments.size * 2)
+        for (argument in arguments) {
+            result += argument.option
+            result += when (val value = argument.value) {
+                NativeArgumentValue.SaveDir -> saveDir.absolutePath
+                is NativeArgumentValue.GameRelative -> File(gameDir, value.path).absolutePath
+            }
+        }
+        return result
     }
 }
 
-private object RoadRashNativeRuntime : NativeRuntime {
-    override val id: String = GameRuntimes.NATIVE_ROADRASH_V1
+/**
+ * Trusted registry of the native runtimes embedded in the launcher.
+ *
+ * Adding a native engine means adding its libraries, a thin process entry
+ * Activity in the manifest, and one [NativeRuntimeSpec] here. Generic
+ * validation, launch, lifecycle and playtime code reads this table and does
+ * not add game-specific branches. Runtime IDs and entry paths are part of the
+ * published package contract and must not be renamed by a refactor.
+ */
+internal object NativeRuntimeRegistry {
+    val specs: List<NativeRuntimeSpec> = listOf(
+        NativeRuntimeSpec(
+            id = GameRuntimes.NATIVE_ROADRASH_V1,
+            displayName = "Road Rash",
+            activity = RoadRashGameActivity::class.java,
+            libraries = listOf("SDL3", "roadrash"),
+            entry = "game/ROADRASH/ROADRASH.EXE",
+            requiredFiles = listOf("game/road-rash-buttons/esc/esc.png"),
+            requiredDirs = listOf(
+                "game/ROADRASH",
+                "game/road-rash-buttons",
+            ),
+            arguments = listOf(
+                NativeArgument("--assets", NativeArgumentValue.GameRelative("game/ROADRASH")),
+                NativeArgument("--ui-art", NativeArgumentValue.GameRelative("game/road-rash-buttons")),
+                NativeArgument("--pref-dir", NativeArgumentValue.SaveDir),
+            ),
+        ),
+        NativeRuntimeSpec(
+            id = GameRuntimes.NATIVE_BOUNCE_V1,
+            displayName = "Bounce",
+            activity = BounceGameActivity::class.java,
+            libraries = listOf("SDL3", "bounce_android"),
+            entry = "game/data/levels/J2MElvl.001",
+            requiredFiles = emptyList(),
+            requiredDirs = listOf("game/data"),
+            arguments = listOf(
+                NativeArgument("--home", NativeArgumentValue.SaveDir),
+                NativeArgument("--data", NativeArgumentValue.GameRelative("game/data")),
+            ),
+        ),
+    )
 
-    override fun start(context: Context, gameId: String, manifest: JSONObject) {
+    val ids: Set<String> by lazy(LazyThreadSafetyMode.NONE) { specs.map { it.id }.toSet() }
+
+    fun find(runtimeId: String?): NativeRuntimeSpec? =
+        specs.firstOrNull { it.id == runtimeId }
+
+    /** Validate the installed package and hand the runtime a generic arg list. */
+    fun start(context: Context, spec: NativeRuntimeSpec, gameId: String) {
         val installer = GameInstaller(context)
         val gameDir = installer.gameDir(gameId)
-        val entryFile = File(gameDir, GameRuntimes.NATIVE_ROADRASH_ENTRY)
-        val dataRoot = requireNotNull(entryFile.parentFile) { "Invalid Road Rash entry" }
-        val uiArtRoot = File(gameDir, "game/road-rash-buttons")
-        require(entryFile.isFile) { "Road Rash data is missing ROADRASH.EXE" }
-        require(File(uiArtRoot, "esc/esc.png").isFile) { "Road Rash button art is missing" }
-        val saveRoot = File(context.filesDir, "saves/$gameId").apply { mkdirs() }
+        spec.validate(gameDir)
+        val saveDir = File(context.filesDir, "saves/$gameId")
+        require(saveDir.isDirectory || saveDir.mkdirs()) {
+            "Can't create the game's save folder"
+        }
+        val arguments = ArrayList(spec.launchArguments(gameDir, saveDir))
         context.startActivity(
-            Intent(context, RoadRashGameActivity::class.java)
-                .putExtra(RoadRashGameActivity.EXTRA_GAME_ID, gameId)
-                .putExtra(RoadRashGameActivity.EXTRA_ASSETS_ROOT, dataRoot.absolutePath)
-                .putExtra(RoadRashGameActivity.EXTRA_UI_ART_ROOT, uiArtRoot.absolutePath)
-                .putExtra(RoadRashGameActivity.EXTRA_PREF_ROOT, saveRoot.absolutePath)
+            Intent(context, spec.activity)
+                .putExtra(NativeSdlActivity.EXTRA_RUNTIME_ID, spec.id)
+                .putExtra(NativeSdlActivity.EXTRA_GAME_ID, gameId)
+                .putStringArrayListExtra(NativeSdlActivity.EXTRA_ARGUMENTS, arguments)
         )
     }
 }

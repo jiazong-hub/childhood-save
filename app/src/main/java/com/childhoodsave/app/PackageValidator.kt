@@ -71,19 +71,16 @@ object PackageValidator {
         val entry = runtime?.optString("entry") ?: "game/index.html"
         require(entry.isNotBlank()) { tr("缺少入口文件") }
         require(zip.getEntry(entry)?.isDirectory == false) { trf("缺少入口文件: {0}", entry) }
+        val nativeSpec = NativeRuntimeRegistry.find(runtimeId)
         require(
             when (runtimeId) {
                 GameRuntimes.FLASH_RUFFLE -> entry.endsWith(".swf", ignoreCase = true)
                 GameRuntimes.WEB_JS -> entry.endsWith(".html", ignoreCase = true) ||
                     entry.endsWith(".htm", ignoreCase = true)
-                // Native entries are the game-data marker consumed by the embedded
-                // runtime; no executable is extracted from the ZIP. The registry reads
-                // this exact directory, so validation and launch use one constant.
-                GameRuntimes.NATIVE_ROADRASH_V1 -> entry == GameRuntimes.NATIVE_ROADRASH_ENTRY
-                // Bounce ships its unpacked game data in game/data. The first
-                // level file is the fixed entry used by both validation and launch.
-                GameRuntimes.NATIVE_BOUNCE_V1 -> entry == GameRuntimes.NATIVE_BOUNCE_ENTRY
-                else -> false
+                // Native entries are the data marker declared by the trusted runtime
+                // spec; no executable is extracted from the ZIP. Validation and
+                // launch read the same table.
+                else -> nativeSpec?.acceptsEntry(entry) == true
             }
         ) { trf("入口文件与运行时不匹配: {0}", entry) }
         if (runtime != null && runtime.has("lifecycle")) {

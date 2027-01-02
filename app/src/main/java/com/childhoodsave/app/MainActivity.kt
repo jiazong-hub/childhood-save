@@ -995,7 +995,7 @@ class MainActivity : Activity() {
         val native = NativeRuntimeRegistry.find(runtimeId)
         if (native != null && manifest != null) {
             try {
-                native.start(this, id, manifest)
+                NativeRuntimeRegistry.start(this, native, id)
             } catch (error: Exception) {
                 toast(friendlyErrorMessage(error))
             }
