@@ -123,10 +123,10 @@ class MainActivity : Activity() {
         if (savedDetail != null) showDetail(savedDetail)
         if (currentDetail == null) {
             val savedSub = savedInstanceState?.getString("subPage")
-                ?.let { name -> SubPage.entries.firstOrNull { it.name == name } }
+                ?.let { routeKey -> SubPage.fromRouteKey(routeKey) }
             if (savedSub != null) {
                 savedInstanceState.getStringArrayList("subPageHistory").orEmpty()
-                    .forEach { name -> SubPage.entries.firstOrNull { it.name == name }?.let(subPageHistory::add) }
+                    .forEach { routeKey -> SubPage.fromRouteKey(routeKey)?.let(subPageHistory::add) }
                 openSubPage(savedSub)
             }
         }
@@ -162,8 +162,8 @@ class MainActivity : Activity() {
         super.onSaveInstanceState(outState)
         outState.putInt("tab", currentTab)
         outState.putString("detailId", currentDetail?.id)
-        outState.putString("subPage", subPage?.name)
-        outState.putStringArrayList("subPageHistory", ArrayList(subPageHistory.map { it.name }))
+        outState.putString("subPage", subPage?.routeKey)
+        outState.putStringArrayList("subPageHistory", ArrayList(subPageHistory.map { it.routeKey }))
         outState.putString("libraryQuery", libraryQuery)
         outState.putString("libraryPlatform", libraryPlatform)
         outState.putString("pendingUpdate", pendingUpdate?.name)

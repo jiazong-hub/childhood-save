@@ -16,6 +16,19 @@ class NativeRuntimeSpecTest {
 
     private fun tempDir(): File = Files.createTempDirectory("native-runtime-spec").toFile()
 
+    private fun assetsDir(): File {
+        var dir = File(System.getProperty("user.dir")!!).absoluteFile
+        while (true) {
+            for (candidate in listOf(
+                File(dir, "src/main/assets"),
+                File(dir, "app/src/main/assets"),
+            )) {
+                if (candidate.isDirectory) return candidate
+            }
+            dir = dir.parentFile ?: error("cannot locate app assets directory")
+        }
+    }
+
     private fun touch(root: File, relative: String) {
         val file = File(root, relative)
         file.parentFile?.mkdirs()
@@ -88,6 +101,35 @@ class NativeRuntimeSpecTest {
         touch(withoutArt, "game/ROADRASH/ROADRASH.EXE")
         assertThrows(IllegalArgumentException::class.java) {
             roadRash.validate(withoutArt)
+        }
+    }
+
+    @Test
+    fun `native runtime licence metadata points to translated notices shipped in the apk`() {
+        assertTrue(spec("native-roadrash-v1").license != null)
+        assertTrue(spec("native-bounce-v1").license != null)
+        val licensed = NativeRuntimeRegistry.specs.filter { it.license != null }
+        val seenAssets = HashSet<String>()
+        val assets = assetsDir()
+        for (spec in licensed) {
+            val license = spec.license!!
+            assertTrue("${spec.id}: licence title is blank", license.titleKey.isNotBlank())
+            assertTrue(
+                "${spec.id}: missing English licence title ${license.titleKey}",
+                EnText.map.containsKey(license.titleKey)
+            )
+            assertTrue(
+                "${spec.id}: licence asset must be under legal/: ${license.asset}",
+                license.asset.startsWith("legal/")
+            )
+            assertTrue(
+                "${spec.id}: duplicate licence asset ${license.asset}",
+                seenAssets.add(license.asset)
+            )
+            assertTrue(
+                "${spec.id}: missing licence asset ${license.asset}",
+                File(assets, license.asset).isFile
+            )
         }
     }
 

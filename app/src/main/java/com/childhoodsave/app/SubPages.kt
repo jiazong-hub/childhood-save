@@ -13,10 +13,55 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 
 /** 设置之外、仍在启动器内部展示的说明页面。 */
-enum class SubPage {
-    ABOUT, PRIVACY, LICENSE, HELP, GPL3, APACHE2, RUFFLE_MIT,
-    ROADRASH_RUNTIME_LICENSES, BOUNCE_RUNTIME_LICENSES, THIRD_PARTY
+sealed class SubPage {
+    abstract val routeKey: String
+
+    object ABOUT : SubPage() { override val routeKey = "about" }
+    object PRIVACY : SubPage() { override val routeKey = "privacy" }
+    object LICENSE : SubPage() { override val routeKey = "license" }
+    object HELP : SubPage() { override val routeKey = "help" }
+    object GPL3 : SubPage() { override val routeKey = "gpl3" }
+    object APACHE2 : SubPage() { override val routeKey = "apache2" }
+    object RUFFLE_MIT : SubPage() { override val routeKey = "ruffle-mit" }
+    object THIRD_PARTY : SubPage() { override val routeKey = "third-party" }
+
+    /** Index of licence texts supplied by embedded native runtimes. */
+    object RuntimeLicenses : SubPage() { override val routeKey = "runtime-licenses" }
+
+    /** Full licence text for one embedded native runtime. */
+    data class RuntimeLicense(val runtimeId: String) : SubPage() {
+        override val routeKey: String get() = "$RUNTIME_LICENSE_PREFIX$runtimeId"
+    }
+
+    companion object {
+        /** Restore current route keys and enum names saved by earlier launchers. */
+        fun fromRouteKey(routeKey: String?): SubPage? = when (routeKey) {
+            "about", "ABOUT" -> ABOUT
+            "privacy", "PRIVACY" -> PRIVACY
+            "license", "LICENSE" -> LICENSE
+            "help", "HELP" -> HELP
+            "gpl3", "GPL3" -> GPL3
+            "apache2", "APACHE2" -> APACHE2
+            "ruffle-mit", "RUFFLE_MIT" -> RUFFLE_MIT
+            "third-party", "THIRD_PARTY" -> THIRD_PARTY
+            "runtime-licenses" -> RuntimeLicenses
+            "ROADRASH_RUNTIME_LICENSES" ->
+                RuntimeLicense(GameRuntimes.NATIVE_ROADRASH_V1)
+            "BOUNCE_RUNTIME_LICENSES" ->
+                RuntimeLicense(GameRuntimes.NATIVE_BOUNCE_V1)
+            else -> {
+                if (routeKey != null && routeKey.startsWith(RUNTIME_LICENSE_PREFIX)) {
+                    val runtimeId = routeKey.removePrefix(RUNTIME_LICENSE_PREFIX)
+                    if (runtimeId.isNotBlank()) RuntimeLicense(runtimeId) else null
+                } else {
+                    null
+                }
+            }
+        }
+    }
 }
+
+private const val RUNTIME_LICENSE_PREFIX = "runtime-license:"
 
 internal fun MainActivity.openSubPage(page: SubPage) {
     rememberTabScroll()
@@ -45,10 +90,8 @@ private fun MainActivity.renderSubPage(back: Boolean) {
         SubPage.GPL3 -> documentPageView("GNU GPL v3.0", "legal/GPL-3.0.txt")
         SubPage.APACHE2 -> documentPageView("Apache License 2.0", "legal/APACHE-2.0.txt")
         SubPage.RUFFLE_MIT -> documentPageView("Ruffle MIT License", "legal/RUFFLE-MIT.txt")
-        SubPage.ROADRASH_RUNTIME_LICENSES ->
-            documentPageView(tr("内嵌原生运行时许可"), "legal/ROADRASH-RUNTIME-LICENSES.txt")
-        SubPage.BOUNCE_RUNTIME_LICENSES ->
-            documentPageView(tr("Bounce RE 许可"), "legal/BOUNCE-RUNTIME-LICENSES.txt")
+        SubPage.RuntimeLicenses -> runtimeLicensesPageView()
+        is SubPage.RuntimeLicense -> runtimeLicensePageView(page.runtimeId)
         SubPage.THIRD_PARTY -> documentPageView(tr("第三方组件说明"), "legal/THIRD_PARTY.md")
     }
     content.removeAllViews()
@@ -227,15 +270,8 @@ private fun MainActivity.licensePageView(): View = subPageScaffold(tr("版权与
     )
     add(
         col,
-        actionButton(tr("内嵌原生运行时许可全文"), filled = false) {
-            openSubPage(SubPage.ROADRASH_RUNTIME_LICENSES)
-        },
-        8f, 0f
-    )
-    add(
-        col,
-        actionButton(tr("Bounce RE 许可"), filled = false) {
-            openSubPage(SubPage.BOUNCE_RUNTIME_LICENSES)
+        actionButton(tr("内嵌原生运行时许可"), filled = false) {
+            openSubPage(SubPage.RuntimeLicenses)
         },
         8f, 0f
     )
@@ -248,6 +284,28 @@ private fun MainActivity.licensePageView(): View = subPageScaffold(tr("版权与
 
 private fun MainActivity.helpPageView(): View = subPageScaffold(tr("导入与离线游玩")) { col ->
     addInfoSections(col, LegalContent.HELP_SECTIONS)
+}
+
+private fun MainActivity.runtimeLicensesPageView(): View =
+    subPageScaffold(tr("内嵌原生运行时许可")) { col ->
+        NativeRuntimeRegistry.specs.forEach { spec ->
+            val license = spec.license ?: return@forEach
+            add(
+                col,
+                actionButton(tr(license.titleKey), filled = false) {
+                    openSubPage(SubPage.RuntimeLicense(spec.id))
+                },
+                8f, 0f
+            )
+        }
+    }
+
+private fun MainActivity.runtimeLicensePageView(runtimeId: String): View {
+    val license = NativeRuntimeRegistry.find(runtimeId)?.license
+        ?: return subPageScaffold(tr("内嵌原生运行时许可")) { col ->
+            add(col, tv(tr("未找到该运行时的许可信息。"), 14f, Palette.TEXT2), 4f, 16f)
+        }
+    return documentPageView(tr(license.titleKey), license.asset)
 }
 
 private fun MainActivity.documentPageView(title: String, asset: String): View =

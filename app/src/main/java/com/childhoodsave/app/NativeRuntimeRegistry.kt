@@ -17,13 +17,19 @@ internal sealed interface NativeArgumentValue {
 
 internal data class NativeArgument(val option: String, val value: NativeArgumentValue)
 
+/** Licence metadata for the third-party notices shipped with one native runtime. */
+internal data class NativeRuntimeLicense(
+    val titleKey: String,
+    val asset: String,
+)
+
 /**
  * Declarative description of one native runtime embedded in the launcher APK.
  *
  * Runtime-specific host knowledge lives here: stable runtime ID, entry marker,
- * required installed paths, argument template, native libraries and process
- * entry Activity. Gameplay, touch controls, haptics and saves stay in the
- * runtime or the data package.
+ * required installed paths, argument template, native libraries, process entry
+ * Activity and licence metadata. Gameplay, touch controls, haptics and saves
+ * stay in the runtime or the data package.
  */
 internal data class NativeRuntimeSpec(
     val id: String,
@@ -34,6 +40,7 @@ internal data class NativeRuntimeSpec(
     val requiredFiles: List<String>,
     val requiredDirs: List<String>,
     val arguments: List<NativeArgument>,
+    val license: NativeRuntimeLicense? = null,
 ) {
     fun acceptsEntry(candidate: String): Boolean = candidate == entry
 
@@ -95,6 +102,10 @@ internal object NativeRuntimeRegistry {
                 NativeArgument("--ui-art", NativeArgumentValue.GameRelative("game/road-rash-buttons")),
                 NativeArgument("--pref-dir", NativeArgumentValue.SaveDir),
             ),
+            license = NativeRuntimeLicense(
+                titleKey = "Road Rash 运行时许可",
+                asset = "legal/ROADRASH-RUNTIME-LICENSES.txt",
+            ),
         ),
         NativeRuntimeSpec(
             id = GameRuntimes.NATIVE_BOUNCE_V1,
@@ -107,6 +118,10 @@ internal object NativeRuntimeRegistry {
             arguments = listOf(
                 NativeArgument("--home", NativeArgumentValue.SaveDir),
                 NativeArgument("--data", NativeArgumentValue.GameRelative("game/data")),
+            ),
+            license = NativeRuntimeLicense(
+                titleKey = "Bounce RE 许可",
+                asset = "legal/BOUNCE-RUNTIME-LICENSES.txt",
             ),
         ),
     )
