@@ -32,6 +32,10 @@ if (window.__childhoodHost) {
 
 该接口从启动器 `0.1.26`（versionCode `27`）开始提供；依赖它的数据包应相应提高目录条目的 `minLauncherVersionCode`。
 
+## Web / Flash 游戏屏幕常亮
+
+`web-js` 与 `flash-ruffle` 游戏在窗口可见期间保持屏幕常亮，不需要数据包配置；退出游戏或切到后台后，系统恢复正常休眠。该能力由游戏宿主的窗口标志实现，不新增权限。
+
 ## 许可
 
 - 应用源代码与界面：GNU GPL v3.0，见 [LICENSE](LICENSE)。

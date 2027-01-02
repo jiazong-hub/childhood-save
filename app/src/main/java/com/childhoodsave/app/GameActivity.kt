@@ -276,6 +276,10 @@ class GameActivity : Activity() {
             window.attributes = attrs
         }
         window.addFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS)
+        // Web and Flash games run in this shared host window. Keep the display awake
+        // while it is visible; the window flag needs no permission and is ignored
+        // automatically once the game goes to the background or finishes.
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         val background = if (flash) 0xFF000000.toInt() else Palette.BG
         window.setBackgroundDrawable(ColorDrawable(background))
         window.decorView.setBackgroundColor(background)
