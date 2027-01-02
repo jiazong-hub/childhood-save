@@ -20,7 +20,11 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
+import androidx.webkit.JavaScriptReplyProxy
 import androidx.webkit.WebViewAssetLoader
+import androidx.webkit.WebMessageCompat
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import com.childhoodsave.app.theme.ThemeManager
 import org.json.JSONObject
 import org.json.JSONTokener
@@ -47,6 +51,7 @@ class GameActivity : Activity() {
     private var pauseGeneration = 0
     private var webLifecycle = false
     private var webLifecycleReady = false
+    private var webHostExitRequested = false
     private var playtimeGameId: String? = null
     private var playtimeStore: PlaytimeStore? = null
     private var playtimePageReady = false
@@ -160,6 +165,7 @@ class GameActivity : Activity() {
                 android.util.Log.e("GameHost", "load error ${request.url}: ${error.description}")
             }
         }
+        if (runtime == GameRuntimes.WEB_JS) installWebHostActionBridge(host)
         web.loadUrl(gameUrl)
 
         val fillWindow = FrameLayout.LayoutParams(
@@ -226,6 +232,39 @@ class GameActivity : Activity() {
             "portrait" -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
             else -> ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         }
+    }
+
+    /**
+     * Optional web-js capability: expose one origin-bound message object so a
+     * game's own Quit action can ask the host to end this session. Devices whose
+     * WebView lacks WebMessageListener do not get the object and keep old behavior.
+     */
+    private fun installWebHostActionBridge(host: String) {
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
+            android.util.Log.i("GameHost", "web host action bridge unavailable")
+            return
+        }
+        WebViewCompat.addWebMessageListener(
+            web,
+            WebHostActions.JS_OBJECT_NAME,
+            setOf("https://$host"),
+            object : WebViewCompat.WebMessageListener {
+                override fun onPostMessage(
+                    view: WebView,
+                    message: WebMessageCompat,
+                    sourceOrigin: Uri,
+                    isMainFrame: Boolean,
+                    replyProxy: JavaScriptReplyProxy
+                ) {
+                    if (webHostExitRequested) return
+                    val data = if (message.type == WebMessageCompat.TYPE_STRING) message.data else null
+                    if (!WebHostActions.isExitRequest(data, isMainFrame, sourceOrigin.toString(), host)) return
+                    webHostExitRequested = true
+                    android.util.Log.i("GameHost", "web host exit requested")
+                    finish()
+                }
+            }
+        )
     }
 
     private fun configureWindow(flash: Boolean) {

@@ -2,6 +2,20 @@
   "schema": 1,
   "changelog": [
     {
+      "versionCode": 28,
+      "version": "0.1.27",
+      "changes": {
+        "zh": [
+          "新增 Web 游戏通用退出桥：游戏自己的退出按钮可在完成确认和保存后直接返回启动器，不再需要先按系统返回键",
+          "系统返回键仍打开启动器暂停菜单；未接入退出桥的旧 Web 游戏及原生运行时的行为保持不变"
+        ],
+        "en": [
+          "Added a generic exit bridge for web games: a game's own Quit action can now return to the launcher after its normal confirmation and save flow, without going through the system Back button",
+          "System Back still opens the launcher pause menu; existing web games that do not call the bridge and all native runtimes keep their current behavior"
+        ]
+      }
+    },
+    {
       "versionCode": 27,
       "version": "0.1.26",
       "changes": {

@@ -1,17 +1,31 @@
 {
   "launcher": {
-    "versionCode": 27,
-    "versionName": "0.1.26",
-    "releaseUrl": "https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.26",
+    "versionCode": 28,
+    "versionName": "0.1.27",
+    "releaseUrl": "https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.27",
     "download": {
-      "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.26/childhood-save-0.1.26.apk",
-      "bytes": 23020990,
-      "sha256": "003778856e65eef13bcc1fe9af182405720c84439e9a035c71ba8744e94e14d0",
+      "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.27/childhood-save-0.1.27.apk",
+      "bytes": 23021254,
+      "sha256": "9d2fdc8570a7dc424b5266e84e13dd6a183b15720b4435c823040b707804e8c8",
       "mirrors": {
-        "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/releases/download/v0.1.26/childhood-save-0.1.26.apk"
+        "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/releases/download/v0.1.27/childhood-save-0.1.27.apk"
       }
     },
     "changelog": [
+      {
+        "versionCode": 28,
+        "version": "0.1.27",
+        "changes": {
+          "zh": [
+            "新增 Web 游戏通用退出桥：游戏自己的退出按钮可在完成确认和保存后直接返回启动器，不再需要先按系统返回键",
+            "系统返回键仍打开启动器暂停菜单；未接入退出桥的旧 Web 游戏及原生运行时的行为保持不变"
+          ],
+          "en": [
+            "Added a generic exit bridge for web games: a game's own Quit action can now return to the launcher after its normal confirmation and save flow, without going through the system Back button",
+            "System Back still opens the launcher pause menu; existing web games that do not call the bridge and all native runtimes keep their current behavior"
+          ]
+        }
+      },
       {
         "versionCode": 27,
         "version": "0.1.26",

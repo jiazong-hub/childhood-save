@@ -15,6 +15,23 @@ Android 经典游戏收藏馆与启动器。启动器不预装游戏：游戏以
 
 启动器构建必须通过 `-P` 提供版本与目录/更新/源码URL；`packageDebug/packageRelease`前的门禁会拒绝缺少配置的构建。签名release产物可用 `python tools/release-preflight.py` 离线核对APK、数据包、目录和哈希；发布后加 `--online` 做匿名下载验证（需要`ANDROID_HOME`及SDK工具）。
 
+## Web 游戏退出桥（可选）
+
+使用 `web-js` 运行时的游戏可以在自己的退出确认和保存流程完成后，请求启动器结束当前游戏并返回：
+
+```js
+if (window.__childhoodHost) {
+  window.__childhoodHost.postMessage(JSON.stringify({
+    protocol: "host-actions-v1",
+    action: "exit-to-launcher"
+  }));
+}
+```
+
+`window.__childhoodHost` 只在启动器支持且当前 WebView 支持 `WebMessageListener` 时存在，游戏必须先探测再调用；不存在时保持原行为。宿主只接受当前游戏虚拟源的主文档请求，其他来源、子框架、未知协议或未知动作都会被忽略。系统返回键打开的启动器暂停菜单不受影响。
+
+该接口从启动器 `0.1.27`（versionCode `28`）开始提供；依赖它的数据包应相应提高目录条目的 `minLauncherVersionCode`。
+
 ## 许可
 
 - 应用源代码与界面：GNU GPL v3.0，见 [LICENSE](LICENSE)。
