@@ -1029,8 +1029,8 @@
       ],
       "download": {
         "url": "https://github.com/jiazong-hub/childhood-save/releases/download/bounce-1.0.0/bounce-1.0.0.csgame",
-        "bytes": 301648,
-        "sha256": "9ce33ce71b0b1f1741e1b2d4b83a2db92bb2012b66e920ed0e0355232b9238c4",
+          "bytes": 341268,
+          "sha256": "4ee07a9ac5b59e9532148712f957fb97f2c6e9cedc1aa2a5eef93bcb943db66f",
         "minLauncherVersionCode": 27,
         "mirrors": {
           "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/bounce-1.0.0.csgame"
