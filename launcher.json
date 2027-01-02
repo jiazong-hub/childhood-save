@@ -5,8 +5,8 @@
     "releaseUrl": "https://github.com/jiazong-hub/childhood-save/releases/tag/v0.1.26",
     "download": {
       "url": "https://github.com/jiazong-hub/childhood-save/releases/download/v0.1.26/childhood-save-0.1.26.apk",
-      "bytes": 23283134,
-      "sha256": "8c20f5a1060a26af94e9bb5138507652840669204eb86834de2631c180c090ab",
+      "bytes": 23004606,
+      "sha256": "1fbbb27f9928de3ac44d80f479f75fbf82ad5f32c2eef24c00431c022fa469b3",
       "mirrors": {
         "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/releases/download/v0.1.26/childhood-save-0.1.26.apk"
       }

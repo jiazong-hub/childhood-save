@@ -35,7 +35,6 @@ class BounceGameActivity : SDLActivity() {
         homeRoot = homeDir.absolutePath
         dataRoot = dataDir.absolutePath
         playtime = PlaytimeSession(gameId, applicationContext)
-        BounceHaptics.attach(applicationContext)
         super.onCreate(savedInstanceState)
     }
 
