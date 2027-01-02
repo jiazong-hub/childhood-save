@@ -1042,6 +1042,77 @@
           "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/bounce-cover.png"
         }
       }
+    },
+    {
+      "id": "beach-head-2002",
+      "title": "抢滩登陆2002",
+      "subtitle": "经典固定炮台街机射击 · 2002",
+      "platform": "PC",
+      "year": 2002,
+      "version": "1.0.0",
+      "versionCode": 10000,
+      "description": "Digital Fusion 开发、Infogrames 于 2002 年发行的固定炮台街机射击游戏。玩家在滩头炮位上迎击步兵、装甲车辆、直升机与战机，守住海滩。",
+      "author": "Digital Fusion / Infogrames",
+      "base": "vitran96/open-beach-head-2002",
+      "controls": "触控瞄准与开火：在中央舞台空白处滑动瞄准，按住右下 FIRE 开火；右下角切换武器，左下角单排选择手枪、导弹、照明弹、飞机。\n\n侧边栏：左侧从上到下为无限弹药、无限护盾、直接通关；右侧从上到下为退出本局（原版 ESC）、暂停/继续、声音、震动。按钮显示真实状态，触觉反馈可关闭。",
+      "hasSave": true,
+      "giteeMirror": "https://gitee.com/jiazong-hub/childhood-save-mirror/releases/download/beach-head-2002-1.0.0/beach-head-2002-1.0.0.csgame",
+      "intro": "《抢滩登陆2002》（Beach Head 2002）是 Digital Fusion 开发、Infogrames 于 2002 年发行的固定炮台街机射击游戏，也是 1983 年《Beach Head》的现代重制。\n\n玩家守在海滩炮位上，迎击从海面、陆地与空中逼近的步兵、装甲车辆、直升机和战机。武器、弹药、护盾与敌军波次构成了紧凑的街机式攻防。",
+      "highlights": [
+        "原版关卡、武器、敌军波次与夜间战斗",
+        "保留原版画面、过场、音乐与音效",
+        "针对Android 触屏操控优化：滑动瞄准、按住 FIRE 开火、随时切换武器，侧栏可暂停、调节声音与震动并使用作弊功能",
+        "已开启Hor+ 适配宽屏，HiDPI 按设备像素渲染 3D 场景、准星与 HUD"
+      ],
+      "locales": {
+        "en": {
+          "title": "Beach Head 2002",
+          "subtitle": "Classic fixed-gun arcade shooter · 2002",
+          "description": "Developed by Digital Fusion and published by Infogrames in 2002, this fixed-gun arcade shooter puts you at a beach bunker against advancing infantry, armor, helicopters and aircraft.",
+          "intro": "Beach Head 2002 is a fixed-gun arcade shooter developed by Digital Fusion and published by Infogrames in 2002, and a modern remake of the 1983 game Beach Head.\n\nYou hold a beachfront gun position against waves of infantry, armored vehicles, helicopters and aircraft arriving by sea, land and air. Weapons, ammunition, shields and enemy waves form a tight arcade defence.",
+          "controls": "Touch aim and fire: slide on the empty central stage to aim and hold FIRE at the lower right to shoot. Switch weapons at the lower right; choose pistol, missile, flare or bomber from the single row at the lower left.\n\nSide bars: the left bar holds infinite ammo, infinite shield and clear enemies from top to bottom; the right bar holds end round (original ESC), pause/resume, sound and vibration. Buttons show their real state, and haptics can be turned off.",
+          "highlights": [
+            "Original levels, weapons, enemy waves and night battles",
+            "Original visuals, cutscenes, music and sound",
+            "Android touch-control optimisation: slide to aim, hold FIRE to shoot and switch weapons anytime; side bars give quick access to pause, sound, vibration and cheats",
+            "Hor+ widescreen support enabled; HiDPI renders the 3D scene, crosshair and HUD at device pixel resolution"
+          ]
+        },
+        "zh-CN": {
+          "title": "抢滩登陆2002"
+        }
+      },
+      "changelog": [
+        {
+          "versionCode": 10000,
+          "version": "1.0.0",
+          "changes": {
+            "zh": [
+              "首个 Android 数据包：完整整合原版内容，加入横屏触屏瞄准、15 个游戏内控件、原版菜单点按与名称输入，并在游戏运行时启用 Hor+ 宽屏视野。"
+            ],
+            "en": [
+              "First Android data package: complete original game content with landscape touch aiming, 15 in-game controls, tappable original menus and name entry, plus Hor+ widescreen play."
+            ]
+          }
+        }
+      ],
+      "download": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/beach-head-2002-1.0.0/beach-head-2002-1.0.0.csgame",
+        "bytes": 28311021,
+        "sha256": "b5071cf9f602abbbb6589e8070acb5d3a4c62d4872ef0b9cb58f6f236850831e",
+        "minLauncherVersionCode": 27,
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/releases/download/beach-head-2002-1.0.0/beach-head-2002-1.0.0.csgame"
+        }
+      },
+      "coverAsset": {
+        "url": "https://github.com/jiazong-hub/childhood-save/releases/download/beach-head-2002-1.0.0/beach-head-2002-cover.png",
+        "bytes": 1497514,
+        "sha256": "1ba52370cd5ba8500c46ae224c7430a338b4b158785a788b64234a36fc11aa2c",
+        "mirrors": {
+          "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/beach-head-2002-cover.png"
+        }
+      }
     }
   ]
 }
