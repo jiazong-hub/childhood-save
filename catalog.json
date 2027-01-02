@@ -1029,8 +1029,8 @@
       ],
       "download": {
         "url": "https://github.com/jiazong-hub/childhood-save/releases/download/bounce-1.0.0/bounce-1.0.0.csgame",
-          "bytes": 341268,
-          "sha256": "4ee07a9ac5b59e9532148712f957fb97f2c6e9cedc1aa2a5eef93bcb943db66f",
+        "bytes": 342888,
+        "sha256": "9c21f88e5bff63354898bcdd63e53fc9ed97c073a7adf179e305005b12135aa9",
         "minLauncherVersionCode": 27,
         "mirrors": {
           "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/bounce-1.0.0.csgame"
@@ -1038,8 +1038,8 @@
       },
       "coverAsset": {
         "url": "https://github.com/jiazong-hub/childhood-save/releases/download/bounce-1.0.0/bounce-cover.png",
-        "bytes": 9213,
-        "sha256": "720b283cae664997c137808b63144dece6df00e68bbf4596406185a2dc5ab0cd",
+        "bytes": 10495,
+        "sha256": "8144fa1f3d3f9e40c6701b68d10c91472cfa47d1d7a499c672024a4e6cbd01ce",
         "mirrors": {
           "gitee": "https://gitee.com/jiazong-hub/childhood-save-mirror/raw/master/files/bounce-cover.png"
         }
